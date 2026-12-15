@@ -1,0 +1,7 @@
+streamlit>=1.40
+pdfplumber
+reportlab
+pytesseract
+Pillow
+rank_bm25
+pytest
