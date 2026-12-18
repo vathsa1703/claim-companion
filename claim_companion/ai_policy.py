@@ -24,6 +24,7 @@ from pathlib import Path
 from typing import Callable
 
 from .policy import Clause, PolicyFacts, extract_facts
+from .redact import Redactor
 
 CACHE_DIR = Path(__file__).resolve().parents[1] / "ai_cache"
 
@@ -143,23 +144,28 @@ def _cache_path(text: str) -> Path:
 
 
 def propose(text: str, chat: Callable[[str], str], use_cache: bool = True,
-            prompt_text: str | None = None) -> tuple[dict, bool]:
+            prompt_text: str | None = None, redactor: Redactor | None = None) -> tuple[dict, bool]:
     """Ask the model for terms. Returns (raw dict, served_from_cache). A successful live
     answer is saved, so the same policy can be shown later without a network.
     prompt_text is the (possibly shortened) policy text shown to the model; the cache is
-    keyed by the FULL text."""
+    keyed by the FULL text. With a redactor, the model only ever sees placeholders ([NAME_1],
+    [POLICY_NO]...); the saved cache holds the placeholder version too, and the originals are
+    put back here, before verification, so quotes still match the real policy word for word."""
     p = _cache_path(text)
+    src = prompt_text if prompt_text is not None else text[:PROMPT_LIMIT]
+    shown = redactor.redact(src) if redactor else src
+    back = redactor.restore_obj if redactor else (lambda d: d)
     try:
-        raw = chat(PROMPT.format(text=prompt_text if prompt_text is not None else text[:PROMPT_LIMIT]))
+        raw = chat(PROMPT.format(text=shown))
         raw = raw[raw.find("{"): raw.rfind("}") + 1]
         data = json.loads(raw)
         if use_cache:
             CACHE_DIR.mkdir(exist_ok=True)
             p.write_text(json.dumps(data, indent=1))
-        return data, False
+        return back(data), False
     except Exception:
         if use_cache and p.exists():
-            return json.loads(p.read_text()), True
+            return back(json.loads(p.read_text())), True
         raise
 
 
@@ -304,21 +310,23 @@ def _finish(data, text, clauses, pages, rules, truncated=False):
 
 
 def read_policy(text: str, clauses: list[Clause], chat: Callable[[str], str] | None,
-                pages: list[str] | None = None, use_ai: bool = True):
+                pages: list[str] | None = None, use_ai: bool = True, extra_names=()):
     """Return (facts, report, mode). mode is 'ai', 'ai-cached' or 'rules'.
     use_ai=False is the "AI off" switch: only the rule-based reader runs."""
     rules = extract_facts(text, clauses)
     if not use_ai:
         return rules, [], "rules"
     shown, truncated = select_text(text, clauses)
+    red = Redactor.from_text(text, names=[*extra_names, *rules.insured_persons], policy_numbers=[rules.policy_number])
     if chat is None:
         try:   # no live model: reuse a saved run if this exact policy was read before
-            data, _ = propose(text, lambda _p: (_ for _ in ()).throw(RuntimeError("offline")))
+            data, _ = propose(text, lambda _p: (_ for _ in ()).throw(RuntimeError("offline")),
+                              prompt_text=shown, redactor=red)
         except Exception:
             return rules, [], "rules"
         return (*_finish(data, text, clauses, pages, rules, truncated), "ai-cached")
     try:
-        data, cached = propose(text, chat, prompt_text=shown)
+        data, cached = propose(text, chat, prompt_text=shown, redactor=red)
     except Exception:
-        return read_policy(text, clauses, None, pages)
+        return read_policy(text, clauses, None, pages, extra_names=extra_names)
     return (*_finish(data, text, clauses, pages, rules, truncated), "ai-cached" if cached else "ai")

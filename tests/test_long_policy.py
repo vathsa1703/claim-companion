@@ -6,6 +6,7 @@ import pdfplumber
 import pytest
 from claim_companion import ai_policy
 from claim_companion.policy import parse_clauses
+from claim_companion.redact import Redactor
 
 ROOT = Path(__file__).resolve().parents[1] / "sample_data"
 
@@ -49,11 +50,22 @@ GOOD = {
 }
 
 
+RED = Redactor.from_text(LONG)
+
+
 def honest_model(seen):
-    """Answers only terms whose quote is inside the prompt it was given, like a real model that cannot see the rest."""
+    """Answers only terms whose quote is inside the prompt it was given, like a real model that cannot see the
+    rest. The prompt is redacted, so it answers in placeholders, exactly as a real model would copy them."""
     def chat(prompt):
         seen.append(prompt)
-        return json.dumps({k: v for k, v in GOOD.items() if v["quote"] in prompt})
+        out = {}
+        for k, v in GOOD.items():
+            q = RED.redact(v["quote"])
+            if q in prompt:
+                val = RED.redact(v["value"]) if isinstance(v["value"], str) else [RED.redact(x) for x in v["value"]] \
+                    if isinstance(v["value"], list) else v["value"]
+                out[k] = {"value": val, "quote": q}
+        return json.dumps(out)
     return chat
 
 
@@ -70,7 +82,8 @@ def test_key_clauses_after_char_30000_are_still_found_and_verified():
     assert "nebuliser kit" in facts.non_payable and "discharge summary" in facts.required_docs
     assert all(r["status"] == "verified" for r in report)
     assert len(seen[0]) < ai_policy.PROMPT_LIMIT + 2500            # prompt template + <= ~14,000 chars of policy
-    assert "Policy Number: SCP-2026-778812" in seen[0]             # schedule header always kept
+    assert "Policy Number: [POLICY_NO]" in seen[0]                 # schedule header always kept (masked)
+    assert "SCP-2026-778812" not in seen[0] and "Ramesh" not in seen[0]
 
 
 def test_old_first_14000_chars_approach_would_have_missed_them():

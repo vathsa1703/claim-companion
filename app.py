@@ -91,6 +91,15 @@ with st.sidebar:
                "the number is in the quote and no clause disagrees. Only checked terms are used.")
     st.caption("Live AI: " + ("connected (GROQ_API_KEY found)" if explain.available() else
                               "no key, so saved AI runs are used where available"))
+    with st.expander("What is sent to the AI"):
+        st.markdown(
+            "- Only the **text of the policy** (the most relevant clauses) and your **question**.\n"
+            "- Before sending, **names, policy numbers, phone numbers, e-mail addresses and ID numbers are replaced** "
+            "with placeholders like `[NAME_1]` or `[POLICY_NO]`. They are put back on this device, so the checks still "
+            "run on your real documents.\n"
+            "- Amounts, dates and day counts are sent, because the AI needs them to read the policy.\n"
+            "- The mapping from placeholder to real value is kept in memory for that one request. It is never saved or sent.\n"
+            "- Documents you upload are not stored by this app.")
 
 # 2 ---------------------------------------------------------------------------
 step(2, "Who is the patient?")
@@ -109,15 +118,16 @@ pol_text = "\n".join(pol_pages)
 
 
 @st.cache_data(show_spinner="AI is reading the policy…")
-def read_cached(key, text, pages, use_ai, live):
-    """Cached per policy + switch, so Streamlit reruns do not call the model again."""
+def read_cached(key, text, pages, use_ai, live, patient_name):
+    """Cached per policy + switch, so Streamlit reruns do not call the model again.
+    read_policy masks names and numbers before the prompt leaves this machine."""
     cl, _, _ = load_policy(text)
     chat = (lambda prompt: explain._chat([{"role": "user", "content": prompt}], 1500)) if live else None
-    return ai_policy.read_policy(text, cl, chat, pages, use_ai=use_ai)
+    return ai_policy.read_policy(text, cl, chat, pages, use_ai=use_ai, extra_names=[patient_name])
 
 
 clauses, _, index = load_policy(pol_text)
-facts, report, mode = read_cached(hashlib.sha1(pol_bytes).hexdigest(), pol_text, pol_pages, use_ai, explain.available())
+facts, report, mode = read_cached(hashlib.sha1(pol_bytes).hexdigest(), pol_text, pol_pages, use_ai, explain.available(), patient)
 MODE = {"ai": ("#e6f4ea", "🤖 AI read this policy live. Every term below was checked against the policy text."),
         "ai-cached": ("#e8f0fe", "🤖 Recorded AI run for this policy (no network needed). Every term was checked against the policy text."),
         "rules": ("#f1f3f4", "⚙️ AI off: only the fixed rule-based reader ran. It understands one policy wording.")}
@@ -176,7 +186,7 @@ if report:
 q = st.text_input("Ask your policy", "Are pharmacy bills after discharge covered?")
 lang = st.radio("Answer in", ["English", "Hindi", "Kannada"], horizontal=True)
 hits = index.search(q)
-text, used = explain.answer(q, [h[0] for h in hits], lang)
+text, used = explain.answer(q, [h[0] for h in hits], lang, names=[patient, *facts.insured_persons])
 st.success(text)
 for cl, _ in hits[:2]:
     st.markdown(f'<div class="clause"><b>[{cl.cid}] {cl.section}</b> · {cl.text}</div>', unsafe_allow_html=True)
@@ -194,7 +204,7 @@ files = [(u.name, u.read()) for u in ups] if ups else [(p.name, p.read_bytes()) 
 docs = [parse_document(n, b) for n, b in files]
 for d in docs:  # LLM fallback only where the rules found nothing (needs GROQ_API_KEY)
     if d.patient is None and explain.available():
-        got = explain.extract_fields(d.text)
+        got = explain.extract_fields(d.text, names=[patient])
         d.patient = got.get("patient_name")
         for k in ("date", "admission_date", "discharge_date"):
             if got.get(k):

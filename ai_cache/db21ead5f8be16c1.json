@@ -1,14 +1,14 @@
 {
  "policy_number": {
-  "value": "SCP-2026-778812",
-  "quote": "Policy Number: SCP-2026-778812"
+  "value": "[POLICY_NO]",
+  "quote": "Policy Number: [POLICY_NO]"
  },
  "insured_persons": {
   "value": [
-   "Ramesh Kumar",
-   "Lakshmi Kumar"
+   "[NAME_2]",
+   "[NAME_1]"
   ],
-  "quote": "Insured Persons: Ramesh Kumar, Lakshmi Kumar"
+  "quote": "Insured Persons: [NAME_2], [NAME_1]"
  },
  "sum_insured": {
   "value": 300000,
@@ -40,7 +40,7 @@
    "hospital bill",
    "proof of payment",
    "discharge summary",
-   "prescriptions",
+   "doctor's prescriptions",
    "diagnostic reports"
   ],
   "quote": "To claim reimbursement, lodge these documents: duly signed claim form; original itemised hospital bill; proof of payment; discharge summary; doctor's prescriptions for medicines bought; diagnostic reports."

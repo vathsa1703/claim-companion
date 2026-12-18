@@ -1,14 +1,14 @@
 {
  "policy_number": {
-  "value": "SHS-2026-000123",
-  "quote": "Policy Number: SHS-2026-000123"
+  "value": "[POLICY_NO]",
+  "quote": "Policy Number: [POLICY_NO]"
  },
  "insured_persons": {
   "value": [
-   "Ramesh Kumar",
-   "Lakshmi Kumar"
+   "[NAME_2]",
+   "[NAME_1]"
   ],
-  "quote": "Insured Persons: Ramesh Kumar, Lakshmi Kumar"
+  "quote": "Insured Persons: [NAME_2], [NAME_1]"
  },
  "sum_insured": {
   "value": 500000,
@@ -56,6 +56,6 @@
    "attendant charges",
    "toiletries"
   ],
-  "quote": "Non-medical items and consumables listed in Annexure I are not payable."
+  "quote": "Gloves, syringes, masks, cotton, crepe bandage, admission kit, attendant charges, toiletries."
  }
 }

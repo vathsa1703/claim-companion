@@ -7,6 +7,8 @@ import os
 import urllib.request
 from pathlib import Path
 
+from .redact import Redactor
+
 
 def _load_env():
     """Read GROQ_API_KEY from a local .env file (gitignored) if present."""
@@ -45,7 +47,14 @@ def _chat(messages, max_tokens=300):
         return json.load(r)["choices"][0]["message"]["content"].strip()
 
 
-def extract_fields(text: str) -> dict:
+def chat_safe(messages, redactor, max_tokens=300) -> str:
+    """Like _chat, but personal details are replaced by placeholders on the way out and put
+    back in the answer. Use this for anything that carries names, policy numbers or IDs."""
+    safe = [{**m, "content": redactor.redact(m["content"])} for m in messages]
+    return redactor.restore(_chat(safe, max_tokens))
+
+
+def extract_fields(text: str, names=()) -> dict:
     """LLM fallback for messy OCR text when the rules find nothing. Returns only
     patient name and dates as strings; every numeric check still runs in Python."""
     if not available():
@@ -53,15 +62,16 @@ def extract_fields(text: str) -> dict:
     prompt = ("From this medical document text, return JSON with keys patient_name, date (dd/mm/yyyy), "
               "admission_date, discharge_date. Use null when absent. Do not guess.\n\n" + text[:3000])
     try:
-        out = _chat([{"role": "user", "content": prompt}], 200)
+        # The patient name must come back, so only the labelled names are masked and then restored.
+        out = chat_safe([{"role": "user", "content": prompt}], Redactor.from_text(text[:3000], names=names), 200)
         out = out[out.find("{"): out.rfind("}") + 1]
         return {k: v for k, v in json.loads(out).items() if v}
     except Exception:
         return {}
 
 
-def answer(question: str, clauses: list, language: str = "English") -> tuple[str, bool]:
-    """Return (text, used_llm)."""
+def answer(question: str, clauses: list, language: str = "English", names=()) -> tuple[str, bool]:
+    """Return (text, used_llm). Names, policy numbers and IDs are masked before anything leaves the machine."""
     context = "\n".join(f"[{c.cid}] {c.text}" for c in clauses)
     if not clauses:
         return "Your policy wording does not seem to cover this. Please check with the insurer.", False
@@ -72,7 +82,7 @@ def answer(question: str, clauses: list, language: str = "English") -> tuple[str
                 {"role": "user", "content": f"Clauses:\n{context}\n\nQuestion: {question}\n"
                                             f"Answer in {LANG.get(language, 'English')}."}]
     try:
-        return _chat(messages), True
+        return chat_safe(messages, Redactor.from_text(context + "\n" + question, names=names)), True
     except Exception as e:  # network or key problem: fall back, never crash the demo
         top = clauses[0]
         return f"(AI explanation unavailable: {type(e).__name__}) From clause [{top.cid}]: {top.text}", False
