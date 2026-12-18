@@ -123,3 +123,18 @@ def test_extract_fields_masks_the_document_but_returns_the_real_patient(monkeypa
     got = explain.extract_fields("Pt. Name: Ramesh Kumar\nPhone 9876543210\nDate: 12/12/2026")
     assert "Ramesh" not in json.dumps(seen["m"]) and "9876543210" not in json.dumps(seen["m"])
     assert got == {"patient_name": "Ramesh Kumar", "date": "12/12/2026"}
+
+
+def test_nothing_is_sent_when_ai_reading_is_off(monkeypatch):
+    from claim_companion.ai_document import read_document
+    from claim_companion.documents import Document
+    from claim_companion.policy import Clause
+
+    def boom(*_a, **_k):
+        raise AssertionError("the model was called with AI reading off")
+    monkeypatch.setattr(explain, "available", lambda: True)
+    monkeypatch.setattr(explain, "_chat", boom)
+    text, used = explain.answer("Is room rent covered?", [Clause("3.2", "Coverage", "Room rent up to 1%.")], use_ai=False)
+    assert not used and "Room rent up to 1%." in text
+    assert ai_policy.read_policy(B, parse_clauses(B), boom, use_ai=False)[2] == "rules"
+    assert read_document(Document(name="a.pdf", text="Final Bill", source="pdf"), boom, use_ai=False).ai_mode == "rules"

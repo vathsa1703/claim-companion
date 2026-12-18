@@ -4,49 +4,85 @@ Prototype for the Paytm Build for India AI Hackathon (Theme 4: Insurance). Team 
 
 **Paid a hospital or pharmacy bill? Claim Companion tells you what your insurance covers, and gets your claim ready.**
 
-> All sample data is fictional: the insurer, policy, hospital, pharmacy and patient are invented. No real patient data is used or stored.
+> All sample data is fictional: the insurers, policies, hospitals, pharmacies and patients are invented. No real patient data is used.
 
 ## What works today
-1. **Payment trigger** (`trigger.py`): an opted-in healthcare payment (merchant category codes for doctors, hospitals, labs and pharmacies) creates an invitation. Nothing is opened until the user picks the patient.
-2. **AI policy reading, checked by code** (`ai_policy.py`): the language model reads *any* policy wording and proposes each term the checks need (sum insured, room-rent cap, pre/post-hospitalisation days, claim deadline, KYC limit, required documents, non-payable items), each with an exact quote. Code then gives every term one of four states:
-   - **Verified**: the quote is word for word in the policy, the value is in the quote, the clause is about this term, the value is plausible, and no other clause disagrees.
-   - **Needs review**: the quote is real but the topic, an unusual value or a conflicting clause makes it doubtful. Shown to the user, not used.
-   - **Rejected**: invented clause or misread number. Never used.
-   - **Not found**: no clause for this term.
-   Only verified terms reach the claim checks. The app shows each term's clause, PDF page and quote so anyone can check it. `policy.py` still splits clauses, runs BM25 retrieval for questions, and keeps a rule-based reader that understands only the first sample's wording; this reader is used when the AI switch is off.
-3. **Document reading** (`documents.py`): digital PDFs via pdfplumber; photos and scans via Tesseract OCR. Classifies each document and extracts patient name, dates, totals and bill line items.
-4. **Cross-document checks** (`checks.py`): name consistency, admission/discharge dates across bill and summary, bill arithmetic, room rent vs policy limit with proportionate-deduction estimate, non-payable consumables, post-discharge pharmacy bills inside the covered window, missing prescriptions, required documents, KYC threshold. Every finding has evidence and a clause reference.
-5. **Claim readiness checklist: N of M checks passed**, with a secondary score out of 100 (not a prediction of approval), and a **claim packet PDF** (`packet.py`).
-6. **Optional AI explanations** (`explain.py`): with `GROQ_API_KEY` set, an LLM rephrases only the retrieved clauses in English, Hindi or Kannada, citing clause numbers. Without a key it quotes the clause.
+1. **Payment trigger** (`trigger.py`): an opted-in healthcare payment (merchant category codes for doctors, hospitals, labs and pharmacies) creates an invitation. The payments are simulated. Nothing is opened until the user picks the patient.
+2. **AI policy reading, checked by code** (`ai_policy.py`): the model reads policies in different wordings and proposes each term the checks need: sum insured, room-rent cap, pre/post-hospitalisation days, claim deadline, KYC limit, required documents, non-payable items.
+3. **Long policies**: for a policy over about 14,000 characters, the app sends the schedule header and the clauses most relevant to each term, and warns if a relevant clause did not fit. Quotes are always checked against the full policy.
+4. **AI document reading, checked by code** (`ai_document.py`): reads bills, summaries, receipts and prescriptions in different layouts, from digital PDFs or photos (Tesseract OCR). A pattern reader (`documents.py`) fills fields the AI has no verified value for.
+5. **Cross-document checks** (`checks.py`): patient name (initials and small spelling differences are a warning, a different name is a blocker), admission/discharge dates, bill arithmetic, room rent against the policy limit, non-payable items, post-discharge pharmacy bills, missing prescriptions and documents, KYC. Findings show their evidence and, where one applies, the policy clause.
+6. **Claim readiness checklist: N of M checks passed**, with a secondary score out of 100, and a **claim packet PDF** (`packet.py`). It is not a prediction of approval. The score's weights are our own judgement and are not fitted to real claims.
+7. **Plain-language answers** (`explain.py`) in English, Hindi or Kannada, based on the retrieved clauses. Without a key, the app quotes the clause.
 
-**The AI proposes, the rules verify.** The model reads the policy; every number it reports must be found, word for word, in the policy before it is used. All arithmetic (room-rent caps, deductions, dates) runs in Python.
+## The AI proposes, the code verifies
+The same pattern covers policies and documents. The model must give an exact quote for every value, and code puts each one in one of four states:
+
+| State | Policy term | Document field | Used in checks? |
+|---|---|---|---|
+| **Verified** | The quote is in the policy, the number is in the quote, the topic matches, the value is plausible and no clause conflicts | The quote is in the document, the amount, date or name is in the quote, and the line items add up to the total | Yes |
+| **Needs review** | The quote is real, but the topic, an unusual value or a conflicting clause makes it doubtful | The items do not add up, the dates may be swapped, or the document type does not fit its words | No* |
+| **Rejected** | Invented clause or misread number | Invented line, wrong amount, or a line counted twice | No |
+| **Not found** | The AI found no clause | The AI found no value | No |
+
+\* One exception: a bill total that is really printed on the bill, but does not match its items, is passed to the arithmetic check so the user is told.
+
+For photos, a quote may differ slightly from the OCR text, but every number in it must be in the document. All arithmetic (totals, discounts, room-rent caps, deductions, date windows) runs in Python.
 
 ### Why the AI is essential
-`sample_data/policy/secure_care_plus_policy.pdf` says the same things as the first sample in different words ("1.5% of the Basic Cover for every day of stay", "lodged within 45 days"). With the **AI reads the policy** switch off, the rule-based reader finds no room-rent cap, deadline or pre/post days, so the app misses the room-rent overrun and the missing prescription and reports **82/100**. With the AI on it reads every term, finds both problems and reports **62/100**.
+`secure_care_plus_policy.pdf` says the same things as the first sample in different words ("1.5% of the Basic Cover for every day of stay"). On the "As first uploaded" claim:
 
-### Accuracy test
-`python scripts/eval_ai_policy.py` is a stress test of the verifier on both sample policies. It feeds invented clauses, misread numbers, quotes from the wrong term and self-contradicting policies: **0 of 44 wrong values reach the checks, 12 of 12 correct values are accepted**. `python scripts/eval_ai_policy.py --live` runs the real model on both policies and scores each term against the answer key.
+| AI reading | Checks that could run | Score | What it misses |
+|---|---|---|---|
+| On | 12 (8 passed) | 62 | |
+| Off | 7 (5 passed) | 82 | The room-rent overrun and the missing prescription |
 
-### Recorded runs (offline demo)
-Each successful live reading is saved to `ai_cache/` (keyed by the policy text). Without a network or key, the app reuses the saved run and labels it "Recorded AI run". Only fictional sample policies are read, so the cache holds no personal data.
+The higher score with AI off is the problem: it looks better because the app could not read the terms.
+
+## Accuracy
+Both scripts run offline. Add `--live` to ask the real model.
+
+**Policies**, `python scripts/eval_ai_policy.py`: a stress test that feeds the verifier invented clauses, misread numbers, quotes about another term and contradicting clauses.
+
+| | Result |
+|---|---|
+| Wrong values that reach the checks | 0 of 44 |
+| Correct values accepted | 12 of 12 |
+| Live model on both sample policies | 12 of 12 correct |
+
+**Documents**, `python scripts/eval_documents.py`: two bills in other layouts and one blurred, tilted photo (`sample_data/realistic/`), using the AI runs saved in `ai_cache/`.
+
+| 21 fields | Correct | Missing | Wrong |
+|---|---|---|---|
+| Pattern reader alone | 1 | 19 | 1 |
+| AI + verification | 20 | 1 | 0 |
+
+The miss is the date on the photo. In the stress test on these documents, 0 of 30 wrong values were used and 21 of 21 correct values were accepted.
+
+**Limits of these numbers.** The set is small and fictional, and we made it ourselves. Early runs on it showed that discounts were mishandled and that an "IPD Bill" could go unrecognised; we fixed both, so it is not an unseen test set. The model's answers also vary a little between runs: it read the photo's date in earlier runs.
+
+## Privacy
+Before any text goes to the model, `redact.py` replaces the patient's and insured persons' names, policy numbers, phone numbers, email addresses and ID-like numbers with placeholders such as `[NAME_1]`. The originals are put back on this machine before verification, so quotes still match.
+
+- **Still sent:** amounts, dates, diagnoses, medicines, and hospital and doctor names. A name the app does not recognise, such as one garbled by OCR, can get through.
+- **Saved on this machine:** the model's masked answer, in `ai_cache/`, so the same file is not sent twice. It can include medical details. This folder is in git because it holds the sample runs for the offline demo, so do not commit it after trying real documents.
+- **AI reading off:** nothing is sent.
 
 ## Run
 ```bash
 pip install -r requirements.txt        # plus Tesseract OCR installed on the system
-python scripts/make_sample_data.py     # writes fictional sample documents
-python -m pytest -q                    # 22 tests (no network needed)
+python -m pytest -q                    # 116 tests (no network needed)
 streamlit run app.py
 ```
+The sample documents are included. `python scripts/make_sample_data.py` regenerates them all; add `--realistic` to regenerate only `sample_data/realistic/`.
+
+**AI setup:** copy `.env.example` to `.env` in this folder and add your Groq key (`GROQ_API_KEY=...`). `.env` is gitignored; never commit it. The default model is `openai/gpt-oss-120b`; set `GROQ_MODEL` to change it.
+
+**Offline demo:** saved AI runs for the sample policies and documents are in `ai_cache/`. Without a network or key the app uses them and labels them "Recorded AI run". Saved document runs are used even when a key is set, so repeat readings do not use up the rate limit.
 
 ## Demo scenario
-- "As first uploaded": discharge date mismatch, no prescription for post-discharge medicines, room rent above the limit, consumables on the bill. Claim readiness checklist: 8 of 12 checks passed (score 62/100).
-- "After fixing": corrected discharge summary and the prescription added. Claim readiness checklist: 10 of 12 checks passed (score 92/100); the pharmacy bill (₹2,140) is flagged as potentially claimable under clause 3.4.
+- "As first uploaded": discharge date mismatch, no prescription for post-discharge medicines, room rent above the limit, consumables on the bill. 8 of 12 checks passed (score 62/100).
+- "After fixing": corrected discharge summary and the prescription added. 10 of 12 checks passed (score 92/100). The pharmacy bill (₹2,140) is flagged as potentially claimable under clause 3.4.
 
 ## Not built yet
 Real Paytm or insurer integrations, family accounts, voice, and the rejection-letter decoder.
-
-## AI setup
-Copy `.env.example` to `.env` and add your Groq key (`GROQ_API_KEY=...`). The `.env` file is gitignored; never commit it. With a key, the AI reads policies live and rephrases answers in English, Hindi or Kannada.
-
-## Demo video
-`demo.mp4` (about 75 seconds): payment detection, patient choice, policy facts with clause citations, document reading including OCR on a photo, readiness 62 with two must-fix issues, then 92 after the corrected discharge summary and prescription are added, and the claim packet.

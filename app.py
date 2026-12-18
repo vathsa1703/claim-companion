@@ -99,9 +99,12 @@ with st.sidebar:
             "- Before sending, **names, policy numbers, phone numbers, e-mail addresses and ID numbers are replaced** "
             "with placeholders like `[NAME_1]` or `[POLICY_NO]`. They are put back on this device, so the checks still "
             "run on your real documents.\n"
-            "- Amounts, dates and day counts are sent, because the AI needs them to read the policy.\n"
-            "- The mapping from placeholder to real value is kept in memory for that one request. It is never saved or sent.\n"
-            "- Documents you upload are not stored by this app. A saved AI run keeps only the masked answer, never your name.")
+            "- **Still sent**, because the AI needs them: amounts, dates, diagnoses, tests and medicines, and the names of "
+            "hospitals and doctors. A name the app does not recognise as the patient's (for example, one a blurry photo garbled) "
+            "may also get through.\n"
+            "- The mapping from placeholder to real value stays in memory. It is never saved or sent.\n"
+            "- The AI's masked answer is saved on this device (`ai_cache/`) so the same file is not sent twice. "
+            "The uploaded file itself is not saved.")
 
 # 2 ---------------------------------------------------------------------------
 step(2, "Who is the patient?")
@@ -193,7 +196,7 @@ hits = index.search(q)
 @st.cache_data(show_spinner="Asking the AI…")
 def ask(question, cids, _clauses, language, names, policy_key, live):
     """Cached, so a click elsewhere on the page does not spend another model request. A failed call is not cached."""
-    text, used = explain.answer(question, _clauses, language, names=names)
+    text, used = explain.answer(question, _clauses, language, names=names, use_ai=live)
     if live and _clauses and not used:
         raise RuntimeError(text)
     return text, used
@@ -201,14 +204,14 @@ def ask(question, cids, _clauses, language, names, policy_key, live):
 
 try:
     text, used = ask(q, tuple(h[0].cid for h in hits), [h[0] for h in hits], lang, (patient, *facts.insured_persons),
-                     hashlib.sha1(pol_bytes).hexdigest(), explain.available())
+                     hashlib.sha1(pol_bytes).hexdigest(), use_ai and explain.available())
 except RuntimeError as e:
     text, used = str(e), False
 st.success(text)
 for cl, _ in hits[:2]:
     st.markdown(f'<div class="clause"><b>[{cl.cid}] {cl.section}</b> · {cl.text}</div>', unsafe_allow_html=True)
 if not used:
-    st.markdown('<span class="note">Quoting the clause directly. Add GROQ_API_KEY to .env for plain-language Hindi/Kannada answers.</span>',
+    st.markdown('<span class="note">Quoting the clause directly. Switch AI reading on and add GROQ_API_KEY to .env for plain-language Hindi/Kannada answers.</span>',
                 unsafe_allow_html=True)
 
 # 4 ---------------------------------------------------------------------------

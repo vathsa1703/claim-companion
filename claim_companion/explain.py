@@ -89,12 +89,12 @@ def extract_fields(text: str, names=()) -> dict:
         return {}
 
 
-def answer(question: str, clauses: list, language: str = "English", names=()) -> tuple[str, bool]:
+def answer(question: str, clauses: list, language: str = "English", names=(), use_ai: bool = True) -> tuple[str, bool]:
     """Return (text, used_llm). Names, policy numbers and IDs are masked before anything leaves the machine."""
     context = "\n".join(f"[{c.cid}] {c.text}" for c in clauses)
     if not clauses:
         return "Your policy wording does not seem to cover this. Please check with the insurer.", False
-    if not available():
+    if not use_ai or not available():      # AI switched off: nothing is sent
         top = clauses[0]
         return f"From clause [{top.cid}]: {top.text}", False
     messages = [{"role": "system", "content": SYSTEM},
