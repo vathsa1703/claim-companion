@@ -1,0 +1,61 @@
+{
+ "policy_number": {
+  "value": "SHS-2026-000123",
+  "quote": "Policy Number: SHS-2026-000123"
+ },
+ "insured_persons": {
+  "value": [
+   "Ramesh Kumar",
+   "Lakshmi Kumar"
+  ],
+  "quote": "Insured Persons: Ramesh Kumar, Lakshmi Kumar"
+ },
+ "sum_insured": {
+  "value": 500000,
+  "quote": "Sum Insured: Rs 5,00,000 per policy year"
+ },
+ "room_rent_pct": {
+  "value": 1,
+  "quote": "Room rent is payable up to 1% of the sum insured per day."
+ },
+ "pre_days": {
+  "value": 30,
+  "quote": "Medical expenses incurred up to 30 days before the date of admission are covered, provided they relate to the same condition."
+ },
+ "post_days": {
+  "value": 60,
+  "quote": "Medical expenses incurred up to 60 days after the date of discharge are covered, including medicines prescribed by the treating doctor, provided they relate to the same condition."
+ },
+ "submit_within_days": {
+  "value": 30,
+  "quote": "Reimbursement claims must be submitted within 30 days of the date of discharge."
+ },
+ "kyc_above": {
+  "value": 100000,
+  "quote": "KYC documents of the proposer are required for claims above Rs 1,00,000."
+ },
+ "required_docs": {
+  "value": [
+   "claim form",
+   "original hospital bill with itemised breakdown",
+   "payment receipt",
+   "discharge summary",
+   "prescriptions for medicines purchased",
+   "investigation reports"
+  ],
+  "quote": "For reimbursement claims, submit the following documents: claim form; original hospital bill with itemised breakdown; payment receipt; discharge summary; prescriptions for medicines purchased; investigation reports."
+ },
+ "non_payable": {
+  "value": [
+   "gloves",
+   "syringes",
+   "masks",
+   "cotton",
+   "crepe bandage",
+   "admission kit",
+   "attendant charges",
+   "toiletries"
+  ],
+  "quote": "Non-medical items and consumables listed in Annexure I are not payable."
+ }
+}

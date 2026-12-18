@@ -1,0 +1,62 @@
+{
+ "policy_number": {
+  "value": "SCP-2026-778812",
+  "quote": "Policy Number: SCP-2026-778812"
+ },
+ "insured_persons": {
+  "value": [
+   "Ramesh Kumar",
+   "Lakshmi Kumar"
+  ],
+  "quote": "Insured Persons: Ramesh Kumar, Lakshmi Kumar"
+ },
+ "sum_insured": {
+  "value": 300000,
+  "quote": "Basic Cover: Rs 3,00,000 for each policy year"
+ },
+ "room_rent_pct": {
+  "value": 1.5,
+  "quote": "Accommodation charges, covering room, boarding and nursing, are admissible up to a ceiling of 1.5% of the Basic Cover for every day of stay."
+ },
+ "pre_days": {
+  "value": 45,
+  "quote": "We also reimburse expenses incurred during the 45 days preceding admission, when they relate to the same illness."
+ },
+ "post_days": {
+  "value": 90,
+  "quote": "Expenses for medicines and follow-up consultations are reimbursed for 90 days following discharge, when advised by the treating doctor."
+ },
+ "submit_within_days": {
+  "value": 45,
+  "quote": "The claim must be lodged within 45 days from the date of discharge."
+ },
+ "kyc_above": {
+  "value": 200000,
+  "quote": "Identity and address proof of the policyholder must accompany any claim exceeding Rs 2,00,000."
+ },
+ "required_docs": {
+  "value": [
+   "claim form",
+   "hospital bill",
+   "proof of payment",
+   "discharge summary",
+   "prescriptions",
+   "diagnostic reports"
+  ],
+  "quote": "To claim reimbursement, lodge these documents: duly signed claim form; original itemised hospital bill; proof of payment; discharge summary; doctor's prescriptions for medicines bought; diagnostic reports."
+ },
+ "non_payable": {
+  "value": [
+   "gloves",
+   "face masks",
+   "syringes",
+   "cotton",
+   "bandages",
+   "admission kit",
+   "attendant charges",
+   "toiletries",
+   "nebuliser kit"
+  ],
+  "quote": "Gloves, face masks, syringes, cotton, bandages, admission kit, attendant charges, toiletries, nebuliser kit."
+ }
+}
