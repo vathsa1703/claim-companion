@@ -1,0 +1,11 @@
+{
+  "name": "claim-companion-pern",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "npm --prefix server install && npm --prefix client install",
+    "start": "node run.mjs start",
+    "dev": "node run.mjs dev",
+    "test": "node run.mjs test"
+  }
+}
