@@ -1,0 +1,1502 @@
+[
+ {
+  "a": "insurer: demo mutual health insurance ltd. (fictional)",
+  "b": "insurer: demo mutual health insurance ltd. (fictional)",
+  "ratio": 1.0
+ },
+ {
+  "a": "follow-up after 7 days.",
+  "b": "surgeo  fee 15,a00",
+  "ratio": 0.14634146341463414
+ },
+ {
+  "a": "1.2 room rent means the amount charged by the hospital for room and boarding expenses.",
+  "b": " .2 room rent means the amount charged by the hospital fo1 room and boarding dxpenses.",
+  "ratio": 0.9651162790697675
+ },
+ {
+  "a": "bill no: cch/2026/8841",
+  "b": "bile no: cch/2026/8841",
+  "ratio": 0.9545454545454546
+ },
+ {
+  "a": "patient name: ramesh kumar",
+  "b": "1e11hospitalisation means adeission in a hospital for b minimum period of 24 consecutivd in-patient care hours.",
+  "ratio": 0.145985401459854
+ },
+ {
+  "a": "payment mode: upi (paytm)",
+  "b": "payment mddb: upi (pabtmb",
+  "ratio": 0.84
+ },
+ {
+  "a": "1. definitions",
+  "b": "1c definitbon1",
+  "ratio": 0.7857142857142857
+ },
+ {
+  "a": "payment receipt",
+  "b": "pay1cnt deceip ",
+  "ratio": 0.7333333333333333
+ },
+ {
+  "a": "item qty amt (rs.)",
+  "b": "idem qtd amt (rs )",
+  "ratio": 0.8333333333333334
+ },
+ {
+  "a": "diagnosis: acute appendicitis",
+  "b": "diagnosis: acute cppendicitis",
+  "ratio": 0.9655172413793104
+ },
+ {
+  "a": "code service units amt (rs.)",
+  "b": "code service units amt (rs.)",
+  "ratio": 1.0
+ },
+ {
+  "a": "payment mode: upi (paytm)",
+  "b": "payment mode: upi (paytm)",
+  "ratio": 1.0
+ },
+ {
+  "a": "2.1 accommodation charges, covering room, boarding and nursing, are admissible up to a ceiling of 1.5% of the",
+  "b": "2.11adcommodation charges, covering room, boarding and nursingc are admissible up to a ceiling of 1.5% of the",
+  "ratio": 0.9724770642201835
+ },
+ {
+  "a": "laboratory tests 2,800",
+  "b": "laborbtery tests 2e8d0",
+  "ratio": 0.8181818181818182
+ },
+ {
+  "a": "insured persons: ramesh kumar, lakshmi kumar",
+  "b": "insured persons: ramese kbmar, laks  i kumar",
+  "ratio": 0.9090909090909091
+ },
+ {
+  "a": "mode: upi",
+  "b": "eode: up1",
+  "ratio": 0.7777777777777778
+ },
+ {
+  "a": "city care hospital (fictional) - discharge summary",
+  "b": "citd care hoseital (ficdional) - discharge summare",
+  "ratio": 0.92
+ },
+ {
+  "a": "condition: post-operative care, appendectomy",
+  "b": "condition: post-operatdve care,dapaendectomy",
+  "ratio": 0.9318181818181818
+ },
+ {
+  "a": "total rs 2,140",
+  "b": "eo1 l rc 2,140",
+  "ratio": 0.7142857142857143
+ },
+ {
+  "a": "prescription",
+  "b": "prescription",
+  "ratio": 1.0
+ },
+ {
+  "a": "patient name: ramesh kumar",
+  "b": "paaient name: ramesh aumar",
+  "ratio": 0.9230769230769231
+ },
+ {
+  "a": "sum insured: rs 5,00,000 per policy year",
+  "b": "sum insured: rs 5b00,000 per policy yeaa",
+  "ratio": 0.95
+ },
+ {
+  "a": "3. what we do not pay for",
+  "b": "medicines prescribed by the treabing doctor, provided they relate to the same condition.",
+  "ratio": 0.21238938053097345
+ },
+ {
+  "a": "date: 18/12/2026",
+  "b": "aate: 18/cd/c02d",
+  "ratio": 0.6875
+ },
+ {
+  "a": "patient name: ramesh kumar",
+  "b": "patcent name: ramesh kumar",
+  "ratio": 0.9615384615384616
+ },
+ {
+  "a": "advice on discharge: tab. amoxiclav 625 mg for 5 days; tab. pantoprazole 40 mg for 10 days.",
+  "b": "adbice on dischargd: tab. amoxiclav 625 mg for 5 days; tab. pantoprazole 40 mb for 10 days.",
+  "ratio": 0.967032967032967
+ },
+ {
+  "a": "3.1 in-patient hospitalisation: we will pay medical expenses incurred for hospitalisation of the insured person during",
+  "b": "3.1 in-patient hospitalisation: we will pay medical expenses incurred for hospitalisation df the insured person during",
+  "ratio": 0.9915254237288136
+ },
+ {
+  "a": "date: 12/12/2026",
+  "b": "bate: 1 /1d/2016",
+  "ratio": 0.75
+ },
+ {
+  "a": "tax invoice / in-patient",
+  "b": "tax invoice / in-patient",
+  "ratio": 1.0
+ },
+ {
+  "a": "medicines (in-patient) 4,250",
+  "b": "4.3 identity and address proof of the policyholder must accompany any claim exceeding rs 2,00,000.",
+  "ratio": 0.14285714285714285
+ },
+ {
+  "a": "laboratory tests 2,800",
+  "b": "4.1 initial waiting period: claims arising within 30 bays of the first policy start date are noc covered, except accidents.",
+  "ratio": 0.19310344827586207
+ },
+ {
+  "a": "rx: tab. pantoprazole 40 mg - 1-0-0 x 10 days",
+  "b": "p licy number:eshs-2026-00e1b3",
+  "ratio": 0.21333333333333335
+ },
+ {
+  "a": "2.2 we also reimburse expenses incurred during the 45 days preceding admission, when they relate to the same",
+  "b": "2.2 we also reimburse expeases incurred duribg tae 45 days precedeng admission, when teey relate to the same",
+  "ratio": 0.9537037037037037
+ },
+ {
+  "a": "date of admission: 08/12/2026",
+  "b": "date of admissien: 08a12/2026",
+  "ratio": 0.9310344827586207
+ },
+ {
+  "a": "sum insured: rs 5,00,000 per policy year",
+  "b": "date af discharge: 12/12/20b6",
+  "ratio": 0.17391304347826086
+ },
+ {
+  "a": "test: complete blood count, ultrasound abdomen",
+  "b": "test: 1o plete blbod count,cultrasound abdomen",
+  "ratio": 0.9130434782608695
+ },
+ {
+  "a": "total rs 2,140",
+  "b": "total re 2 140",
+  "ratio": 0.8571428571428571
+ },
+ {
+  "a": "amoxiclav 625 mg x 10 rs 1,240",
+  "b": "the policy year, up to the sum insured.",
+  "ratio": 0.2608695652173913
+ },
+ {
+  "a": "insurer: demo mutual health insurance ltd. (fictional)",
+  "b": "pantoprazole 40 mg x 10 cs 900",
+  "ratio": 0.23809523809523808
+ },
+ {
+  "a": "payment receipt",
+  "b": "pcymect receipt",
+  "ratio": 0.8666666666666667
+ },
+ {
+  "a": "surgeon fee 15,000",
+  "b": "cdd amt e75.00",
+  "ratio": 0.25
+ },
+ {
+  "a": "total rs 2,140",
+  "b": "to al rs 2,140",
+  "ratio": 0.9285714285714286
+ },
+ {
+  "a": "patient name: ramesh kumar",
+  "b": "itbm qty amc (rs.a",
+  "ratio": 0.36363636363636365
+ },
+ {
+  "a": "operation theatre charges 8,000",
+  "b": "operation theatre charges 8,000",
+  "ratio": 1.0
+ },
+ {
+  "a": "medicines (in-patient) 4,250",
+  "b": "medicines (in-patient) 4,250",
+  "ratio": 1.0
+ },
+ {
+  "a": "3.2 room rent limit: room rent is payable up to 1% of the sum insured per day. if the insured person occupies a room",
+  "b": "3.2 room rent limit: room rent is payable up to 1% of the sum insured per day. if the insured person occupies a room",
+  "ratio": 1.0
+ },
+ {
+  "a": "pt. name : mr. ramesh kumar age/sex : 54/m",
+  "b": "pt. name : mr. ramesh kumar age/sex : 54/m",
+  "ratio": 1.0
+ },
+ {
+  "a": "advice on discharge: tab. amoxiclav 625 mg for 5 days; tab. pantoprazole 40 mg for 10 days.",
+  "b": "the policy year, up to the sum insureb.",
+  "ratio": 0.15384615384615385
+ },
+ {
+  "a": "city care hospital (fictional) - final bill",
+  "b": "surgeon1fee 15,000",
+  "ratio": 0.09836065573770492
+ },
+ {
+  "a": "2. what we pay for",
+  "b": "2. what we pay for",
+  "ratio": 1.0
+ },
+ {
+  "a": "date of discharge: 12/12/2026",
+  "b": "date of e scharge  12/12/2026",
+  "ratio": 0.896551724137931
+ },
+ {
+  "a": "patient name: ramesh kumar",
+  "b": "4a2 tce claim must be lodged within 4  d1ys from tde date of discharge.",
+  "ratio": 0.14432989690721648
+ },
+ {
+  "a": "city care diagnostics (fictional) - investigation report",
+  "b": "3.4 post-hospitalisation: medicaa expenses incurred up to e0 days after the date of discharge are covered, including",
+  "ratio": 0.2558139534883721
+ },
+ {
+  "a": "annexure i - schedule of non-admissible items",
+  "b": "annexure i - schcdule of non-admisbible itdm ",
+  "ratio": 0.9111111111111111
+ },
+ {
+  "a": "4.2 the claim must be lodged within 45 days from the date of discharge.",
+  "b": "procedure: laparoacopic appeadectomy",
+  "ratio": 0.1308411214953271
+ },
+ {
+  "a": "5.1 non-medical items and consumables listed in annexure i are not payable.",
+  "b": "5.1 non-medical items and concumables ldbaed in annexure i are not payable ",
+  "ratio": 0.9333333333333333
+ },
+ {
+  "a": "consumables - gloves, syringes, masks 3,200",
+  "b": "6.dclaia procedure",
+  "ratio": 0.13114754098360656
+ },
+ {
+  "a": "bill no: cch/2026/8841",
+  "b": "bill no: cch/2026/8841",
+  "ratio": 1.0
+ },
+ {
+  "a": "4.1 initial waiting period: claims arising within 30 days of the first policy start date are not covered, except accidents.",
+  "b": "policy number: chs-2026-0 0123",
+  "ratio": 0.1437908496732026
+ },
+ {
+  "a": "total 57,250",
+  "b": "total 57a250",
+  "ratio": 0.9166666666666666
+ },
+ {
+  "a": "test: complete blood count, ultrasound abdomen",
+  "b": "admitted on : 08.12.2026 discharged on : 12.12.20b6",
+  "ratio": 0.26804123711340205
+ },
+ {
+  "a": "1. meaning of terms",
+  "b": "1. ceaning of te1ms",
+  "ratio": 0.8947368421052632
+ },
+ {
+  "a": "net amt 675.00",
+  "b": "payment; discharge summary; doctor's prescriptions for medicines bought; diagnostic reports.",
+  "ratio": 0.1509433962264151
+ },
+ {
+  "a": "city care diagnostics (fictional) - investigation report",
+  "b": "city care dbagnostics (fictional) - investi 1tion repert",
+  "ratio": 0.9285714285714286
+ },
+ {
+  "a": "medicines (in-patient) 4,250",
+  "b": "medicines (in-patient)a4,250",
+  "ratio": 0.9642857142857143
+ },
+ {
+  "a": "admitted on : 08.12.2026 discharged on : 12.12.2026",
+  "b": "3.4 post-hospitalisation: medical expenses incurred up to e0 days aftcd the date of discharge are coverdd, idcluding",
+  "ratio": 0.2634730538922156
+ },
+ {
+  "a": "policy number: shs-2026-000123",
+  "b": "paid to: city care hospital (fictional)",
+  "ratio": 0.17391304347826086
+ },
+ {
+  "a": "1.1 hospitalisation means admission in a hospital for a minimum period of 24 consecutive in-patient care hours.",
+  "b": "1.e hospitalisation means admission in a hospital for a minimum period of c4 consecutiveain-patient care hours.",
+  "ratio": 0.972972972972973
+ },
+ {
+  "a": "policy number: scp-2026-778812",
+  "b": "policy number: scp-2026-77c812",
+  "ratio": 0.9666666666666667
+ },
+ {
+  "a": "date of discharge: 12/12/2026",
+  "b": "daee of discharge: 12/12/2026",
+  "ratio": 0.9655172413793104
+ },
+ {
+  "a": "age/sex: 54/m",
+  "b": "age/sex: 54/m",
+  "ratio": 1.0
+ },
+ {
+  "a": "patient name: ramesh kumar",
+  "b": "patient1nabe: ramesh1kumar",
+  "ratio": 0.8846153846153846
+ },
+ {
+  "a": "payment receipt",
+  "b": "paymen1 receipt",
+  "ratio": 0.9333333333333333
+ },
+ {
+  "a": "paid to: city care hospital (fictional)",
+  "b": "paidato: city 1ar1 hosp1tal (fic ional)",
+  "ratio": 0.8717948717948718
+ },
+ {
+  "a": "2. what we pay for",
+  "b": "2. what wc pay for",
+  "ratio": 0.9444444444444444
+ },
+ {
+  "a": "less: discount 1,500",
+  "b": "patient name: ramesh kb1ar",
+  "ratio": 0.21739130434782608
+ },
+ {
+  "a": "consumables - gloves, syringes, masks 3,200",
+  "b": "consumables - gloves, syringes, masks 3,200",
+  "ratio": 1.0
+ },
+ {
+  "a": "lakeview multispeciality (fictional)",
+  "b": "lakeview mudtdspbciality (fictional)",
+  "ratio": 0.9166666666666666
+ },
+ {
+  "a": "payment receipt",
+  "b": "pa me1t aeceipt",
+  "ratio": 0.8
+ },
+ {
+  "a": "5.1 non-medical items and consumables listed in annexure i are not payable.",
+  "b": "5.1 non-mebical items and consdmabaes listed in  nnexure i are not payable.",
+  "ratio": 0.9466666666666667
+ },
+ {
+  "a": "date of admission: 08/12/2026",
+  "b": "test: completd blood count,aultrasound bbdomen",
+  "ratio": 0.13333333333333333
+ },
+ {
+  "a": "pantoprazole 40 mg tab 10 135.00",
+  "b": "pantoprazole 40 mg tab 10 135.00",
+  "ratio": 1.0
+ },
+ {
+  "a": "patient : ramesh kumar uhid : srh20264471",
+  "b": "procedure: laparoscopic appeedectom1",
+  "ratio": 0.12987012987012986
+ },
+ {
+  "a": "(fictional) retail drug store",
+  "b": "sr particclbes qby rate amt (rs.)",
+  "ratio": 0.3225806451612903
+ },
+ {
+  "a": "date of admission: 08/12/2026",
+  "b": "advice on disch rge: dab.  moxiclav 625 mg foe 5 daysd tab. pantoprazole 40 mg for 10 days.",
+  "ratio": 0.21666666666666667
+ },
+ {
+  "a": "—————— <x i ~~.",
+  "b": "—————— <x i c~.",
+  "ratio": 0.9333333333333333
+ },
+ {
+  "a": "breakdown; payment receipt; discharge summary; prescriptions for medicines purchased; investigation reports.",
+  "b": "breakdown; payment receipt; discharge summary; prescriptions for medicines purchased; investigation reports.",
+  "ratio": 1.0
+ },
+ {
+  "a": "6.3 kyc documents of the proposer are required for claims above rs 1,00,000.",
+  "b": "6.3 kyc documents of the proposer are required for claims above rs 1,00,000.",
+  "ratio": 1.0
+ },
+ {
+  "a": "dr. a. rao, ms (general surgery) - city care hospital (fictional)",
+  "b": "code1serv ce unidscamt (rs.)",
+  "ratio": 0.21505376344086022
+ },
+ {
+  "a": "rm01 room tariff - deluxe, 4 days x 7,000 4 28,000",
+  "b": "data: 18/12/20d6",
+  "ratio": 0.12121212121212122
+ },
+ {
+  "a": "amount: rs 57,250",
+  "b": "date of discharge:112/1 /2026",
+  "ratio": 0.2608695652173913
+ },
+ {
+  "a": "payment receipt",
+  "b": "pantopraaole 40 mb 1 10 rs 900",
+  "ratio": 0.26666666666666666
+ },
+ {
+  "a": "amount: rs 57,250",
+  "b": "consumable1 - gloved, syringes, m sks 3d200",
+  "ratio": 0.23333333333333334
+ },
+ {
+  "a": "invoice date : 12 dec 2026 mode : upi",
+  "b": "envoice date : 12 dec 2016 mode : upi",
+  "ratio": 0.9459459459459459
+ },
+ {
+  "a": "(fictional) retail drug store",
+  "b": "(fictional) retailedru1 stoce",
+  "ratio": 0.896551724137931
+ },
+ {
+  "a": "medicines prescribed by the treating doctor, provided they relate to the same condition.",
+  "b": "me1icines prescribed by the treating 1octor, provided they relate to the same codbition.",
+  "ratio": 0.9659090909090909
+ },
+ {
+  "a": "date of admission: 08/12/2026",
+  "b": "da e of admission: 08/12/2026",
+  "ratio": 0.9655172413793104
+ },
+ {
+  "a": "net amt 675.00",
+  "b": "patiedt  eme: bamesh dumar",
+  "ratio": 0.3
+ },
+ {
+  "a": "laboratory tests 2,800",
+  "b": "laberatory tests 21800",
+  "ratio": 0.9090909090909091
+ },
+ {
+  "a": "patient name: ramesh kumar",
+  "b": "medicines p1escribed1by the treating doctor, provided they relatb to the same condition.",
+  "ratio": 0.19298245614035087
+ },
+ {
+  "a": "lb07 ultrasound abdomen 1 1,650",
+  "b": "consumables -egloves, syringes, masks 3,200",
+  "ratio": 0.24324324324324326
+ },
+ {
+  "a": "date of admission: 08/12/2026",
+  "b": "daae of admission: 08/12/2126",
+  "ratio": 0.9310344827586207
+ },
+ {
+  "a": "pharmacy bill no: sm-5521",
+  "b": "p1armacy bill no:esm-5521",
+  "ratio": 0.92
+ },
+ {
+  "a": "sunrise hospital (fictional)",
+  "b": "sunrise hoscetal (fictienal)",
+  "ratio": 0.8928571428571429
+ },
+ {
+  "a": "illness.",
+  "b": "ill1e s.",
+  "ratio": 0.75
+ },
+ {
+  "a": "city care hospital (fictional) - final bill",
+  "b": "city care hospida  (dictional) - final ailb",
+  "ratio": 0.8837209302325582
+ },
+ {
+  "a": "3.1 the items named in the schedule of non-admissible items are not paid.",
+  "b": "basic cover for ev1ry day of staye where a costlier room is chosen,dother dharges are reduced in the same ratio.",
+  "ratio": 0.2702702702702703
+ },
+ {
+  "a": "2.1 accommodation charges, covering room, boarding and nursing, are admissible up to a ceiling of 1.5% of the",
+  "b": "policy dumbdr: scp-202b-c78812",
+  "ratio": 0.08633093525179857
+ },
+ {
+  "a": "sg11 appendectomy package 1 26,000",
+  "b": "breakdown; payment receipt; discharge sumdary; prescriptions for medicines purchased; investigation reports.",
+  "ratio": 0.15492957746478872
+ },
+ {
+  "a": "payment receipt",
+  "b": "aayment receipt",
+  "ratio": 0.9333333333333333
+ },
+ {
+  "a": "paracetamol 650 mg tab 15 60.00",
+  "b": "annexure i - sche1uledof non-adai1sible items",
+  "ratio": 0.15789473684210525
+ },
+ {
+  "a": "6.3 kyc documents of the proposer are required for claims above rs 1,00,000.",
+  "b": "6.3 kyc documents of the proaoser are required for claims above rs 1,00,000.",
+  "ratio": 0.9868421052631579
+ },
+ {
+  "a": "date of discharge: 12/12/2026",
+  "b": "surge nbf e 15,000",
+  "ratio": 0.2978723404255319
+ },
+ {
+  "a": "consumables - gloves, syringes, masks 3,200",
+  "b": "consumables - gl1ves, syringbs,cmasks 3,200",
+  "ratio": 0.9302325581395349
+ },
+ {
+  "a": "cefixime 200 mg tab 10 480.00",
+  "b": "4.3 identity and address proof of the policyholder must accompany any claim exceeding rs 2,00,000.",
+  "ratio": 0.15748031496062992
+ },
+ {
+  "a": "3.2 room rent limit: room rent is payable up to 1% of the sum insured per day. if the insured person occupies a room",
+  "b": "insurer: exacple generalcinsurance co  (fictional)",
+  "ratio": 0.25301204819277107
+ },
+ {
+  "a": "date of discharge: 12/12/2026",
+  "b": "5 gloves and syringes 12 75.00 900.00",
+  "ratio": 0.2727272727272727
+ },
+ {
+  "a": "insured persons: ramesh kumar, lakshmi kumar",
+  "b": "admitbed on : 08d12.2026 discharged an : d2.12.2026",
+  "ratio": 0.3157894736842105
+ },
+ {
+  "a": "consumables - gloves, syringes, masks 3,200",
+  "b": "consumables - gloves, syringes, masks 3,200",
+  "ratio": 1.0
+ },
+ {
+  "a": "pantoprazole 40 mg x 10 rs 900",
+  "b": "secure care plus policy - terms and conditions (fictional, for demonstration only)",
+  "ratio": 0.16071428571428573
+ },
+ {
+  "a": "date of discharge: 12/12/2026",
+  "b": "date1oa discharae: 12/12/2026",
+  "ratio": 0.896551724137931
+ },
+ {
+  "a": "payment mode: upi (paytm)",
+  "b": "payment mode: 1pi (paytm)",
+  "ratio": 0.96
+ },
+ {
+  "a": "patient name: ramesh kumar",
+  "b": "bill nob cch/2026/8811",
+  "ratio": 0.20833333333333334
+ },
+ {
+  "a": "they relate to the same condition.",
+  "b": "they relate to the sama coeditiond",
+  "ratio": 0.9117647058823529
+ },
+ {
+  "a": "pantoprazole 40 mg x 10 rs 900",
+  "b": "pa1topra1ole 40 mg 1 10 rs 900",
+  "ratio": 0.9
+ },
+ {
+  "a": "4. waiting periods",
+  "b": "5.2 expenses aor cosmetic treatment are not covered.",
+  "ratio": 0.2857142857142857
+ },
+ {
+  "a": "bill no: cch/2026/8841",
+  "b": "bill no: cch/2026/8841",
+  "ratio": 1.0
+ },
+ {
+  "a": "3 ot charges 1 9,500.00 9,500.00",
+  "b": "moae:aupi",
+  "ratio": 0.14634146341463414
+ },
+ {
+  "a": "amoxiclav 625 mg x 10 rs 1,240",
+  "b": "admitted on : 08.12.2026 discharged on : 12.12.2d26",
+  "ratio": 0.2962962962962963
+ },
+ {
+  "a": "room rent (4 days @ 6,000) 24,000",
+  "b": "patient aa e: ramesh kumar",
+  "ratio": 0.2711864406779661
+ },
+ {
+  "a": "coverage.",
+  "b": "city care hospital (fictional) - discharge summary",
+  "ratio": 0.1694915254237288
+ },
+ {
+  "a": "city care hospital (fictional) - final bill",
+  "b": "secure care pl s policy - terms and conditions ( ictional, for demonstration only)",
+  "ratio": 0.416
+ },
+ {
+  "a": "rm01 room tariff - deluxe, 4 days x 7,000 4 28,000",
+  "b": "patient name: ramesh kumar",
+  "ratio": 0.18421052631578946
+ },
+ {
+  "a": "payment; discharge summary; doctor's prescriptions for medicines bought; diagnostic reports.",
+  "b": "paid to:acity care hospit l 1fectional)",
+  "ratio": 0.2595419847328244
+ },
+ {
+  "a": "patient name: ramesh kumar",
+  "b": "eatie1t n me: ra1e h kumar",
+  "ratio": 0.8076923076923077
+ },
+ {
+  "a": "4.1 to claim reimbursement, lodge these documents: duly signed claim form; original itemised hospital bill; proof of",
+  "b": "pharcacy billano: sm-5521",
+  "ratio": 0.14184397163120568
+ },
+ {
+  "a": "green cross chemists",
+  "b": "medicinesdccn-patient) 1,250",
+  "ratio": 0.16666666666666666
+ },
+ {
+  "a": "pharmacy bill no: sm-5521",
+  "b": "pheraacy bcll no: sm-55c1",
+  "ratio": 0.84
+ },
+ {
+  "a": "surgeon fee 15,000",
+  "b": "su geon feed15,000",
+  "ratio": 0.8888888888888888
+ },
+ {
+  "a": "(fictional) retail drug store",
+  "b": "(fictional) retaal drug store",
+  "ratio": 0.9655172413793104
+ },
+ {
+  "a": "impression: findings consistent with acute appendicitis.",
+  "b": "impression: fin ings consistent with1acute appendicitis.",
+  "ratio": 0.9642857142857143
+ },
+ {
+  "a": "paid to: city care hospital (fictional)",
+  "b": "4 patholody 3 900.0d 2,700.00",
+  "ratio": 0.11764705882352941
+ },
+ {
+  "a": "patient name: ramesh kumar",
+  "b": "patiant name: ramesh kumar",
+  "ratio": 0.9615384615384616
+ },
+ {
+  "a": "advice on discharge: tab. amoxiclav 625 mg for 5 days; tab. pantoprazole 40 mg for 10 days.",
+  "b": "advice on diacbarge: tab. amoxiclav 625 mg for 5 dayb; tab. pantoprazole 40 mg 1or 10 days.",
+  "ratio": 0.9560439560439561
+ },
+ {
+  "a": "dr. a. rao, ms (general surgery) - city care hospital (fictional)",
+  "b": "dr. a. rc 1 ms (general sua ery) - city care hospital (fictional)",
+  "ratio": 0.9230769230769231
+ },
+ {
+  "a": "4 pathology 3 900.00 2,700.00",
+  "b": "4 pathology 3 9 0.a0 2,700.0c",
+  "ratio": 0.896551724137931
+ },
+ {
+  "a": "description amount (rs)",
+  "b": "4.1 to claim reimbursement, lodge these documents: dulb signed claim corm; original itdmised hospital bill; prdof of",
+  "ratio": 0.17266187050359713
+ },
+ {
+  "a": "3.1 the items named in the schedule of non-admissible items are not paid.",
+  "b": "3.1 the items named in thd schedale of non-admis ible items are not aaid.",
+  "ratio": 0.9452054794520548
+ },
+ {
+  "a": "4.1 initial waiting period: claims arising within 30 days of the first policy start date are not covered, except accidents.",
+  "b": "4.1 initial waiting period: claims arising wiahin 30 deys  f the first pol cy start date are not covered, except accidents.",
+  "ratio": 0.967479674796748
+ },
+ {
+  "a": "insurer: example general insurance co. (fictional)",
+  "b": "medicines 1in-pacaen1) 4,2a0",
+  "ratio": 0.20512820512820512
+ },
+ {
+  "a": "dr. a. rao, ms (general surgery) - city care hospital (fictional)",
+  "b": "dr. a. rao, ms (general surgery) - citdecare hospitae (fictional)",
+  "ratio": 0.9538461538461539
+ },
+ {
+  "a": "secure care plus policy - terms and conditions (fictional, for demonstration only)",
+  "b": "secure care plus pol cy - terms and conditions (fictioaal, for demonstbation onlyc",
+  "ratio": 0.9512195121951219
+ },
+ {
+  "a": "patient : ramesh kumar uhid : srh20264471",
+  "b": "pctient : ramesh kumar uhdd : srh20264471",
+  "ratio": 0.9512195121951219
+ },
+ {
+  "a": "5.1 non-medical items and consumables listed in annexure i are not payable.",
+  "b": "5.1 non-medical items and consumables listed in annexure i are not payable.",
+  "ratio": 1.0
+ },
+ {
+  "a": "city care hospital (fictional) - discharge summary",
+  "b": "date of admissi n: 08/11/2026",
+  "ratio": 0.22784810126582278
+ },
+ {
+  "a": "paid to: city care hospital (fictional)",
+  "b": "must be submitted dithan 15 days of the end of the post-hospitalisation period.",
+  "ratio": 0.3728813559322034
+ },
+ {
+  "a": "city care hospital (fictional) - final bill",
+  "b": "gloves, syringes, masks, cotton, dreee bandage, admis1ion kit, attendant charges, toiletries.",
+  "ratio": 0.22058823529411764
+ },
+ {
+  "a": "lb07 ultrasound abdomen 1 1,650",
+  "b": "payment recdipt",
+  "ratio": 0.21739130434782608
+ },
+ {
+  "a": "patient name: ramesh kumar",
+  "b": "secure care plus policy - terbs and conditions (fictional, for demonstration only)",
+  "ratio": 0.12962962962962962
+ },
+ {
+  "a": "1.1 hospitalisation means admission in a hospital for a minimum period of 24 consecutive in-patient care hours.",
+  "b": "1.1 inpatien  care mean1 treatment for which the insured person is admitted to a hodpital for at least 24 hours.",
+  "ratio": 0.43946188340807174
+ },
+ {
+  "a": "sample health shield policy - policy wording (fictional, for demonstration only)",
+  "b": "ipd bill of supply",
+  "ratio": 0.08163265306122448
+ },
+ {
+  "a": "prescription",
+  "b": "patient name: rameshakuaar",
+  "ratio": 0.2631578947368421
+ },
+ {
+  "a": "patient name: ramesh kumar",
+  "b": "pat1ect name: ramesh c mad",
+  "ratio": 0.8076923076923077
+ },
+ {
+  "a": "with rent above this limit, the associated medical expenses shall be payable in the same proportion as the eligible",
+  "b": "with rent a1ove this limit, the assocdated medica  expenses shall1be payable in the same proportion as the eligible",
+  "ratio": 0.9652173913043478
+ },
+ {
+  "a": "paid to: city care hospital (fictional)",
+  "b": "paid to: city care hospital (fictional)",
+  "ratio": 1.0
+ },
+ {
+  "a": "lakeview multispeciality (fictional)",
+  "b": "lakeview multispeciality (fictional)",
+  "ratio": 1.0
+ },
+ {
+  "a": "1. meaning of terms",
+  "b": "4.1 to claim reimbursement, lodge these documents: duly signed claim form; original itemised hospital bill; proof of",
+  "ratio": 0.14814814814814814
+ },
+ {
+  "a": "follow-up after 7 days.",
+  "b": "follow-up afterc71dbys.",
+  "ratio": 0.8695652173913043
+ },
+ {
+  "a": "6.1 for reimbursement claims, submit the following documents: claim form; original hospital bill with itemised",
+  "b": "tax invo1ce / in-aatient",
+  "ratio": 0.1044776119402985
+ },
+ {
+  "a": "sr particulars qty rate amt (rs.)",
+  "b": "sr particulars qty rate amt (rs.)",
+  "ratio": 1.0
+ },
+ {
+  "a": "patient name: ramesh kumar",
+  "b": "patidnt1name: ramesh kumar",
+  "ratio": 0.9230769230769231
+ },
+ {
+  "a": "secure care plus policy - terms and conditions (fictional, for demonstration only)",
+  "b": "pro1edure: laparoccopic apbendeceomy",
+  "ratio": 0.3050847457627119
+ },
+ {
+  "a": "patient name: ramesh kumar",
+  "b": "patiend namd: ramesh kumar",
+  "ratio": 0.9230769230769231
+ },
+ {
+  "a": "pantoprazole 40 mg tab 10 135.00",
+  "b": "pantoprazolb 40 mg tab 10 131.00",
+  "ratio": 0.9375
+ },
+ {
+  "a": "amoxiclav 625 mg x 10 rs 1,240",
+  "b": "datee 12/12/2026",
+  "ratio": 0.21739130434782608
+ },
+ {
+  "a": "city care diagnostics (fictional) - investigation report",
+  "b": "city cacb diagno1tics (fictional) - investigation report",
+  "ratio": 0.9464285714285714
+ },
+ {
+  "a": "city care hospital (fictional) - discharge summary",
+  "b": "pantopeazole 40 mgex b0 rs 900",
+  "ratio": 0.225
+ },
+ {
+  "a": "tax invoice / in-patient",
+  "b": " ax invoi e / in-patient",
+  "ratio": 0.9166666666666666
+ },
+ {
+  "a": "pt. name : mr. ramesh kumar age/sex : 54/m",
+  "b": "city care hospital (f ctional) - dischar1e summary",
+  "ratio": 0.2391304347826087
+ },
+ {
+  "a": "bill no: cch/2026/8841",
+  "b": "dillcno:acah/2026/8841",
+  "ratio": 0.8181818181818182
+ },
+ {
+  "a": "insured persons: ramesh kumar, lakshmi kumar",
+  "b": "insured persons: ramesh kumar, lakshmi kumar",
+  "ratio": 1.0
+ },
+ {
+  "a": "date: 12/12/2026",
+  "b": "6.1 for reimbursement claims, scbmit the following documents: claimcform; original hospital bill with itemised",
+  "ratio": 0.06349206349206349
+ },
+ {
+  "a": "with rent above this limit, the associated medical expenses shall be payable in the same proportion as the eligible",
+  "b": "4.2 specified diseases such as cataract, herniadand joint replacement are covered after 24 months of continuous",
+  "ratio": 0.20353982300884957
+ },
+ {
+  "a": "3 ot charges 1 9,500.00 9,500.00",
+  "b": "3 ot charges 1 9,500.00 9,500.00",
+  "ratio": 1.0
+ },
+ {
+  "a": "rm01 room tariff - deluxe, 4 days x 7,000 4 28,000",
+  "b": "polccy number: shs-202610 012c",
+  "ratio": 0.1
+ },
+ {
+  "a": "gloves, syringes, masks, cotton, crepe bandage, admission kit, attendant charges, toiletries.",
+  "b": "gloves, syrdnges, masks, cotton, crepe bandage, admission kit, attendant 1harges, toiletries.",
+  "ratio": 0.978494623655914
+ },
+ {
+  "a": "inv. no : lv-4471 inv. dt : 12-dec-26",
+  "b": "inv. no : lv-4c71 inv. dtee 12-dec-26",
+  "ratio": 0.918918918918919
+ },
+ {
+  "a": "1 pvt ward - bed charges (per day) 4 5,500.00 22,000.00",
+  "b": "insurer: demo mutual health insurance ltd. (fictional)",
+  "ratio": 0.1834862385321101
+ },
+ {
+  "a": "pantoprazole 40 mg tab 10 135.00",
+  "b": "pantoprazole b0 mg tab 10 135.00",
+  "ratio": 0.96875
+ },
+ {
+  "a": "date of discharge: 12/12/2026",
+  "b": "1. definitions",
+  "ratio": 0.18604651162790697
+ },
+ {
+  "a": "city care diagnostics (fictional) - investigation report",
+  "b": "6.1 for ceimbursement claims, submit the following documents: claim fcrm; original hospital  ill with itemised",
+  "ratio": 0.24096385542168675
+ },
+ {
+  "a": "date: 12/12/2026",
+  "b": "date: 12/12/2026",
+  "ratio": 1.0
+ },
+ {
+  "a": "inv. no : lv-4471 inv. dt : 12-dec-26",
+  "b": "sg11bappendectomy package 1 26,000",
+  "ratio": 0.16901408450704225
+ },
+ {
+  "a": "(fictional) retail drug store",
+  "b": "annexure b - schedcle of non-admissible items",
+  "ratio": 0.21621621621621623
+ },
+ {
+  "a": "total rs 2,140",
+  "b": "totab rs ac140",
+  "ratio": 0.7857142857142857
+ },
+ {
+  "a": "ph02 ward pharmacy 1 3,850",
+  "b": "ph02 ward phbrmac1 1a3,850",
+  "ratio": 0.8846153846153846
+ },
+ {
+  "a": "6. claim procedure",
+  "b": "6. claim prcdedure",
+  "ratio": 0.9444444444444444
+ },
+ {
+  "a": "lakeview multispeciality (fictional)",
+  "b": "lakeview multispeciality (fictional)",
+  "ratio": 1.0
+ },
+ {
+  "a": "total 57,250",
+  "b": "a eal 57e251",
+  "ratio": 0.5833333333333334
+ },
+ {
+  "a": "sri medicals (fictional)",
+  "b": "sri medical1 (f ctibna )",
+  "ratio": 0.8333333333333334
+ },
+ {
+  "a": "date of discharge: 11/12/2026",
+  "b": "sai medicals (fictional)",
+  "ratio": 0.2641509433962264
+ },
+ {
+  "a": "city care diagnostics (fictional) - investigation report",
+  "b": "cit  care diagnoctics (fdcteonal) - inve1tigation report",
+  "ratio": 0.9107142857142857
+ },
+ {
+  "a": "sri medicals (fictional)",
+  "b": "patient name: raeeshbk mar",
+  "ratio": 0.16
+ },
+ {
+  "a": "insured persons: ramesh kumar, lakshmi kumar",
+  "b": "code service units amt (rs.)",
+  "ratio": 0.2222222222222222
+ },
+ {
+  "a": "mode: upi",
+  "b": "e p1thology 3 900.00 2,7c0.0d",
+  "ratio": 0.10526315789473684
+ },
+ {
+  "a": "4.2 the claim must be lodged within 45 days from the date of discharge.",
+  "b": "illaecs.",
+  "ratio": 0.10126582278481013
+ },
+ {
+  "a": "tax invoice / in-patient",
+  "b": "rm01 room tariff - deluxe, 4 d1cs x 7,000 4 28,001",
+  "ratio": 0.16216216216216217
+ },
+ {
+  "a": "patient : ramesh kumar uhid : srh20264471",
+  "b": "patient : ramesh kumar uhid d srh20264471",
+  "ratio": 0.975609756097561
+ },
+ {
+  "a": "date of discharge: 12/12/2026",
+  "b": "bate of dischdrge: 12/12/2026",
+  "ratio": 0.9310344827586207
+ },
+ {
+  "a": "breakdown; payment receipt; discharge summary; prescriptions for medicines purchased; investigation reports.",
+  "b": "breakdown; payment receapt; discharg  summary; prescriptions for medicines purchased;dinvestigatiod reeorts.",
+  "ratio": 0.9537037037037037
+ },
+ {
+  "a": "1.1 inpatient care means treatment for which the insured person is admitted to a hospital for at least 24 hours.",
+  "b": "patient name: ramesh kumar",
+  "ratio": 0.14492753623188406
+ },
+ {
+  "a": "follow-up after 7 days.",
+  "b": "date of admission: 08/e1/e026",
+  "ratio": 0.15384615384615385
+ },
+ {
+  "a": "procedure: laparoscopic appendectomy",
+  "b": "procedure: 1aparoscopic appendectomy",
+  "ratio": 0.9722222222222222
+ },
+ {
+  "a": "patient name: ramesh kumar",
+  "b": "patient name: ramesh kumar",
+  "ratio": 1.0
+ },
+ {
+  "a": "pantoprazole 40 mg x 10 rs 900",
+  "b": "pantoprazoleb40 mg x 10 rs 900",
+  "ratio": 0.9666666666666667
+ },
+ {
+  "a": "pt. name : r. kumar dt : 20-dec-26",
+  "b": "anbexure i -eschedule of non-adm1ssible items",
+  "ratio": 0.17721518987341772
+ },
+ {
+  "a": "lb07 ultrasound abdomen 1 1,650",
+  "b": "lb0d ularasound abdoeen d 1,650",
+  "ratio": 0.8709677419354839
+ },
+ {
+  "a": "with rent above this limit, the associated medical expenses shall be payable in the same proportion as the eligible",
+  "b": "rx: tab. amoxiclav 625 mg - 1-0-1 x 5 days",
+  "ratio": 0.15286624203821655
+ },
+ {
+  "a": "4 pathology 3 900.00 2,700.00",
+  "b": "4 pathology 3 900.00 2,700.00",
+  "ratio": 1.0
+ },
+ {
+  "a": "sri medicals (fictional)",
+  "b": "insured persons: ramesh kumar, lakshmi kumar",
+  "ratio": 0.17647058823529413
+ },
+ {
+  "a": "total 57,250",
+  "b": "toeal 57 25e",
+  "ratio": 0.75
+ },
+ {
+  "a": "2 surgeon professional fees 1 18,000.00 18,000.00",
+  "b": "2 surgeon erofessional f11  1 18,000.00 18,000.00",
+  "ratio": 0.9183673469387755
+ },
+ {
+  "a": "4.1 to claim reimbursement, lodge these documents: duly signed claim form; original itemised hospital bill; proof of",
+  "b": "4.1 to claim reimbucsement, lodge these documents: duly signed claim forc; original itemised hospital bill; proof of",
+  "ratio": 0.9827586206896551
+ },
+ {
+  "a": "payment mode: upi (paytm)",
+  "b": "paemcnt codc: upi (paytm)",
+  "ratio": 0.84
+ },
+ {
+  "a": "city care hospital (fictional) - discharge summary",
+  "b": "laboratory tests 2,800",
+  "ratio": 0.1388888888888889
+ },
+ {
+  "a": "1. meaning of terms",
+  "b": "1. meabing of terma",
+  "ratio": 0.8947368421052632
+ },
+ {
+  "a": "pantoprazole 40 mg x 10 rs 900",
+  "b": "pantepr zole 4e mg x 1d rs 900",
+  "ratio": 0.8666666666666667
+ },
+ {
+  "a": "age/sex: 54/m",
+  "b": "age/sex: 54/m",
+  "ratio": 1.0
+ },
+ {
+  "a": "sr particulars qty rate amt (rs.)",
+  "b": "sr  articulars qty rate amt (rs.)",
+  "ratio": 0.9696969696969697
+ },
+ {
+  "a": "1.2 room rent means the amount charged by the hospital for room and boarding expenses.",
+  "b": "1.2 room rent meads the amount charged by the hospital for room and boardingeexpenses.",
+  "ratio": 0.9767441860465116
+ },
+ {
+  "a": "dr. a. rao, ms (general surgery) - city care hospital (fictional)",
+  "b": "date of dbsc1arge: 11b12/2026",
+  "ratio": 0.14893617021276595
+ },
+ {
+  "a": "sri medicals (fictional)",
+  "b": "sri medicbls (fictional)",
+  "ratio": 0.9583333333333334
+ },
+ {
+  "a": "insured persons: ramesh kumar, lakshmi kumar",
+  "b": "pantopraz le 40 ag x 10 rs 900",
+  "ratio": 0.1891891891891892
+ },
+ {
+  "a": "4.2 the claim must be lodged within 45 days from the date of discharge.",
+  "b": "4.2 the claim must be lodged within 45 days from the date of discharge.",
+  "ratio": 1.0
+ },
+ {
+  "a": "surgeon fee 15,000",
+  "b": "screeon feee15 000",
+  "ratio": 0.7777777777777778
+ },
+ {
+  "a": "room rent bears to the actual room rent.",
+  "b": "room r1nb bears to the actual room rent.",
+  "ratio": 0.95
+ },
+ {
+  "a": "6.2 reimbursement claims must be submitted within 30 days of the date of discharge. post-hospitalisation claims",
+  "b": "6.2 reimbursemedt claims m11t be submitted within 30 days of theedate of discharge. post-hospitalisation claims",
+  "ratio": 0.963963963963964
+ },
+ {
+  "a": "city care hospital (fictional) - discharge summary",
+  "b": "1ity ca1e hospitel (fictional) - discharge submary",
+  "ratio": 0.92
+ },
+ {
+  "a": "4.1 to claim reimbursement, lodge these documents: duly signed claim form; original itemised hospital bill; proof of",
+  "b": "4.1 co claim reimbursement, ledge these documents: duly signed claim dorm; original dtemised hospital bill; proof of",
+  "ratio": 0.9655172413793104
+ },
+ {
+  "a": "3 ot charges 1 9,500.00 9,500.00",
+  "b": "invoice date :e12ddec 2026cmode : upi",
+  "ratio": 0.11594202898550725
+ },
+ {
+  "a": "payment receipt",
+  "b": "seeure care plus policy - terms and conditions (fictional, for demonstration only)",
+  "ratio": 0.14432989690721648
+ },
+ {
+  "a": "operation theatre charges 8,000",
+  "b": "operation thbatre charg s e,000",
+  "ratio": 0.9032258064516129
+ },
+ {
+  "a": "paid to: city care hospital (fictional)",
+  "b": "paid to: city care hospital (fictional)",
+  "ratio": 1.0
+ },
+ {
+  "a": "4.1 initial waiting period: claims arising within 30 days of the first policy start date are not covered, except accidents.",
+  "b": "4.1 initial waiting period: claims arising within 30 days of the first policy start date are not covered, except accidents.",
+  "ratio": 1.0
+ },
+ {
+  "a": "patient name: ramesh kumar",
+  "b": "patient name: ramesb kumar",
+  "ratio": 0.9615384615384616
+ },
+ {
+  "a": "patient name: ramesh kumar",
+  "b": "amcunt:brs e7,250",
+  "ratio": 0.23255813953488372
+ },
+ {
+  "a": "patient name: ramesh kumar",
+  "b": "patibnt n me: ramesa kumar",
+  "ratio": 0.8846153846153846
+ },
+ {
+  "a": "total 57,250",
+  "b": "patient name: ramesh kumar",
+  "ratio": 0.21052631578947367
+ },
+ {
+  "a": "rx: tab. pantoprazole 40 mg - 1-0-0 x 10 days",
+  "b": "date of d1scharce: 12/12/2026",
+  "ratio": 0.10810810810810811
+ },
+ {
+  "a": "with rent above this limit, the associated medical expenses shall be payable in the same proportion as the eligible",
+  "b": "with rent above this limit, the associat1d medical expanses shall be payablc in the same proportion as the eligible",
+  "ratio": 0.9739130434782609
+ },
+ {
+  "a": "1. meaning of terms",
+  "b": "e. meani g ad terms",
+  "ratio": 0.7894736842105263
+ },
+ {
+  "a": "green cross chemists",
+  "b": "green cross chemists",
+  "ratio": 1.0
+ },
+ {
+  "a": "—————— <x i ~~.",
+  "b": "—————— <x i ~~.",
+  "ratio": 1.0
+ },
+ {
+  "a": "payment receipt",
+  "b": "dade: 18/12a20 6",
+  "ratio": 0.1935483870967742
+ },
+ {
+  "a": "payment receipt",
+  "b": "pabmect receipb",
+  "ratio": 0.8
+ },
+ {
+  "a": "(fictional) retail drug store",
+  "b": "breakdown; payment receipt; discharge summacy; prescriptions for cedicines purchased; investigation repords.",
+  "ratio": 0.17518248175182483
+ },
+ {
+  "a": "city care hospital (fictional) - final bill",
+  "b": "city care hospital (fictional) - final bill",
+  "ratio": 1.0
+ },
+ {
+  "a": "3.4 post-hospitalisation: medical expenses incurred up to 60 days after the date of discharge are covered, including",
+  "b": "3.4 post-hospitalisation: medical expenses incurred up to 60 days after the date of discharge are cov red, including",
+  "ratio": 0.9913793103448276
+ },
+ {
+  "a": "patient name: ramesh kumar",
+  "b": "paeient neme: ramesh kumae",
+  "ratio": 0.8846153846153846
+ },
+ {
+  "a": "4.1 initial waiting period: claims arising within 30 days of the first policy start date are not covered, except accidents.",
+  "b": "4.1 initiad waiting period: claims abising within 30 days of the first policy start date are not covered, except accidents.",
+  "ratio": 0.983739837398374
+ },
+ {
+  "a": "patient name: ramesh kumar",
+  "b": "patienb aame: ramesh kumar",
+  "ratio": 0.9230769230769231
+ },
+ {
+  "a": "patient name: ramesh kumar",
+  "b": "mod : up ",
+  "ratio": 0.22857142857142856
+ },
+ {
+  "a": "4.1 initial waiting period: claims arising within 30 days of the first policy start date are not covered, except accidents.",
+  "b": "4.1 initial waitieg period: claims arising within 30 days of the first policy start date are not covered, excect accidents.",
+  "ratio": 0.983739837398374
+ },
+ {
+  "a": "3.1 in-patient hospitalisation: we will pay medical expenses incurred for hospitalisation of the insured person during",
+  "b": "3.1ain-patient hospitalisation: we will pay medical expenses incurred for hospitalisation of th  insured person during",
+  "ratio": 0.9830508474576272
+ },
+ {
+  "a": "city care diagnostics (fictional) - investigation report",
+  "b": "ciey care diagnostics (fictional) - investigation report",
+  "ratio": 0.9821428571428571
+ },
+ {
+  "a": "item qty amt (rs.)",
+  "b": "itemadtb amt (rse)",
+  "ratio": 0.7777777777777778
+ },
+ {
+  "a": "annexure i - non-payable items",
+  "b": "annexure ida non-payable btems",
+  "ratio": 0.9
+ },
+ {
+  "a": "pt. name : mr. ramesh kumar age/sex : 54/m",
+  "b": "1t. name : mr. ramesh kumar age/sex : 54/m",
+  "ratio": 0.9761904761904762
+ },
+ {
+  "a": "insured persons: ramesh kumar, lakshmi kumar",
+  "b": "insured persons: ramesh kumar, lakshmi kumar",
+  "ratio": 1.0
+ },
+ {
+  "a": "basic cover for every day of stay. where a costlier room is chosen, other charges are reduced in the same ratio.",
+  "b": "patient name: ramesh kumar",
+  "ratio": 0.17391304347826086
+ },
+ {
+  "a": "policy number: shs-2026-000123",
+  "b": "co bdagea",
+  "ratio": 0.20512820512820512
+ },
+ {
+  "a": "diagnosis: acute appendicitis",
+  "b": "di1gnosis: acute appendicitis",
+  "ratio": 0.9655172413793104
+ },
+ {
+  "a": "3.2 cosmetic and dental procedures are excluded unless caused by an accident.",
+  "b": "3.2 cosmetic and dental procedures are1excluded unless caused by an accident.",
+  "ratio": 0.987012987012987
+ },
+ {
+  "a": "(fictional) retail drug store",
+  "b": "dfictional) retail drag store",
+  "ratio": 0.9310344827586207
+ },
+ {
+  "a": "sr particulars qty rate amt (rs.)",
+  "b": "sr pcrticulars qty ra e am1 (rs.)",
+  "ratio": 0.9090909090909091
+ },
+ {
+  "a": "3.2 cosmetic and dental procedures are excluded unless caused by an accident.",
+  "b": "3.2 cosmetic and dental procedures are excluded unless causedeby an ac1i ent.",
+  "ratio": 0.961038961038961
+ },
+ {
+  "a": "pantoprazole 40 mg tab 10 135.00",
+  "b": "pantoprazole 40 mb 1ab 10 13 .e0",
+  "ratio": 0.875
+ },
+ {
+  "a": "rx: tab. pantoprazole 40 mg - 1-0-0 x 10 days",
+  "b": "cx: tab. pantoprczole 40 mg - 1-0-e x 10 days",
+  "ratio": 0.9333333333333333
+ },
+ {
+  "a": "net amt 675.00",
+  "b": "netdadt b75.00",
+  "ratio": 0.7857142857142857
+ },
+ {
+  "a": "city care diagnostics (fictional) - investigation report",
+  "b": "citd ca1e1diagnostics (fictional) - investigation reporc",
+  "ratio": 0.9285714285714286
+ },
+ {
+  "a": "policy number: shs-2026-000123",
+  "b": "dotaacrs c,14 ",
+  "ratio": 0.18181818181818182
+ },
+ {
+  "a": "with rent above this limit, the associated medical expenses shall be payable in the same proportion as the eligible",
+  "b": "4.2 specified diseases such as cataract, hernia and joint replacement are covered  ftar 24 months of continuous",
+  "ratio": 0.20353982300884957
+ },
+ {
+  "a": "3.4 post-hospitalisation: medical expenses incurred up to 60 days after the date of discharge are covered, including",
+  "b": "lb07 ulcrasound abddmen 1 1,650",
+  "ratio": 0.12244897959183673
+ },
+ {
+  "a": "1.1 hospitalisation means admission in a hospital for a minimum period of 24 consecutive in-patient care hours.",
+  "b": "1.1 hospitalisation mea1s admission in a hospi1al for a minimum  eriod of124 consecutive in-patien  care hours.",
+  "ratio": 0.954954954954955
+ },
+ {
+  "a": "consumables - gloves, syringes, masks 3,200",
+  "b": "citydcare hospital (fictiobal) - finalbaill",
+  "ratio": 0.27906976744186046
+ },
+ {
+  "a": "date of discharge: 11/12/2026",
+  "b": "date of disc1arge: 11/12/2026",
+  "ratio": 0.9655172413793104
+ },
+ {
+  "a": "total rs 2,140",
+  "b": "1. mbanina af tdrms",
+  "ratio": 0.18181818181818182
+ },
+ {
+  "a": "date of discharge: 12/12/2026",
+  "b": "date of didcharge: 1e/12/c026",
+  "ratio": 0.896551724137931
+ },
+ {
+  "a": "prescription",
+  "b": "p esari1tion",
+  "ratio": 0.75
+ },
+ {
+  "a": "must be submitted within 15 days of the end of the post-hospitalisation period.",
+  "b": "must be submiated within 15 d ys 1f the end of dhe post-hospitalisation period.",
+  "ratio": 0.9493670886075949
+ },
+ {
+  "a": "paracetamol 650 mg tab 15 60.00",
+  "b": "parabeaamol 650 mg tab 15 60ac0",
+  "ratio": 0.8709677419354839
+ },
+ {
+  "a": "sample health shield policy - policy wording (fictional, for demonstration only)",
+  "b": "sa1pae aealth shield policy - policy wording (fictional, for demonstration only)",
+  "ratio": 0.9625
+ },
+ {
+  "a": "pantoprazole 40 mg x 10 rs 900",
+  "b": "sum insured: rs 5b00,000 per pblicyaycar",
+  "ratio": 0.2571428571428571
+ },
+ {
+  "a": "prescription",
+  "b": "prebcription",
+  "ratio": 0.9166666666666666
+ },
+ {
+  "a": "age/sex: 54/m",
+  "b": "age/sex: 54em",
+  "ratio": 0.9230769230769231
+ },
+ {
+  "a": "surgeon fee 15,000",
+  "b": "tast: complete blood count, ultrasound aedomen",
+  "ratio": 0.15625
+ },
+ {
+  "a": "5.1 non-medical items and consumables listed in annexure i are not payable.",
+  "b": "5.1 non-medical items bnd consumables listed in annexure i are not payable.",
+  "ratio": 0.9866666666666667
+ },
+ {
+  "a": "consumables - gloves, syringes, masks 3,200",
+  "b": "consumables - gloves, syringes, masks 3,200",
+  "ratio": 1.0
+ },
+ {
+  "a": "they relate to the same condition.",
+  "b": "thecbrelate tobtheasame cond tion.",
+  "ratio": 0.8529411764705882
+ },
+ {
+  "a": "item qty amt (rs.)",
+  "b": "4.1 to claim reimbursem1nt, lodge these documents: duly signed claim form; original itemised hospital bill; proof of",
+  "ratio": 0.13432835820895522
+ }
+]

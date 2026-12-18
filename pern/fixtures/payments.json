@@ -1,0 +1,90 @@
+[
+ {
+  "payment": {
+   "id": "T1",
+   "merchant": "Fresh Mart",
+   "mcc": "5411",
+   "amount": 640,
+   "date": "10 Dec 2026"
+  },
+  "opted_in": true,
+  "result": null
+ },
+ {
+  "payment": {
+   "id": "T1",
+   "merchant": "Fresh Mart",
+   "mcc": "5411",
+   "amount": 640,
+   "date": "10 Dec 2026"
+  },
+  "opted_in": false,
+  "result": null
+ },
+ {
+  "payment": {
+   "id": "T2",
+   "merchant": "City Care Hospital",
+   "mcc": "8062",
+   "amount": 57250,
+   "date": "12 Dec 2026"
+  },
+  "opted_in": true,
+  "result": "Hospitals payment detected"
+ },
+ {
+  "payment": {
+   "id": "T2",
+   "merchant": "City Care Hospital",
+   "mcc": "8062",
+   "amount": 57250,
+   "date": "12 Dec 2026"
+  },
+  "opted_in": false,
+  "result": null
+ },
+ {
+  "payment": {
+   "id": "T3",
+   "merchant": "Metro Recharge",
+   "mcc": "4814",
+   "amount": 299,
+   "date": "14 Dec 2026"
+  },
+  "opted_in": true,
+  "result": null
+ },
+ {
+  "payment": {
+   "id": "T3",
+   "merchant": "Metro Recharge",
+   "mcc": "4814",
+   "amount": 299,
+   "date": "14 Dec 2026"
+  },
+  "opted_in": false,
+  "result": null
+ },
+ {
+  "payment": {
+   "id": "T4",
+   "merchant": "Sri Medicals",
+   "mcc": "5912",
+   "amount": 2140,
+   "date": "18 Dec 2026"
+  },
+  "opted_in": true,
+  "result": "Pharmacies payment detected"
+ },
+ {
+  "payment": {
+   "id": "T4",
+   "merchant": "Sri Medicals",
+   "mcc": "5912",
+   "amount": 2140,
+   "date": "18 Dec 2026"
+  },
+  "opted_in": false,
+  "result": null
+ }
+]

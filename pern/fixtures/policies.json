@@ -1,0 +1,621 @@
+{
+ "sample_health_shield_policy.pdf": {
+  "clauses": [
+   {
+    "cid": "1.1",
+    "section": "Definitions",
+    "text": "Hospitalisation means admission in a hospital for a minimum period of 24 consecutive in-patient care hours."
+   },
+   {
+    "cid": "1.2",
+    "section": "Definitions",
+    "text": "Room rent means the amount charged by the hospital for room and boarding expenses."
+   },
+   {
+    "cid": "3.1",
+    "section": "Coverage",
+    "text": "In-patient hospitalisation: We will pay medical expenses incurred for hospitalisation of the insured person during the policy year, up to the sum insured."
+   },
+   {
+    "cid": "3.2",
+    "section": "Coverage",
+    "text": "Room rent limit: Room rent is payable up to 1% of the sum insured per day. If the insured person occupies a room with rent above this limit, the associated medical expenses shall be payable in the same proportion as the eligible room rent bears to the actual room rent."
+   },
+   {
+    "cid": "3.3",
+    "section": "Coverage",
+    "text": "Pre-hospitalisation: Medical expenses incurred up to 30 days before the date of admission are covered, provided they relate to the same condition."
+   },
+   {
+    "cid": "3.4",
+    "section": "Coverage",
+    "text": "Post-hospitalisation: Medical expenses incurred up to 60 days after the date of discharge are covered, including medicines prescribed by the treating doctor, provided they relate to the same condition."
+   },
+   {
+    "cid": "4.1",
+    "section": "Waiting Periods",
+    "text": "Initial waiting period: Claims arising within 30 days of the first policy start date are not covered, except accidents."
+   },
+   {
+    "cid": "4.2",
+    "section": "Waiting Periods",
+    "text": "Specified diseases such as cataract, hernia and joint replacement are covered after 24 months of continuous coverage."
+   },
+   {
+    "cid": "5.1",
+    "section": "Exclusions",
+    "text": "Non-medical items and consumables listed in Annexure I are not payable."
+   },
+   {
+    "cid": "5.2",
+    "section": "Exclusions",
+    "text": "Expenses for cosmetic treatment are not covered."
+   },
+   {
+    "cid": "6.1",
+    "section": "Claim Procedure",
+    "text": "For reimbursement claims, submit the following documents: claim form; original hospital bill with itemised breakdown; payment receipt; discharge summary; prescriptions for medicines purchased; investigation reports."
+   },
+   {
+    "cid": "6.2",
+    "section": "Claim Procedure",
+    "text": "Reimbursement claims must be submitted within 30 days of the date of discharge. Post-hospitalisation claims must be submitted within 15 days of the end of the post-hospitalisation period."
+   },
+   {
+    "cid": "6.3",
+    "section": "Claim Procedure",
+    "text": "KYC documents of the proposer are required for claims above Rs 1,00,000."
+   },
+   {
+    "cid": "Annex I",
+    "section": "Annexure I",
+    "text": "Gloves, syringes, masks, cotton, crepe bandage, admission kit, attendant charges, toiletries."
+   }
+  ],
+  "rules": {
+   "sum_insured": 500000,
+   "room_rent_pct": 1.0,
+   "pre_days": 30,
+   "post_days": 60,
+   "submit_within_days": 30,
+   "kyc_above": 100000,
+   "required_docs": [
+    "claim form",
+    "original hospital bill with itemised breakdown",
+    "payment receipt",
+    "discharge summary",
+    "prescriptions for medicines purchased",
+    "investigation reports"
+   ],
+   "non_payable": [
+    "gloves",
+    "syringes",
+    "masks",
+    "cotton",
+    "crepe bandage",
+    "admission kit",
+    "attendant charges",
+    "toiletries"
+   ],
+   "insured_persons": [
+    "Ramesh Kumar",
+    "Lakshmi Kumar"
+   ],
+   "policy_number": "SHS-2026-000123",
+   "cite": {
+    "sum_insured": "Schedule",
+    "room_rent": "3.2",
+    "pre_days": "3.3",
+    "post_days": "3.4",
+    "required_docs": "6.1",
+    "submit_within": "6.2",
+    "kyc": "6.3",
+    "non_payable": "Annex I"
+   }
+  },
+  "facts": {
+   "sum_insured": 500000,
+   "room_rent_pct": 1.0,
+   "pre_days": 30,
+   "post_days": 60,
+   "submit_within_days": 30,
+   "kyc_above": 100000,
+   "required_docs": [
+    "claim form",
+    "original hospital bill with itemised breakdown",
+    "payment receipt",
+    "discharge summary",
+    "prescriptions for medicines purchased",
+    "investigation reports"
+   ],
+   "non_payable": [
+    "gloves",
+    "syringes",
+    "masks",
+    "cotton",
+    "crepe bandage",
+    "admission kit",
+    "attendant charges",
+    "toiletries"
+   ],
+   "insured_persons": [
+    "Ramesh Kumar",
+    "Lakshmi Kumar"
+   ],
+   "policy_number": "SHS-2026-000123",
+   "cite": {
+    "insured_persons": "Schedule",
+    "sum_insured": "Schedule",
+    "room_rent": "3.2",
+    "pre_days": "3.3",
+    "post_days": "3.4",
+    "submit_within": "6.2",
+    "kyc": "6.3",
+    "required_docs": "6.1",
+    "non_payable": "Annex I"
+   }
+  },
+  "report": [
+   {
+    "field": "policy_number",
+    "status": "verified",
+    "value": "SHS-2026-000123",
+    "quote": "Policy Number: SHS-2026-000123",
+    "reason": "",
+    "cite": "Schedule",
+    "page": 1,
+    "truncated": false
+   },
+   {
+    "field": "insured_persons",
+    "status": "verified",
+    "value": [
+     "Ramesh Kumar",
+     "Lakshmi Kumar"
+    ],
+    "quote": "Insured Persons: Ramesh Kumar, Lakshmi Kumar",
+    "reason": "",
+    "cite": "Schedule",
+    "page": 1,
+    "truncated": false
+   },
+   {
+    "field": "sum_insured",
+    "status": "verified",
+    "value": 500000,
+    "quote": "Sum Insured: Rs 5,00,000 per policy year",
+    "reason": "",
+    "cite": "Schedule",
+    "page": 1,
+    "truncated": false
+   },
+   {
+    "field": "room_rent_pct",
+    "status": "verified",
+    "value": 1.0,
+    "quote": "Room rent is payable up to 1% of the sum insured per day.",
+    "reason": "",
+    "cite": "3.2",
+    "page": 1,
+    "truncated": false
+   },
+   {
+    "field": "pre_days",
+    "status": "verified",
+    "value": 30,
+    "quote": "Medical expenses incurred up to 30 days before the date of admission are covered, provided they relate to the same condition.",
+    "reason": "",
+    "cite": "3.3",
+    "page": 1,
+    "truncated": false
+   },
+   {
+    "field": "post_days",
+    "status": "verified",
+    "value": 60,
+    "quote": "Medical expenses incurred up to 60 days after the date of discharge are covered, including medicines prescribed by the treating doctor, provided they relate to the same condition.",
+    "reason": "",
+    "cite": "3.4",
+    "page": 1,
+    "truncated": false
+   },
+   {
+    "field": "submit_within_days",
+    "status": "verified",
+    "value": 30,
+    "quote": "Reimbursement claims must be submitted within 30 days of the date of discharge.",
+    "reason": "",
+    "cite": "6.2",
+    "page": 1,
+    "truncated": false
+   },
+   {
+    "field": "kyc_above",
+    "status": "verified",
+    "value": 100000,
+    "quote": "KYC documents of the proposer are required for claims above Rs 1,00,000.",
+    "reason": "",
+    "cite": "6.3",
+    "page": 1,
+    "truncated": false
+   },
+   {
+    "field": "required_docs",
+    "status": "verified",
+    "value": [
+     "claim form",
+     "original hospital bill with itemised breakdown",
+     "payment receipt",
+     "discharge summary",
+     "prescriptions for medicines purchased",
+     "investigation reports"
+    ],
+    "quote": "For reimbursement claims, submit the following documents: claim form; original hospital bill with itemised breakdown; payment receipt; discharge summary; prescriptions for medicines purchased; investigation reports.",
+    "reason": "",
+    "cite": "6.1",
+    "page": 1,
+    "truncated": false
+   },
+   {
+    "field": "non_payable",
+    "status": "verified",
+    "value": [
+     "gloves",
+     "syringes",
+     "masks",
+     "cotton",
+     "crepe bandage",
+     "admission kit",
+     "attendant charges",
+     "toiletries"
+    ],
+    "quote": "Gloves, syringes, masks, cotton, crepe bandage, admission kit, attendant charges, toiletries.",
+    "reason": "",
+    "cite": "Annex I",
+    "page": 2,
+    "truncated": false
+   }
+  ],
+  "mode": "ai-cached",
+  "room_rent_limit": 5000,
+  "search": {
+   "Are pharmacy bills after discharge covered?": [
+    [
+     "3.4",
+     6.041734
+    ],
+    [
+     "6.1",
+     4.536784
+    ],
+    [
+     "4.2",
+     2.330199
+    ]
+   ],
+   "room rent limit": [
+    [
+     "3.2",
+     7.342921
+    ],
+    [
+     "1.2",
+     4.484747
+    ]
+   ],
+   "what documents do I submit": [
+    [
+     "6.1",
+     3.331939
+    ],
+    [
+     "5.1",
+     1.99499
+    ],
+    [
+     "Annex I",
+     1.99499
+    ]
+   ],
+   "cosmetic surgery": [
+    [
+     "5.2",
+     3.103452
+    ]
+   ],
+   "zzz": []
+  }
+ },
+ "secure_care_plus_policy.pdf": {
+  "clauses": [
+   {
+    "cid": "1.1",
+    "section": "Meaning Of Terms",
+    "text": "Inpatient care means treatment for which the insured person is admitted to a hospital for at least 24 hours."
+   },
+   {
+    "cid": "2.1",
+    "section": "What We Pay For",
+    "text": "Accommodation charges, covering room, boarding and nursing, are admissible up to a ceiling of 1.5% of the Basic Cover for every day of stay. Where a costlier room is chosen, other charges are reduced in the same ratio."
+   },
+   {
+    "cid": "2.2",
+    "section": "What We Pay For",
+    "text": "We also reimburse expenses incurred during the 45 days preceding admission, when they relate to the same illness."
+   },
+   {
+    "cid": "2.3",
+    "section": "What We Pay For",
+    "text": "Expenses for medicines and follow-up consultations are reimbursed for 90 days following discharge, when advised by the treating doctor."
+   },
+   {
+    "cid": "3.1",
+    "section": "What We Do Not Pay For",
+    "text": "The items named in the Schedule of Non-Admissible Items are not paid."
+   },
+   {
+    "cid": "3.2",
+    "section": "What We Do Not Pay For",
+    "text": "Cosmetic and dental procedures are excluded unless caused by an accident."
+   },
+   {
+    "cid": "4.1",
+    "section": "How To Claim",
+    "text": "To claim reimbursement, lodge these documents: duly signed claim form; original itemised hospital bill; proof of payment; discharge summary; doctor's prescriptions for medicines bought; diagnostic reports."
+   },
+   {
+    "cid": "4.2",
+    "section": "How To Claim",
+    "text": "The claim must be lodged within 45 days from the date of discharge."
+   },
+   {
+    "cid": "4.3",
+    "section": "How To Claim",
+    "text": "Identity and address proof of the policyholder must accompany any claim exceeding Rs 2,00,000."
+   },
+   {
+    "cid": "Annex I",
+    "section": "Annexure I",
+    "text": "Gloves, face masks, syringes, cotton, bandages, admission kit, attendant charges, toiletries, nebuliser kit."
+   }
+  ],
+  "rules": {
+   "sum_insured": null,
+   "room_rent_pct": null,
+   "pre_days": null,
+   "post_days": null,
+   "submit_within_days": null,
+   "kyc_above": null,
+   "required_docs": [],
+   "non_payable": [
+    "gloves",
+    "face masks",
+    "syringes",
+    "cotton",
+    "bandages",
+    "admission kit",
+    "attendant charges",
+    "toiletries",
+    "nebuliser kit"
+   ],
+   "insured_persons": [
+    "Ramesh Kumar",
+    "Lakshmi Kumar"
+   ],
+   "policy_number": "SCP-2026-778812",
+   "cite": {
+    "non_payable": "Annex I"
+   }
+  },
+  "facts": {
+   "sum_insured": 300000,
+   "room_rent_pct": 1.5,
+   "pre_days": 45,
+   "post_days": 90,
+   "submit_within_days": 45,
+   "kyc_above": 200000,
+   "required_docs": [
+    "claim form",
+    "hospital bill",
+    "proof of payment",
+    "discharge summary",
+    "doctor's prescriptions",
+    "diagnostic reports"
+   ],
+   "non_payable": [
+    "gloves",
+    "face masks",
+    "syringes",
+    "cotton",
+    "bandages",
+    "admission kit",
+    "attendant charges",
+    "toiletries",
+    "nebuliser kit"
+   ],
+   "insured_persons": [
+    "Ramesh Kumar",
+    "Lakshmi Kumar"
+   ],
+   "policy_number": "SCP-2026-778812",
+   "cite": {
+    "insured_persons": "Schedule",
+    "sum_insured": "Schedule",
+    "room_rent": "2.1",
+    "pre_days": "2.2",
+    "post_days": "2.3",
+    "submit_within": "4.2",
+    "kyc": "4.3",
+    "required_docs": "4.1",
+    "non_payable": "Annex I"
+   }
+  },
+  "report": [
+   {
+    "field": "policy_number",
+    "status": "verified",
+    "value": "SCP-2026-778812",
+    "quote": "Policy Number: SCP-2026-778812",
+    "reason": "",
+    "cite": "Schedule",
+    "page": 1,
+    "truncated": false
+   },
+   {
+    "field": "insured_persons",
+    "status": "verified",
+    "value": [
+     "Ramesh Kumar",
+     "Lakshmi Kumar"
+    ],
+    "quote": "Insured Persons: Ramesh Kumar, Lakshmi Kumar",
+    "reason": "",
+    "cite": "Schedule",
+    "page": 1,
+    "truncated": false
+   },
+   {
+    "field": "sum_insured",
+    "status": "verified",
+    "value": 300000,
+    "quote": "Basic Cover: Rs 3,00,000 for each policy year",
+    "reason": "",
+    "cite": "Schedule",
+    "page": 1,
+    "truncated": false
+   },
+   {
+    "field": "room_rent_pct",
+    "status": "verified",
+    "value": 1.5,
+    "quote": "Accommodation charges, covering room, boarding and nursing, are admissible up to a ceiling of 1.5% of the Basic Cover for every day of stay.",
+    "reason": "",
+    "cite": "2.1",
+    "page": 1,
+    "truncated": false
+   },
+   {
+    "field": "pre_days",
+    "status": "verified",
+    "value": 45,
+    "quote": "We also reimburse expenses incurred during the 45 days preceding admission, when they relate to the same illness.",
+    "reason": "",
+    "cite": "2.2",
+    "page": 1,
+    "truncated": false
+   },
+   {
+    "field": "post_days",
+    "status": "verified",
+    "value": 90,
+    "quote": "Expenses for medicines and follow-up consultations are reimbursed for 90 days following discharge, when advised by the treating doctor.",
+    "reason": "",
+    "cite": "2.3",
+    "page": 1,
+    "truncated": false
+   },
+   {
+    "field": "submit_within_days",
+    "status": "verified",
+    "value": 45,
+    "quote": "The claim must be lodged within 45 days from the date of discharge.",
+    "reason": "",
+    "cite": "4.2",
+    "page": 1,
+    "truncated": false
+   },
+   {
+    "field": "kyc_above",
+    "status": "verified",
+    "value": 200000,
+    "quote": "Identity and address proof of the policyholder must accompany any claim exceeding Rs 2,00,000.",
+    "reason": "",
+    "cite": "4.3",
+    "page": 1,
+    "truncated": false
+   },
+   {
+    "field": "required_docs",
+    "status": "verified",
+    "value": [
+     "claim form",
+     "hospital bill",
+     "proof of payment",
+     "discharge summary",
+     "doctor's prescriptions",
+     "diagnostic reports"
+    ],
+    "quote": "To claim reimbursement, lodge these documents: duly signed claim form; original itemised hospital bill; proof of payment; discharge summary; doctor's prescriptions for medicines bought; diagnostic reports.",
+    "reason": "",
+    "cite": "4.1",
+    "page": 1,
+    "truncated": false
+   },
+   {
+    "field": "non_payable",
+    "status": "verified",
+    "value": [
+     "gloves",
+     "face masks",
+     "syringes",
+     "cotton",
+     "bandages",
+     "admission kit",
+     "attendant charges",
+     "toiletries",
+     "nebuliser kit"
+    ],
+    "quote": "Gloves, face masks, syringes, cotton, bandages, admission kit, attendant charges, toiletries, nebuliser kit.",
+    "reason": "",
+    "cite": "Annex I",
+    "page": 2,
+    "truncated": false
+   }
+  ],
+  "mode": "ai-cached",
+  "room_rent_limit": 4500,
+  "search": {
+   "Are pharmacy bills after discharge covered?": [
+    [
+     "2.3",
+     3.860017
+    ],
+    [
+     "4.1",
+     3.214497
+    ],
+    [
+     "4.2",
+     0.887228
+    ]
+   ],
+   "room rent limit": [
+    [
+     "2.1",
+     2.073413
+    ]
+   ],
+   "what documents do I submit": [
+    [
+     "Annex I",
+     2.198199
+    ],
+    [
+     "4.1",
+     1.554591
+    ],
+    [
+     "3.2",
+     1.393304
+    ]
+   ],
+   "cosmetic surgery": [
+    [
+     "3.2",
+     2.101528
+    ]
+   ],
+   "zzz": []
+  }
+ }
+}

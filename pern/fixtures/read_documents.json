@@ -1,0 +1,1387 @@
+{
+ "with_issues/discharge_summary.pdf": {
+  "name": "discharge_summary.pdf",
+  "text": "CITY CARE HOSPITAL (FICTIONAL) - DISCHARGE SUMMARY\nPatient Name: Ramesh Kumar\nAge/Sex: 54/M\nDate of Admission: 08/12/2026\nDate of Discharge: 11/12/2026\nDiagnosis: Acute appendicitis\nProcedure: Laparoscopic appendectomy\nAdvice on discharge: Tab. Amoxiclav 625 mg for 5 days; Tab. Pantoprazole 40 mg for 10 days.\nFollow-up after 7 days.",
+  "source": "pdf",
+  "doc_type": "discharge_summary",
+  "patient": "Ramesh Kumar",
+  "dates": {
+   "admission": "2026-12-08",
+   "discharge": "2026-12-11"
+  },
+  "total": null,
+  "items": [],
+  "readable": true,
+  "room_line": null,
+  "evidence": [
+   {
+    "field": "doc_type",
+    "status": "verified",
+    "quote": "CITY CARE HOSPITAL (FICTIONAL) - DISCHARGE SUMMARY",
+    "reason": "",
+    "value": "discharge_summary",
+    "used": true
+   },
+   {
+    "field": "patient_name",
+    "status": "verified",
+    "quote": "Patient Name: Ramesh Kumar",
+    "reason": "",
+    "value": "Ramesh Kumar",
+    "used": true
+   },
+   {
+    "field": "admission_date",
+    "status": "verified",
+    "quote": "Date of Admission: 08/12/2026",
+    "reason": "",
+    "value": "08/12/2026",
+    "used": true
+   },
+   {
+    "field": "discharge_date",
+    "status": "verified",
+    "quote": "Date of Discharge: 11/12/2026",
+    "reason": "",
+    "value": "11/12/2026",
+    "used": true
+   },
+   {
+    "field": "date",
+    "status": "not_found",
+    "quote": "",
+    "reason": "the AI found nothing for this field",
+    "value": null,
+    "used": false
+   },
+   {
+    "field": "room_line",
+    "status": "not_found",
+    "quote": "",
+    "reason": "no room / bed charge line found",
+    "value": null,
+    "used": false
+   },
+   {
+    "field": "total",
+    "status": "not_found",
+    "quote": "",
+    "reason": "the AI found nothing for this field",
+    "value": null,
+    "used": false
+   }
+  ],
+  "ai_mode": "ai-cached"
+ },
+ "with_issues/hospital_bill.pdf": {
+  "name": "hospital_bill.pdf",
+  "text": "CITY CARE HOSPITAL (FICTIONAL) - FINAL BILL\nPatient Name: Ramesh Kumar\nBill No: CCH/2026/8841\nDate of Admission: 08/12/2026\nDate of Discharge: 12/12/2026\nPayment Mode: UPI (Paytm)\nDescription Amount (Rs)\nRoom Rent (4 days @ 6,000) 24,000\nSurgeon Fee 15,000\nOperation Theatre Charges 8,000\nMedicines (in-patient) 4,250\nConsumables - gloves, syringes, masks 3,200\nLaboratory Tests 2,800\nTotal 57,250",
+  "source": "pdf",
+  "doc_type": "hospital_bill",
+  "patient": "Ramesh Kumar",
+  "dates": {
+   "admission": "2026-12-08",
+   "discharge": "2026-12-12"
+  },
+  "total": 57250,
+  "items": [
+   [
+    "Room Rent",
+    24000
+   ],
+   [
+    "Surgeon Fee",
+    15000
+   ],
+   [
+    "Operation Theatre Charges",
+    8000
+   ],
+   [
+    "Medicines (in-patient)",
+    4250
+   ],
+   [
+    "Consumables - gloves, syringes, masks",
+    3200
+   ],
+   [
+    "Laboratory Tests",
+    2800
+   ]
+  ],
+  "readable": true,
+  "room_line": {
+   "description": "Room Rent",
+   "days": 4,
+   "rate": 6000,
+   "amount": 24000,
+   "quote": "Room Rent (4 days @ 6,000) 24,000"
+  },
+  "evidence": [
+   {
+    "field": "doc_type",
+    "status": "verified",
+    "quote": "CITY CARE HOSPITAL (FICTIONAL) - FINAL BILL",
+    "reason": "",
+    "value": "hospital_bill",
+    "used": true
+   },
+   {
+    "field": "patient_name",
+    "status": "verified",
+    "quote": "Patient Name: Ramesh Kumar",
+    "reason": "",
+    "value": "Ramesh Kumar",
+    "used": true
+   },
+   {
+    "field": "admission_date",
+    "status": "verified",
+    "quote": "Date of Admission: 08/12/2026",
+    "reason": "",
+    "value": "08/12/2026",
+    "used": true
+   },
+   {
+    "field": "discharge_date",
+    "status": "verified",
+    "quote": "Date of Discharge: 12/12/2026",
+    "reason": "",
+    "value": "12/12/2026",
+    "used": true
+   },
+   {
+    "field": "date",
+    "status": "not_found",
+    "quote": "",
+    "reason": "the AI found nothing for this field",
+    "value": null,
+    "used": false
+   },
+   {
+    "field": "item: Surgeon Fee",
+    "status": "verified",
+    "quote": "Surgeon Fee 15,000",
+    "reason": "",
+    "value": "Surgeon Fee = Rs 15,000",
+    "used": true
+   },
+   {
+    "field": "item: Operation Theatre Charges",
+    "status": "verified",
+    "quote": "Operation Theatre Charges 8,000",
+    "reason": "",
+    "value": "Operation Theatre Charges = Rs 8,000",
+    "used": true
+   },
+   {
+    "field": "item: Medicines (in-patient)",
+    "status": "verified",
+    "quote": "Medicines (in-patient) 4,250",
+    "reason": "",
+    "value": "Medicines (in-patient) = Rs 4,250",
+    "used": true
+   },
+   {
+    "field": "item: Consumables - gloves, syringes, masks",
+    "status": "verified",
+    "quote": "Consumables - gloves, syringes, masks 3,200",
+    "reason": "",
+    "value": "Consumables - gloves, syringes, masks = Rs 3,200",
+    "used": true
+   },
+   {
+    "field": "item: Laboratory Tests",
+    "status": "verified",
+    "quote": "Laboratory Tests 2,800",
+    "reason": "",
+    "value": "Laboratory Tests = Rs 2,800",
+    "used": true
+   },
+   {
+    "field": "room_line",
+    "status": "verified",
+    "quote": "Room Rent (4 days @ 6,000) 24,000",
+    "reason": "",
+    "value": "4 days @ Rs 6,000",
+    "used": true
+   },
+   {
+    "field": "total",
+    "status": "verified",
+    "quote": "Total 57,250",
+    "reason": "",
+    "value": 57250,
+    "used": true
+   }
+  ],
+  "ai_mode": "ai-cached"
+ },
+ "with_issues/investigation_report.pdf": {
+  "name": "investigation_report.pdf",
+  "text": "CITY CARE DIAGNOSTICS (FICTIONAL) - INVESTIGATION REPORT\nPatient Name: Ramesh Kumar\nDate: 08/12/2026\nTest: Complete Blood Count, Ultrasound Abdomen\nImpression: Findings consistent with acute appendicitis.",
+  "source": "pdf",
+  "doc_type": "investigation_report",
+  "patient": "Ramesh Kumar",
+  "dates": {
+   "date": "2026-12-08"
+  },
+  "total": null,
+  "items": [],
+  "readable": true,
+  "room_line": null,
+  "evidence": [
+   {
+    "field": "doc_type",
+    "status": "verified",
+    "quote": "CITY CARE DIAGNOSTICS (FICTIONAL) - INVESTIGATION REPORT",
+    "reason": "",
+    "value": "investigation_report",
+    "used": true
+   },
+   {
+    "field": "patient_name",
+    "status": "verified",
+    "quote": "Patient Name: Ramesh Kumar",
+    "reason": "",
+    "value": "Ramesh Kumar",
+    "used": true
+   },
+   {
+    "field": "admission_date",
+    "status": "not_found",
+    "quote": "",
+    "reason": "the AI found nothing for this field",
+    "value": null,
+    "used": false
+   },
+   {
+    "field": "discharge_date",
+    "status": "not_found",
+    "quote": "",
+    "reason": "the AI found nothing for this field",
+    "value": null,
+    "used": false
+   },
+   {
+    "field": "date",
+    "status": "verified",
+    "quote": "Date: 08/12/2026",
+    "reason": "",
+    "value": "08/12/2026",
+    "used": true
+   },
+   {
+    "field": "room_line",
+    "status": "not_found",
+    "quote": "",
+    "reason": "no room / bed charge line found",
+    "value": null,
+    "used": false
+   },
+   {
+    "field": "total",
+    "status": "not_found",
+    "quote": "",
+    "reason": "the AI found nothing for this field",
+    "value": null,
+    "used": false
+   }
+  ],
+  "ai_mode": "ai-cached"
+ },
+ "with_issues/payment_receipt.pdf": {
+  "name": "payment_receipt.pdf",
+  "text": "PAYMENT RECEIPT\nPaid to: City Care Hospital (fictional)\nPatient Name: Ramesh Kumar\nDate: 12/12/2026\nAmount: Rs 57,250\nMode: UPI",
+  "source": "pdf",
+  "doc_type": "payment_receipt",
+  "patient": "Ramesh Kumar",
+  "dates": {
+   "date": "2026-12-12"
+  },
+  "total": 57250,
+  "items": [
+   [
+    "Amount:",
+    57250
+   ]
+  ],
+  "readable": true,
+  "room_line": null,
+  "evidence": [
+   {
+    "field": "doc_type",
+    "status": "verified",
+    "quote": "PAYMENT RECEIPT",
+    "reason": "",
+    "value": "payment_receipt",
+    "used": true
+   },
+   {
+    "field": "patient_name",
+    "status": "verified",
+    "quote": "Patient Name: Ramesh Kumar",
+    "reason": "",
+    "value": "Ramesh Kumar",
+    "used": true
+   },
+   {
+    "field": "admission_date",
+    "status": "not_found",
+    "quote": "",
+    "reason": "the AI found nothing for this field",
+    "value": null,
+    "used": false
+   },
+   {
+    "field": "discharge_date",
+    "status": "not_found",
+    "quote": "",
+    "reason": "the AI found nothing for this field",
+    "value": null,
+    "used": false
+   },
+   {
+    "field": "date",
+    "status": "verified",
+    "quote": "Date: 12/12/2026",
+    "reason": "",
+    "value": "12/12/2026",
+    "used": true
+   },
+   {
+    "field": "room_line",
+    "status": "not_found",
+    "quote": "",
+    "reason": "no room / bed charge line found",
+    "value": null,
+    "used": false
+   },
+   {
+    "field": "total",
+    "status": "verified",
+    "quote": "Amount: Rs 57,250",
+    "reason": "",
+    "value": 57250,
+    "used": true
+   }
+  ],
+  "ai_mode": "ai-cached"
+ },
+ "with_issues/pharmacy_bill_photo.png": {
+  "name": "pharmacy_bill_photo.png",
+  "text": "SRI MEDICALS (FICTIONAL)\nPharmacy Bill No: SM-5521\n\nPatient Name: Ramesh Kumar\n\nDate: 18/12/2026\n\nAmoxiclav 625 mg x 10 Rs 1,240\nPantoprazole 40 mg x 10 Rs 900\nTotal Rs 2,140\n",
+  "source": "ocr",
+  "doc_type": "pharmacy_bill",
+  "patient": "Ramesh Kumar",
+  "dates": {
+   "date": "2026-12-18"
+  },
+  "total": 2140,
+  "items": [
+   [
+    "Amoxiclav 625 mg x 10",
+    1240
+   ],
+   [
+    "Pantoprazole 40 mg x 10",
+    900
+   ]
+  ],
+  "readable": true,
+  "room_line": null,
+  "evidence": [
+   {
+    "field": "doc_type",
+    "status": "verified",
+    "quote": "SRI MEDICALS (FICTIONAL)",
+    "reason": "",
+    "value": "pharmacy_bill",
+    "used": true
+   },
+   {
+    "field": "patient_name",
+    "status": "verified",
+    "quote": "Patient Name: Ramesh Kumar",
+    "reason": "",
+    "value": "Ramesh Kumar",
+    "used": true
+   },
+   {
+    "field": "admission_date",
+    "status": "not_found",
+    "quote": "",
+    "reason": "the AI found nothing for this field",
+    "value": null,
+    "used": false
+   },
+   {
+    "field": "discharge_date",
+    "status": "not_found",
+    "quote": "",
+    "reason": "the AI found nothing for this field",
+    "value": null,
+    "used": false
+   },
+   {
+    "field": "date",
+    "status": "verified",
+    "quote": "Date: 18/12/2026",
+    "reason": "",
+    "value": "18/12/2026",
+    "used": true
+   },
+   {
+    "field": "item: Amoxiclav 625 mg x 10",
+    "status": "verified",
+    "quote": "Amoxiclav 625 mg x 10 Rs 1,240",
+    "reason": "",
+    "value": "Amoxiclav 625 mg x 10 = Rs 1,240",
+    "used": true
+   },
+   {
+    "field": "item: Pantoprazole 40 mg x 10",
+    "status": "verified",
+    "quote": "Pantoprazole 40 mg x 10 Rs 900",
+    "reason": "",
+    "value": "Pantoprazole 40 mg x 10 = Rs 900",
+    "used": true
+   },
+   {
+    "field": "room_line",
+    "status": "not_found",
+    "quote": "",
+    "reason": "no room / bed charge line found",
+    "value": null,
+    "used": false
+   },
+   {
+    "field": "total",
+    "status": "verified",
+    "quote": "Total Rs 2,140",
+    "reason": "",
+    "value": 2140,
+    "used": true
+   }
+  ],
+  "ai_mode": "ai-cached"
+ },
+ "fixed/discharge_summary.pdf": {
+  "name": "discharge_summary.pdf",
+  "text": "CITY CARE HOSPITAL (FICTIONAL) - DISCHARGE SUMMARY\nPatient Name: Ramesh Kumar\nAge/Sex: 54/M\nDate of Admission: 08/12/2026\nDate of Discharge: 12/12/2026\nDiagnosis: Acute appendicitis\nProcedure: Laparoscopic appendectomy\nAdvice on discharge: Tab. Amoxiclav 625 mg for 5 days; Tab. Pantoprazole 40 mg for 10 days.\nFollow-up after 7 days.",
+  "source": "pdf",
+  "doc_type": "discharge_summary",
+  "patient": "Ramesh Kumar",
+  "dates": {
+   "admission": "2026-12-08",
+   "discharge": "2026-12-12"
+  },
+  "total": null,
+  "items": [],
+  "readable": true,
+  "room_line": null,
+  "evidence": [
+   {
+    "field": "doc_type",
+    "status": "verified",
+    "quote": "CITY CARE HOSPITAL (FICTIONAL) - DISCHARGE SUMMARY",
+    "reason": "",
+    "value": "discharge_summary",
+    "used": true
+   },
+   {
+    "field": "patient_name",
+    "status": "verified",
+    "quote": "Patient Name: Ramesh Kumar",
+    "reason": "",
+    "value": "Ramesh Kumar",
+    "used": true
+   },
+   {
+    "field": "admission_date",
+    "status": "verified",
+    "quote": "Date of Admission: 08/12/2026",
+    "reason": "",
+    "value": "08/12/2026",
+    "used": true
+   },
+   {
+    "field": "discharge_date",
+    "status": "verified",
+    "quote": "Date of Discharge: 12/12/2026",
+    "reason": "",
+    "value": "12/12/2026",
+    "used": true
+   },
+   {
+    "field": "date",
+    "status": "not_found",
+    "quote": "",
+    "reason": "the AI found nothing for this field",
+    "value": null,
+    "used": false
+   },
+   {
+    "field": "room_line",
+    "status": "not_found",
+    "quote": "",
+    "reason": "no room / bed charge line found",
+    "value": null,
+    "used": false
+   },
+   {
+    "field": "total",
+    "status": "not_found",
+    "quote": "",
+    "reason": "the AI found nothing for this field",
+    "value": null,
+    "used": false
+   }
+  ],
+  "ai_mode": "ai-cached"
+ },
+ "fixed/hospital_bill.pdf": {
+  "name": "hospital_bill.pdf",
+  "text": "CITY CARE HOSPITAL (FICTIONAL) - FINAL BILL\nPatient Name: Ramesh Kumar\nBill No: CCH/2026/8841\nDate of Admission: 08/12/2026\nDate of Discharge: 12/12/2026\nPayment Mode: UPI (Paytm)\nDescription Amount (Rs)\nRoom Rent (4 days @ 6,000) 24,000\nSurgeon Fee 15,000\nOperation Theatre Charges 8,000\nMedicines (in-patient) 4,250\nConsumables - gloves, syringes, masks 3,200\nLaboratory Tests 2,800\nTotal 57,250",
+  "source": "pdf",
+  "doc_type": "hospital_bill",
+  "patient": "Ramesh Kumar",
+  "dates": {
+   "admission": "2026-12-08",
+   "discharge": "2026-12-12"
+  },
+  "total": 57250,
+  "items": [
+   [
+    "Room Rent",
+    24000
+   ],
+   [
+    "Surgeon Fee",
+    15000
+   ],
+   [
+    "Operation Theatre Charges",
+    8000
+   ],
+   [
+    "Medicines (in-patient)",
+    4250
+   ],
+   [
+    "Consumables - gloves, syringes, masks",
+    3200
+   ],
+   [
+    "Laboratory Tests",
+    2800
+   ]
+  ],
+  "readable": true,
+  "room_line": {
+   "description": "Room Rent",
+   "days": 4,
+   "rate": 6000,
+   "amount": 24000,
+   "quote": "Room Rent (4 days @ 6,000) 24,000"
+  },
+  "evidence": [
+   {
+    "field": "doc_type",
+    "status": "verified",
+    "quote": "CITY CARE HOSPITAL (FICTIONAL) - FINAL BILL",
+    "reason": "",
+    "value": "hospital_bill",
+    "used": true
+   },
+   {
+    "field": "patient_name",
+    "status": "verified",
+    "quote": "Patient Name: Ramesh Kumar",
+    "reason": "",
+    "value": "Ramesh Kumar",
+    "used": true
+   },
+   {
+    "field": "admission_date",
+    "status": "verified",
+    "quote": "Date of Admission: 08/12/2026",
+    "reason": "",
+    "value": "08/12/2026",
+    "used": true
+   },
+   {
+    "field": "discharge_date",
+    "status": "verified",
+    "quote": "Date of Discharge: 12/12/2026",
+    "reason": "",
+    "value": "12/12/2026",
+    "used": true
+   },
+   {
+    "field": "date",
+    "status": "not_found",
+    "quote": "",
+    "reason": "the AI found nothing for this field",
+    "value": null,
+    "used": false
+   },
+   {
+    "field": "item: Surgeon Fee",
+    "status": "verified",
+    "quote": "Surgeon Fee 15,000",
+    "reason": "",
+    "value": "Surgeon Fee = Rs 15,000",
+    "used": true
+   },
+   {
+    "field": "item: Operation Theatre Charges",
+    "status": "verified",
+    "quote": "Operation Theatre Charges 8,000",
+    "reason": "",
+    "value": "Operation Theatre Charges = Rs 8,000",
+    "used": true
+   },
+   {
+    "field": "item: Medicines (in-patient)",
+    "status": "verified",
+    "quote": "Medicines (in-patient) 4,250",
+    "reason": "",
+    "value": "Medicines (in-patient) = Rs 4,250",
+    "used": true
+   },
+   {
+    "field": "item: Consumables - gloves, syringes, masks",
+    "status": "verified",
+    "quote": "Consumables - gloves, syringes, masks 3,200",
+    "reason": "",
+    "value": "Consumables - gloves, syringes, masks = Rs 3,200",
+    "used": true
+   },
+   {
+    "field": "item: Laboratory Tests",
+    "status": "verified",
+    "quote": "Laboratory Tests 2,800",
+    "reason": "",
+    "value": "Laboratory Tests = Rs 2,800",
+    "used": true
+   },
+   {
+    "field": "room_line",
+    "status": "verified",
+    "quote": "Room Rent (4 days @ 6,000) 24,000",
+    "reason": "",
+    "value": "4 days @ Rs 6,000",
+    "used": true
+   },
+   {
+    "field": "total",
+    "status": "verified",
+    "quote": "Total 57,250",
+    "reason": "",
+    "value": 57250,
+    "used": true
+   }
+  ],
+  "ai_mode": "ai-cached"
+ },
+ "fixed/investigation_report.pdf": {
+  "name": "investigation_report.pdf",
+  "text": "CITY CARE DIAGNOSTICS (FICTIONAL) - INVESTIGATION REPORT\nPatient Name: Ramesh Kumar\nDate: 08/12/2026\nTest: Complete Blood Count, Ultrasound Abdomen\nImpression: Findings consistent with acute appendicitis.",
+  "source": "pdf",
+  "doc_type": "investigation_report",
+  "patient": "Ramesh Kumar",
+  "dates": {
+   "date": "2026-12-08"
+  },
+  "total": null,
+  "items": [],
+  "readable": true,
+  "room_line": null,
+  "evidence": [
+   {
+    "field": "doc_type",
+    "status": "verified",
+    "quote": "CITY CARE DIAGNOSTICS (FICTIONAL) - INVESTIGATION REPORT",
+    "reason": "",
+    "value": "investigation_report",
+    "used": true
+   },
+   {
+    "field": "patient_name",
+    "status": "verified",
+    "quote": "Patient Name: Ramesh Kumar",
+    "reason": "",
+    "value": "Ramesh Kumar",
+    "used": true
+   },
+   {
+    "field": "admission_date",
+    "status": "not_found",
+    "quote": "",
+    "reason": "the AI found nothing for this field",
+    "value": null,
+    "used": false
+   },
+   {
+    "field": "discharge_date",
+    "status": "not_found",
+    "quote": "",
+    "reason": "the AI found nothing for this field",
+    "value": null,
+    "used": false
+   },
+   {
+    "field": "date",
+    "status": "verified",
+    "quote": "Date: 08/12/2026",
+    "reason": "",
+    "value": "08/12/2026",
+    "used": true
+   },
+   {
+    "field": "room_line",
+    "status": "not_found",
+    "quote": "",
+    "reason": "no room / bed charge line found",
+    "value": null,
+    "used": false
+   },
+   {
+    "field": "total",
+    "status": "not_found",
+    "quote": "",
+    "reason": "the AI found nothing for this field",
+    "value": null,
+    "used": false
+   }
+  ],
+  "ai_mode": "ai-cached"
+ },
+ "fixed/payment_receipt.pdf": {
+  "name": "payment_receipt.pdf",
+  "text": "PAYMENT RECEIPT\nPaid to: City Care Hospital (fictional)\nPatient Name: Ramesh Kumar\nDate: 12/12/2026\nAmount: Rs 57,250\nMode: UPI",
+  "source": "pdf",
+  "doc_type": "payment_receipt",
+  "patient": "Ramesh Kumar",
+  "dates": {
+   "date": "2026-12-12"
+  },
+  "total": 57250,
+  "items": [
+   [
+    "Amount:",
+    57250
+   ]
+  ],
+  "readable": true,
+  "room_line": null,
+  "evidence": [
+   {
+    "field": "doc_type",
+    "status": "verified",
+    "quote": "PAYMENT RECEIPT",
+    "reason": "",
+    "value": "payment_receipt",
+    "used": true
+   },
+   {
+    "field": "patient_name",
+    "status": "verified",
+    "quote": "Patient Name: Ramesh Kumar",
+    "reason": "",
+    "value": "Ramesh Kumar",
+    "used": true
+   },
+   {
+    "field": "admission_date",
+    "status": "not_found",
+    "quote": "",
+    "reason": "the AI found nothing for this field",
+    "value": null,
+    "used": false
+   },
+   {
+    "field": "discharge_date",
+    "status": "not_found",
+    "quote": "",
+    "reason": "the AI found nothing for this field",
+    "value": null,
+    "used": false
+   },
+   {
+    "field": "date",
+    "status": "verified",
+    "quote": "Date: 12/12/2026",
+    "reason": "",
+    "value": "12/12/2026",
+    "used": true
+   },
+   {
+    "field": "room_line",
+    "status": "not_found",
+    "quote": "",
+    "reason": "no room / bed charge line found",
+    "value": null,
+    "used": false
+   },
+   {
+    "field": "total",
+    "status": "verified",
+    "quote": "Amount: Rs 57,250",
+    "reason": "",
+    "value": 57250,
+    "used": true
+   }
+  ],
+  "ai_mode": "ai-cached"
+ },
+ "fixed/pharmacy_bill_photo.png": {
+  "name": "pharmacy_bill_photo.png",
+  "text": "SRI MEDICALS (FICTIONAL)\nPharmacy Bill No: SM-5521\n\nPatient Name: Ramesh Kumar\n\nDate: 18/12/2026\n\nAmoxiclav 625 mg x 10 Rs 1,240\nPantoprazole 40 mg x 10 Rs 900\nTotal Rs 2,140\n",
+  "source": "ocr",
+  "doc_type": "pharmacy_bill",
+  "patient": "Ramesh Kumar",
+  "dates": {
+   "date": "2026-12-18"
+  },
+  "total": 2140,
+  "items": [
+   [
+    "Amoxiclav 625 mg x 10",
+    1240
+   ],
+   [
+    "Pantoprazole 40 mg x 10",
+    900
+   ]
+  ],
+  "readable": true,
+  "room_line": null,
+  "evidence": [
+   {
+    "field": "doc_type",
+    "status": "verified",
+    "quote": "SRI MEDICALS (FICTIONAL)",
+    "reason": "",
+    "value": "pharmacy_bill",
+    "used": true
+   },
+   {
+    "field": "patient_name",
+    "status": "verified",
+    "quote": "Patient Name: Ramesh Kumar",
+    "reason": "",
+    "value": "Ramesh Kumar",
+    "used": true
+   },
+   {
+    "field": "admission_date",
+    "status": "not_found",
+    "quote": "",
+    "reason": "the AI found nothing for this field",
+    "value": null,
+    "used": false
+   },
+   {
+    "field": "discharge_date",
+    "status": "not_found",
+    "quote": "",
+    "reason": "the AI found nothing for this field",
+    "value": null,
+    "used": false
+   },
+   {
+    "field": "date",
+    "status": "verified",
+    "quote": "Date: 18/12/2026",
+    "reason": "",
+    "value": "18/12/2026",
+    "used": true
+   },
+   {
+    "field": "item: Amoxiclav 625 mg x 10",
+    "status": "verified",
+    "quote": "Amoxiclav 625 mg x 10 Rs 1,240",
+    "reason": "",
+    "value": "Amoxiclav 625 mg x 10 = Rs 1,240",
+    "used": true
+   },
+   {
+    "field": "item: Pantoprazole 40 mg x 10",
+    "status": "verified",
+    "quote": "Pantoprazole 40 mg x 10 Rs 900",
+    "reason": "",
+    "value": "Pantoprazole 40 mg x 10 = Rs 900",
+    "used": true
+   },
+   {
+    "field": "room_line",
+    "status": "not_found",
+    "quote": "",
+    "reason": "no room / bed charge line found",
+    "value": null,
+    "used": false
+   },
+   {
+    "field": "total",
+    "status": "verified",
+    "quote": "Total Rs 2,140",
+    "reason": "",
+    "value": 2140,
+    "used": true
+   }
+  ],
+  "ai_mode": "ai-cached"
+ },
+ "fixed/prescription.pdf": {
+  "name": "prescription.pdf",
+  "text": "DR. A. RAO, MS (GENERAL SURGERY) - CITY CARE HOSPITAL (FICTIONAL)\nPrescription\nPatient Name: Ramesh Kumar\nDate: 12/12/2026\nRx: Tab. Amoxiclav 625 mg - 1-0-1 x 5 days\nRx: Tab. Pantoprazole 40 mg - 1-0-0 x 10 days\nCondition: Post-operative care, appendectomy",
+  "source": "pdf",
+  "doc_type": "prescription",
+  "patient": "Ramesh Kumar",
+  "dates": {
+   "date": "2026-12-12"
+  },
+  "total": null,
+  "items": [],
+  "readable": true,
+  "room_line": null,
+  "evidence": [
+   {
+    "field": "doc_type",
+    "status": "verified",
+    "quote": "Prescription",
+    "reason": "",
+    "value": "prescription",
+    "used": true
+   },
+   {
+    "field": "patient_name",
+    "status": "verified",
+    "quote": "Patient Name: Ramesh Kumar",
+    "reason": "",
+    "value": "Ramesh Kumar",
+    "used": true
+   },
+   {
+    "field": "admission_date",
+    "status": "not_found",
+    "quote": "",
+    "reason": "the AI found nothing for this field",
+    "value": null,
+    "used": false
+   },
+   {
+    "field": "discharge_date",
+    "status": "not_found",
+    "quote": "",
+    "reason": "the AI found nothing for this field",
+    "value": null,
+    "used": false
+   },
+   {
+    "field": "date",
+    "status": "verified",
+    "quote": "Date: 12/12/2026",
+    "reason": "",
+    "value": "12/12/2026",
+    "used": true
+   },
+   {
+    "field": "room_line",
+    "status": "not_found",
+    "quote": "",
+    "reason": "no room / bed charge line found",
+    "value": null,
+    "used": false
+   },
+   {
+    "field": "total",
+    "status": "not_found",
+    "quote": "",
+    "reason": "the AI found nothing for this field",
+    "value": null,
+    "used": false
+   }
+  ],
+  "ai_mode": "ai-cached"
+ },
+ "realistic/chemist_bill_photo.png": {
+  "name": "chemist_bill_photo.png",
+  "text": "—————— <x i ~~.\n\nGREEN CROSS CHEMISTS\n(fictional) Retail Drug Store\n\nPt. Name : R. Kumar Dt : 20-Dec-26\n\nItem Qty Amt (Rs.)\n\nCefixime 200 mg Tab 10 480.00\n\nParacetamol 650 mg Tab 15 60.00\n\nPantoprazole 40 mg Tab 10 135.00\n\nNet Amt 675.00\n",
+  "source": "ocr",
+  "doc_type": "pharmacy_bill",
+  "patient": "R. Kumar",
+  "dates": {},
+  "total": 675,
+  "items": [
+   [
+    "Cefixime 200 mg Tab",
+    480
+   ],
+   [
+    "Paracetamol 650 mg Tab",
+    60
+   ],
+   [
+    "Pantoprazole 40 mg Tab",
+    135
+   ]
+  ],
+  "readable": true,
+  "room_line": null,
+  "evidence": [
+   {
+    "field": "doc_type",
+    "status": "verified",
+    "quote": "GREEN CROSS CHEMISTS",
+    "reason": "",
+    "value": "pharmacy_bill",
+    "used": true
+   },
+   {
+    "field": "patient_name",
+    "status": "verified",
+    "quote": "Pt. Name : R. Kumar",
+    "reason": "",
+    "value": "R. Kumar",
+    "used": true
+   },
+   {
+    "field": "admission_date",
+    "status": "not_found",
+    "quote": "",
+    "reason": "the AI found nothing for this field",
+    "value": null,
+    "used": false
+   },
+   {
+    "field": "discharge_date",
+    "status": "not_found",
+    "quote": "",
+    "reason": "the AI found nothing for this field",
+    "value": null,
+    "used": false
+   },
+   {
+    "field": "date",
+    "status": "not_found",
+    "quote": "",
+    "reason": "the AI found nothing for this field",
+    "value": null,
+    "used": false
+   },
+   {
+    "field": "item: Cefixime 200 mg Tab",
+    "status": "verified",
+    "quote": "Cefixime 200 mg Tab 10 480.00",
+    "reason": "",
+    "value": "Cefixime 200 mg Tab = Rs 480",
+    "used": true
+   },
+   {
+    "field": "item: Paracetamol 650 mg Tab",
+    "status": "verified",
+    "quote": "Paracetamol 650 mg Tab 15 60.00",
+    "reason": "",
+    "value": "Paracetamol 650 mg Tab = Rs 60",
+    "used": true
+   },
+   {
+    "field": "item: Pantoprazole 40 mg Tab",
+    "status": "verified",
+    "quote": "Pantoprazole 40 mg Tab 10 135.00",
+    "reason": "",
+    "value": "Pantoprazole 40 mg Tab = Rs 135",
+    "used": true
+   },
+   {
+    "field": "room_line",
+    "status": "not_found",
+    "quote": "",
+    "reason": "no room / bed charge line found",
+    "value": null,
+    "used": false
+   },
+   {
+    "field": "total",
+    "status": "verified",
+    "quote": "Net Amt 675.00",
+    "reason": "",
+    "value": 675,
+    "used": true
+   }
+  ],
+  "ai_mode": "ai-cached"
+ },
+ "realistic/lakeview_ipd_bill.pdf": {
+  "name": "lakeview_ipd_bill.pdf",
+  "text": "LAKEVIEW MULTISPECIALITY (FICTIONAL)\nIPD Bill of Supply\nPt. Name : Mr. Ramesh Kumar Age/Sex : 54/M\nInv. No : LV-4471 Inv. Dt : 12-Dec-26\nDOA/DOD : 08-Dec-26 / 12-Dec-26 Consultant : Dr. S. Iyer\nSr Particulars Qty Rate Amt (Rs.)\n1 Pvt Ward - Bed Charges (per day) 4 5,500.00 22,000.00\n2 Surgeon Professional Fees 1 18,000.00 18,000.00\n3 OT Charges 1 9,500.00 9,500.00\n4 Pathology 3 900.00 2,700.00\n5 Gloves and Syringes 12 75.00 900.00\nNet Payable 53,100.00",
+  "source": "pdf",
+  "doc_type": "hospital_bill",
+  "patient": "Mr. Ramesh Kumar",
+  "dates": {
+   "admission": "2026-12-08",
+   "discharge": "2026-12-12",
+   "date": "2026-12-12"
+  },
+  "total": 53100,
+  "items": [
+   [
+    "Pvt Ward - Bed Charges (per day)",
+    22000
+   ],
+   [
+    "Surgeon Professional Fees",
+    18000
+   ],
+   [
+    "OT Charges",
+    9500
+   ],
+   [
+    "Pathology",
+    2700
+   ],
+   [
+    "Gloves and Syringes",
+    900
+   ]
+  ],
+  "readable": true,
+  "room_line": {
+   "description": "Pvt Ward - Bed Charges (per day)",
+   "days": 4,
+   "rate": 5500,
+   "amount": 22000,
+   "quote": "1 Pvt Ward - Bed Charges (per day) 4 5,500.00 22,000.00"
+  },
+  "evidence": [
+   {
+    "field": "doc_type",
+    "status": "verified",
+    "quote": "IPD Bill of Supply",
+    "reason": "",
+    "value": "hospital_bill",
+    "used": true
+   },
+   {
+    "field": "patient_name",
+    "status": "verified",
+    "quote": "Pt. Name : Mr. Ramesh Kumar Age/Sex : 54/M",
+    "reason": "",
+    "value": "Mr. Ramesh Kumar",
+    "used": true
+   },
+   {
+    "field": "admission_date",
+    "status": "verified",
+    "quote": "DOA/DOD : 08-Dec-26 / 12-Dec-26 Consultant : Dr. S. Iyer",
+    "reason": "",
+    "value": "08/12/2026",
+    "used": true
+   },
+   {
+    "field": "discharge_date",
+    "status": "verified",
+    "quote": "DOA/DOD : 08-Dec-26 / 12-Dec-26 Consultant : Dr. S. Iyer",
+    "reason": "",
+    "value": "12/12/2026",
+    "used": true
+   },
+   {
+    "field": "date",
+    "status": "verified",
+    "quote": "Inv. No : LV-4471 Inv. Dt : 12-Dec-26",
+    "reason": "",
+    "value": "12/12/2026",
+    "used": true
+   },
+   {
+    "field": "item: Surgeon Professional Fees",
+    "status": "verified",
+    "quote": "2 Surgeon Professional Fees 1 18,000.00 18,000.00",
+    "reason": "",
+    "value": "Surgeon Professional Fees = Rs 18,000",
+    "used": true
+   },
+   {
+    "field": "item: OT Charges",
+    "status": "verified",
+    "quote": "3 OT Charges 1 9,500.00 9,500.00",
+    "reason": "",
+    "value": "OT Charges = Rs 9,500",
+    "used": true
+   },
+   {
+    "field": "item: Pathology",
+    "status": "verified",
+    "quote": "4 Pathology 3 900.00 2,700.00",
+    "reason": "",
+    "value": "Pathology = Rs 2,700",
+    "used": true
+   },
+   {
+    "field": "item: Gloves and Syringes",
+    "status": "verified",
+    "quote": "5 Gloves and Syringes 12 75.00 900.00",
+    "reason": "",
+    "value": "Gloves and Syringes = Rs 900",
+    "used": true
+   },
+   {
+    "field": "room_line",
+    "status": "verified",
+    "quote": "1 Pvt Ward - Bed Charges (per day) 4 5,500.00 22,000.00",
+    "reason": "",
+    "value": "4 days @ Rs 5,500",
+    "used": true
+   },
+   {
+    "field": "total",
+    "status": "verified",
+    "quote": "Net Payable 53,100.00",
+    "reason": "",
+    "value": 53100,
+    "used": true
+   }
+  ],
+  "ai_mode": "ai-cached"
+ },
+ "realistic/sunrise_hospital_invoice.pdf": {
+  "name": "sunrise_hospital_invoice.pdf",
+  "text": "Sunrise Hospital (fictional)\nTAX INVOICE / IN-PATIENT\nPatient : RAMESH KUMAR UHID : SRH20264471\nAdmitted On : 08.12.2026 Discharged On : 12.12.2026\nInvoice Date : 12 Dec 2026 Mode : UPI\nCode Service Units Amt (Rs.)\nRM01 Room Tariff - Deluxe, 4 days x 7,000 4 28,000\nSG11 Appendectomy Package 1 26,000\nPH02 Ward Pharmacy 1 3,850\nLB07 Ultrasound Abdomen 1 1,650\nLess: Discount 1,500\nAmount Due 58,000",
+  "source": "pdf",
+  "doc_type": "hospital_bill",
+  "patient": "RAMESH KUMAR",
+  "dates": {
+   "admission": "2026-12-08",
+   "discharge": "2026-12-12",
+   "date": "2026-12-12"
+  },
+  "total": 58000,
+  "items": [
+   [
+    "Room Tariff - Deluxe",
+    28000
+   ],
+   [
+    "Appendectomy Package",
+    26000
+   ],
+   [
+    "Ward Pharmacy",
+    3850
+   ],
+   [
+    "Ultrasound Abdomen",
+    1650
+   ],
+   [
+    "Discount",
+    -1500
+   ]
+  ],
+  "readable": true,
+  "room_line": {
+   "description": "Room Tariff - Deluxe",
+   "days": 4,
+   "rate": 7000,
+   "amount": 28000,
+   "quote": "RM01 Room Tariff - Deluxe, 4 days x 7,000 4 28,000"
+  },
+  "evidence": [
+   {
+    "field": "doc_type",
+    "status": "verified",
+    "quote": "TAX INVOICE / IN-PATIENT",
+    "reason": "",
+    "value": "hospital_bill",
+    "used": true
+   },
+   {
+    "field": "patient_name",
+    "status": "verified",
+    "quote": "Patient : RAMESH KUMAR UHID : SRH20264471",
+    "reason": "",
+    "value": "RAMESH KUMAR",
+    "used": true
+   },
+   {
+    "field": "admission_date",
+    "status": "verified",
+    "quote": "Admitted On : 08.12.2026",
+    "reason": "",
+    "value": "08/12/2026",
+    "used": true
+   },
+   {
+    "field": "discharge_date",
+    "status": "verified",
+    "quote": "Discharged On : 12.12.2026",
+    "reason": "",
+    "value": "12/12/2026",
+    "used": true
+   },
+   {
+    "field": "date",
+    "status": "verified",
+    "quote": "Invoice Date : 12 Dec 2026",
+    "reason": "",
+    "value": "12/12/2026",
+    "used": true
+   },
+   {
+    "field": "item: Appendectomy Package",
+    "status": "verified",
+    "quote": "SG11 Appendectomy Package 1 26,000",
+    "reason": "",
+    "value": "Appendectomy Package = Rs 26,000",
+    "used": true
+   },
+   {
+    "field": "item: Ward Pharmacy",
+    "status": "verified",
+    "quote": "PH02 Ward Pharmacy 1 3,850",
+    "reason": "",
+    "value": "Ward Pharmacy = Rs 3,850",
+    "used": true
+   },
+   {
+    "field": "item: Ultrasound Abdomen",
+    "status": "verified",
+    "quote": "LB07 Ultrasound Abdomen 1 1,650",
+    "reason": "",
+    "value": "Ultrasound Abdomen = Rs 1,650",
+    "used": true
+   },
+   {
+    "field": "item: Discount",
+    "status": "verified",
+    "quote": "Less: Discount 1,500",
+    "reason": "",
+    "value": "Discount = Rs 1,500",
+    "used": true
+   },
+   {
+    "field": "room_line",
+    "status": "verified",
+    "quote": "RM01 Room Tariff - Deluxe, 4 days x 7,000 4 28,000",
+    "reason": "",
+    "value": "4 days @ Rs 7,000",
+    "used": true
+   },
+   {
+    "field": "total",
+    "status": "verified",
+    "quote": "Amount Due 58,000",
+    "reason": "",
+    "value": 58000,
+    "used": true
+   }
+  ],
+  "ai_mode": "ai-cached"
+ }
+}

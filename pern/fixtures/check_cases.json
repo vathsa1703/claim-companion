@@ -1,0 +1,372 @@
+[
+ {
+  "docs": [
+   {
+    "name": "a.png",
+    "text": "x",
+    "source": "ocr",
+    "doc_type": "unknown",
+    "patient": null,
+    "dates": {},
+    "total": null,
+    "items": [],
+    "readable": false,
+    "room_line": null,
+    "evidence": [],
+    "ai_mode": "rules"
+   }
+  ],
+  "facts": {
+   "sum_insured": null,
+   "room_rent_pct": null,
+   "pre_days": null,
+   "post_days": null,
+   "submit_within_days": null,
+   "kyc_above": null,
+   "required_docs": [],
+   "non_payable": [],
+   "insured_persons": [],
+   "policy_number": null,
+   "cite": {}
+  },
+  "patient": "Ramesh Kumar",
+  "findings": [
+   {
+    "severity": "blocker",
+    "title": "Unreadable document",
+    "detail": "a.png could not be read reliably.",
+    "evidence": "a.png",
+    "clause": null,
+    "fix": "Retake the photo in good light, flat, with all edges visible.",
+    "amount": null
+   }
+  ],
+  "score": 85,
+  "checklist": [
+   0,
+   1
+  ]
+ },
+ {
+  "docs": [],
+  "facts": {
+   "sum_insured": null,
+   "room_rent_pct": null,
+   "pre_days": null,
+   "post_days": null,
+   "submit_within_days": null,
+   "kyc_above": null,
+   "required_docs": [],
+   "non_payable": [],
+   "insured_persons": [],
+   "policy_number": null,
+   "cite": {}
+  },
+  "patient": "Ramesh Kumar",
+  "findings": [],
+  "score": 100,
+  "checklist": [
+   0,
+   0
+  ]
+ },
+ {
+  "docs": [
+   {
+    "name": "b.pdf",
+    "text": "x",
+    "source": "pdf",
+    "doc_type": "hospital_bill",
+    "patient": "Ramesh Kumar",
+    "dates": {},
+    "total": 600,
+    "items": [
+     [
+      "Cottonwood ward charges",
+      100
+     ],
+     [
+      "Gloves (box of 50)",
+      200
+     ],
+     [
+      "Surgical glove set",
+      100
+     ],
+     [
+      "Syringe 5ml",
+      100
+     ],
+     [
+      "Face mask N95",
+      100
+     ]
+    ],
+    "readable": true,
+    "room_line": null,
+    "evidence": [],
+    "ai_mode": "rules"
+   }
+  ],
+  "facts": {
+   "sum_insured": null,
+   "room_rent_pct": null,
+   "pre_days": null,
+   "post_days": null,
+   "submit_within_days": null,
+   "kyc_above": null,
+   "required_docs": [],
+   "non_payable": [
+    "cotton",
+    "gloves",
+    "face masks",
+    "syringes"
+   ],
+   "insured_persons": [
+    "Ramesh Kumar"
+   ],
+   "policy_number": null,
+   "cite": {}
+  },
+  "patient": "Ramesh Kumar",
+  "findings": [
+   {
+    "severity": "ok",
+    "title": "All documents are readable",
+    "detail": "1 documents read.",
+    "evidence": "Uploaded set",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Patient name matches",
+    "detail": "'Ramesh Kumar' appears consistently on 1 documents.",
+    "evidence": "b.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Patient is insured on this policy",
+    "detail": "'Ramesh Kumar' is on the policy schedule.",
+    "evidence": "Policy schedule",
+    "clause": "Schedule",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Bill total adds up",
+    "detail": "Line items sum to Rs 600.",
+    "evidence": "b.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "info",
+    "title": "Non-payable items on the bill",
+    "detail": "'Gloves (box of 50)' (Rs 200) matches excluded items: gloves.",
+    "evidence": "b.pdf",
+    "clause": null,
+    "fix": "Expect this amount to be deducted.",
+    "amount": 200
+   },
+   {
+    "severity": "info",
+    "title": "Non-payable items on the bill",
+    "detail": "'Surgical glove set' (Rs 100) matches excluded items: gloves.",
+    "evidence": "b.pdf",
+    "clause": null,
+    "fix": "Expect this amount to be deducted.",
+    "amount": 100
+   },
+   {
+    "severity": "info",
+    "title": "Non-payable items on the bill",
+    "detail": "'Syringe 5ml' (Rs 100) matches excluded items: syringes.",
+    "evidence": "b.pdf",
+    "clause": null,
+    "fix": "Expect this amount to be deducted.",
+    "amount": 100
+   },
+   {
+    "severity": "info",
+    "title": "Non-payable items on the bill",
+    "detail": "'Face mask N95' (Rs 100) matches excluded items: face masks.",
+    "evidence": "b.pdf",
+    "clause": null,
+    "fix": "Expect this amount to be deducted.",
+    "amount": 100
+   }
+  ],
+  "score": 88,
+  "checklist": [
+   4,
+   8
+  ]
+ },
+ {
+  "docs": [
+   {
+    "name": "b.pdf",
+    "text": "x",
+    "source": "pdf",
+    "doc_type": "hospital_bill",
+    "patient": "R. Kumar",
+    "dates": {
+     "discharge": "2026-12-01"
+    },
+    "total": 33001,
+    "items": [
+     [
+      "Private ward bed (3 nights)",
+      21000
+     ],
+     [
+      "Surgeon",
+      12000
+     ]
+    ],
+    "readable": true,
+    "room_line": {
+     "description": "Private ward bed (3 nights)",
+     "days": 3,
+     "rate": 7000,
+     "amount": 21000,
+     "quote": "x"
+    },
+    "evidence": [],
+    "ai_mode": "rules"
+   },
+   {
+    "name": "p.pdf",
+    "text": "x",
+    "source": "pdf",
+    "doc_type": "pharmacy_bill",
+    "patient": "Ramesh Kumar",
+    "dates": {
+     "date": "2027-06-01"
+    },
+    "total": 500,
+    "items": [],
+    "readable": true,
+    "room_line": null,
+    "evidence": [],
+    "ai_mode": "rules"
+   }
+  ],
+  "facts": {
+   "sum_insured": 300000,
+   "room_rent_pct": 1.5,
+   "pre_days": null,
+   "post_days": 90,
+   "submit_within_days": null,
+   "kyc_above": 20000,
+   "required_docs": [
+    "claim form",
+    "lab reports",
+    "proof of payment",
+    "tea"
+   ],
+   "non_payable": [],
+   "insured_persons": [],
+   "policy_number": null,
+   "cite": {
+    "room_rent": "2.1"
+   }
+  },
+  "patient": "Ramesh Kumar",
+  "findings": [
+   {
+    "severity": "ok",
+    "title": "All documents are readable",
+    "detail": "2 documents read.",
+    "evidence": "Uploaded set",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "warning",
+    "title": "Check patient name",
+    "detail": "The name on 1 document(s) is spelled slightly differently from 'Ramesh Kumar'.",
+    "evidence": "b.pdf: 'R. Kumar' vs 'Ramesh Kumar'",
+    "clause": null,
+    "fix": "Insurers match names closely. If this is the same person, consider asking for a corrected document or attach an ID proof.",
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Bill total adds up",
+    "detail": "Line items sum to Rs 33,000.",
+    "evidence": "b.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "warning",
+    "title": "Room rent above policy limit",
+    "detail": "Rs 7,000/day vs limit Rs 4,500/day (1.5% of sum insured). Related charges may be paid proportionately (about 64%); a possible deduction of roughly Rs 11,785.",
+    "evidence": "b.pdf",
+    "clause": "2.1",
+    "fix": "Nothing to fix; know this before you submit so the deduction is not a surprise.",
+    "amount": 11785
+   },
+   {
+    "severity": "warning",
+    "title": "Pharmacy bill outside the covered window",
+    "detail": "Dated 01 Jun 2027; policy covers 90 days after discharge.",
+    "evidence": "p.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Prescription missing for pharmacy bill",
+    "detail": "Post-hospitalisation medicines must be prescribed by the treating doctor.",
+    "evidence": "p.pdf",
+    "clause": null,
+    "fix": "Upload the doctor's prescription for these medicines.",
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Required document missing",
+    "detail": "Policy asks for: lab reports.",
+    "evidence": "Uploaded set",
+    "clause": null,
+    "fix": "Upload: lab reports.",
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Required document missing",
+    "detail": "Policy asks for: proof of payment.",
+    "evidence": "Uploaded set",
+    "clause": null,
+    "fix": "Upload: proof of payment.",
+    "amount": null
+   },
+   {
+    "severity": "warning",
+    "title": "KYC needed",
+    "detail": "Claim above Rs 20,000 needs proposer KYC.",
+    "evidence": "b.pdf",
+    "clause": null,
+    "fix": "Keep ID proof ready.",
+    "amount": null
+   }
+  ],
+  "score": 35,
+  "checklist": [
+   2,
+   9
+  ]
+ }
+]

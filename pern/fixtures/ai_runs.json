@@ -1,0 +1,668 @@
+[
+ {
+  "kind": "policy",
+  "sample": "policy/sample_health_shield_policy.pdf",
+  "answer": {
+   "policy_number": {
+    "value": "[POLICY_NO]",
+    "quote": "Policy Number: [POLICY_NO]"
+   },
+   "insured_persons": {
+    "value": [
+     "[NAME_2]",
+     "[NAME_1]"
+    ],
+    "quote": "Insured Persons: [NAME_2], [NAME_1]"
+   },
+   "sum_insured": {
+    "value": 500000,
+    "quote": "Sum Insured: Rs 5,00,000 per policy year"
+   },
+   "room_rent_pct": {
+    "value": 1,
+    "quote": "Room rent is payable up to 1% of the sum insured per day."
+   },
+   "pre_days": {
+    "value": 30,
+    "quote": "Medical expenses incurred up to 30 days before the date of admission are covered, provided they relate to the same condition."
+   },
+   "post_days": {
+    "value": 60,
+    "quote": "Medical expenses incurred up to 60 days after the date of discharge are covered, including medicines prescribed by the treating doctor, provided they relate to the same condition."
+   },
+   "submit_within_days": {
+    "value": 30,
+    "quote": "Reimbursement claims must be submitted within 30 days of the date of discharge."
+   },
+   "kyc_above": {
+    "value": 100000,
+    "quote": "KYC documents of the proposer are required for claims above Rs 1,00,000."
+   },
+   "required_docs": {
+    "value": [
+     "claim form",
+     "original hospital bill with itemised breakdown",
+     "payment receipt",
+     "discharge summary",
+     "prescriptions for medicines purchased",
+     "investigation reports"
+    ],
+    "quote": "For reimbursement claims, submit the following documents: claim form; original hospital bill with itemised breakdown; payment receipt; discharge summary; prescriptions for medicines purchased; investigation reports."
+   },
+   "non_payable": {
+    "value": [
+     "gloves",
+     "syringes",
+     "masks",
+     "cotton",
+     "crepe bandage",
+     "admission kit",
+     "attendant charges",
+     "toiletries"
+    ],
+    "quote": "Gloves, syringes, masks, cotton, crepe bandage, admission kit, attendant charges, toiletries."
+   }
+  }
+ },
+ {
+  "kind": "policy",
+  "sample": "policy/secure_care_plus_policy.pdf",
+  "answer": {
+   "policy_number": {
+    "value": "[POLICY_NO]",
+    "quote": "Policy Number: [POLICY_NO]"
+   },
+   "insured_persons": {
+    "value": [
+     "[NAME_2]",
+     "[NAME_1]"
+    ],
+    "quote": "Insured Persons: [NAME_2], [NAME_1]"
+   },
+   "sum_insured": {
+    "value": 300000,
+    "quote": "Basic Cover: Rs 3,00,000 for each policy year"
+   },
+   "room_rent_pct": {
+    "value": 1.5,
+    "quote": "Accommodation charges, covering room, boarding and nursing, are admissible up to a ceiling of 1.5% of the Basic Cover for every day of stay."
+   },
+   "pre_days": {
+    "value": 45,
+    "quote": "We also reimburse expenses incurred during the 45 days preceding admission, when they relate to the same illness."
+   },
+   "post_days": {
+    "value": 90,
+    "quote": "Expenses for medicines and follow-up consultations are reimbursed for 90 days following discharge, when advised by the treating doctor."
+   },
+   "submit_within_days": {
+    "value": 45,
+    "quote": "The claim must be lodged within 45 days from the date of discharge."
+   },
+   "kyc_above": {
+    "value": 200000,
+    "quote": "Identity and address proof of the policyholder must accompany any claim exceeding Rs 2,00,000."
+   },
+   "required_docs": {
+    "value": [
+     "claim form",
+     "hospital bill",
+     "proof of payment",
+     "discharge summary",
+     "doctor's prescriptions",
+     "diagnostic reports"
+    ],
+    "quote": "To claim reimbursement, lodge these documents: duly signed claim form; original itemised hospital bill; proof of payment; discharge summary; doctor's prescriptions for medicines bought; diagnostic reports."
+   },
+   "non_payable": {
+    "value": [
+     "gloves",
+     "face masks",
+     "syringes",
+     "cotton",
+     "bandages",
+     "admission kit",
+     "attendant charges",
+     "toiletries",
+     "nebuliser kit"
+    ],
+    "quote": "Gloves, face masks, syringes, cotton, bandages, admission kit, attendant charges, toiletries, nebuliser kit."
+   }
+  }
+ },
+ {
+  "kind": "document",
+  "sample": "with_issues/discharge_summary.pdf",
+  "answer": {
+   "doc_type": {
+    "value": "discharge_summary",
+    "quote": "CITY CARE HOSPITAL (FICTIONAL) - DISCHARGE SUMMARY"
+   },
+   "patient_name": {
+    "value": "[NAME_1]",
+    "quote": "Patient Name: [NAME_1]"
+   },
+   "date": null,
+   "admission_date": {
+    "value": "08/12/2026",
+    "quote": "Date of Admission: 08/12/2026"
+   },
+   "discharge_date": {
+    "value": "11/12/2026",
+    "quote": "Date of Discharge: 11/12/2026"
+   },
+   "total": null,
+   "line_items": [],
+   "room_line": null
+  }
+ },
+ {
+  "kind": "document",
+  "sample": "with_issues/hospital_bill.pdf",
+  "answer": {
+   "doc_type": {
+    "value": "hospital_bill",
+    "quote": "CITY CARE HOSPITAL (FICTIONAL) - FINAL BILL"
+   },
+   "patient_name": {
+    "value": "[NAME_1]",
+    "quote": "Patient Name: [NAME_1]"
+   },
+   "date": null,
+   "admission_date": {
+    "value": "08/12/2026",
+    "quote": "Date of Admission: 08/12/2026"
+   },
+   "discharge_date": {
+    "value": "12/12/2026",
+    "quote": "Date of Discharge: 12/12/2026"
+   },
+   "total": {
+    "value": 57250,
+    "quote": "Total 57,250"
+   },
+   "line_items": [
+    {
+     "description": "Surgeon Fee",
+     "amount": 15000,
+     "quote": "Surgeon Fee 15,000"
+    },
+    {
+     "description": "Operation Theatre Charges",
+     "amount": 8000,
+     "quote": "Operation Theatre Charges 8,000"
+    },
+    {
+     "description": "Medicines (in-patient)",
+     "amount": 4250,
+     "quote": "Medicines (in-patient) 4,250"
+    },
+    {
+     "description": "Consumables - gloves, syringes, masks",
+     "amount": 3200,
+     "quote": "Consumables - gloves, syringes, masks 3,200"
+    },
+    {
+     "description": "Laboratory Tests",
+     "amount": 2800,
+     "quote": "Laboratory Tests 2,800"
+    }
+   ],
+   "room_line": {
+    "description": "Room Rent",
+    "days": 4,
+    "rate": 6000,
+    "amount": 24000,
+    "quote": "Room Rent (4 days @ 6,000) 24,000"
+   }
+  }
+ },
+ {
+  "kind": "document",
+  "sample": "with_issues/investigation_report.pdf",
+  "answer": {
+   "doc_type": {
+    "value": "investigation_report",
+    "quote": "CITY CARE DIAGNOSTICS (FICTIONAL) - INVESTIGATION REPORT"
+   },
+   "patient_name": {
+    "value": "[NAME_1]",
+    "quote": "Patient Name: [NAME_1]"
+   },
+   "date": {
+    "value": "08/12/2026",
+    "quote": "Date: 08/12/2026"
+   },
+   "admission_date": null,
+   "discharge_date": null,
+   "total": null,
+   "line_items": [],
+   "room_line": null
+  }
+ },
+ {
+  "kind": "document",
+  "sample": "with_issues/payment_receipt.pdf",
+  "answer": {
+   "doc_type": {
+    "value": "payment_receipt",
+    "quote": "PAYMENT RECEIPT"
+   },
+   "patient_name": {
+    "value": "[NAME_1]",
+    "quote": "Patient Name: [NAME_1]"
+   },
+   "date": {
+    "value": "12/12/2026",
+    "quote": "Date: 12/12/2026"
+   },
+   "admission_date": null,
+   "discharge_date": null,
+   "total": {
+    "value": 57250,
+    "quote": "Amount: Rs 57,250"
+   },
+   "line_items": [],
+   "room_line": null
+  }
+ },
+ {
+  "kind": "document",
+  "sample": "with_issues/pharmacy_bill_photo.png",
+  "answer": {
+   "doc_type": {
+    "value": "pharmacy_bill",
+    "quote": "SRI MEDICALS (FICTIONAL)"
+   },
+   "patient_name": {
+    "value": "[NAME_1]",
+    "quote": "Patient Name: [NAME_1]"
+   },
+   "date": {
+    "value": "18/12/2026",
+    "quote": "Date: 18/12/2026"
+   },
+   "admission_date": null,
+   "discharge_date": null,
+   "total": {
+    "value": 2140,
+    "quote": "Total Rs 2,140"
+   },
+   "line_items": [
+    {
+     "description": "Amoxiclav 625 mg x 10",
+     "amount": 1240,
+     "quote": "Amoxiclav 625 mg x 10 Rs 1,240"
+    },
+    {
+     "description": "Pantoprazole 40 mg x 10",
+     "amount": 900,
+     "quote": "Pantoprazole 40 mg x 10 Rs 900"
+    }
+   ],
+   "room_line": null
+  }
+ },
+ {
+  "kind": "document",
+  "sample": "fixed/discharge_summary.pdf",
+  "answer": {
+   "doc_type": {
+    "value": "discharge_summary",
+    "quote": "CITY CARE HOSPITAL (FICTIONAL) - DISCHARGE SUMMARY"
+   },
+   "patient_name": {
+    "value": "[NAME_1]",
+    "quote": "Patient Name: [NAME_1]"
+   },
+   "date": null,
+   "admission_date": {
+    "value": "08/12/2026",
+    "quote": "Date of Admission: 08/12/2026"
+   },
+   "discharge_date": {
+    "value": "12/12/2026",
+    "quote": "Date of Discharge: 12/12/2026"
+   },
+   "total": null,
+   "line_items": [],
+   "room_line": null
+  }
+ },
+ {
+  "kind": "document",
+  "sample": "fixed/hospital_bill.pdf",
+  "answer": {
+   "doc_type": {
+    "value": "hospital_bill",
+    "quote": "CITY CARE HOSPITAL (FICTIONAL) - FINAL BILL"
+   },
+   "patient_name": {
+    "value": "[NAME_1]",
+    "quote": "Patient Name: [NAME_1]"
+   },
+   "date": null,
+   "admission_date": {
+    "value": "08/12/2026",
+    "quote": "Date of Admission: 08/12/2026"
+   },
+   "discharge_date": {
+    "value": "12/12/2026",
+    "quote": "Date of Discharge: 12/12/2026"
+   },
+   "total": {
+    "value": 57250,
+    "quote": "Total 57,250"
+   },
+   "line_items": [
+    {
+     "description": "Surgeon Fee",
+     "amount": 15000,
+     "quote": "Surgeon Fee 15,000"
+    },
+    {
+     "description": "Operation Theatre Charges",
+     "amount": 8000,
+     "quote": "Operation Theatre Charges 8,000"
+    },
+    {
+     "description": "Medicines (in-patient)",
+     "amount": 4250,
+     "quote": "Medicines (in-patient) 4,250"
+    },
+    {
+     "description": "Consumables - gloves, syringes, masks",
+     "amount": 3200,
+     "quote": "Consumables - gloves, syringes, masks 3,200"
+    },
+    {
+     "description": "Laboratory Tests",
+     "amount": 2800,
+     "quote": "Laboratory Tests 2,800"
+    }
+   ],
+   "room_line": {
+    "description": "Room Rent",
+    "days": 4,
+    "rate": 6000,
+    "amount": 24000,
+    "quote": "Room Rent (4 days @ 6,000) 24,000"
+   }
+  }
+ },
+ {
+  "kind": "document",
+  "sample": "fixed/investigation_report.pdf",
+  "answer": {
+   "doc_type": {
+    "value": "investigation_report",
+    "quote": "CITY CARE DIAGNOSTICS (FICTIONAL) - INVESTIGATION REPORT"
+   },
+   "patient_name": {
+    "value": "[NAME_1]",
+    "quote": "Patient Name: [NAME_1]"
+   },
+   "date": {
+    "value": "08/12/2026",
+    "quote": "Date: 08/12/2026"
+   },
+   "admission_date": null,
+   "discharge_date": null,
+   "total": null,
+   "line_items": [],
+   "room_line": null
+  }
+ },
+ {
+  "kind": "document",
+  "sample": "fixed/payment_receipt.pdf",
+  "answer": {
+   "doc_type": {
+    "value": "payment_receipt",
+    "quote": "PAYMENT RECEIPT"
+   },
+   "patient_name": {
+    "value": "[NAME_1]",
+    "quote": "Patient Name: [NAME_1]"
+   },
+   "date": {
+    "value": "12/12/2026",
+    "quote": "Date: 12/12/2026"
+   },
+   "admission_date": null,
+   "discharge_date": null,
+   "total": {
+    "value": 57250,
+    "quote": "Amount: Rs 57,250"
+   },
+   "line_items": [],
+   "room_line": null
+  }
+ },
+ {
+  "kind": "document",
+  "sample": "fixed/pharmacy_bill_photo.png",
+  "answer": {
+   "doc_type": {
+    "value": "pharmacy_bill",
+    "quote": "SRI MEDICALS (FICTIONAL)"
+   },
+   "patient_name": {
+    "value": "[NAME_1]",
+    "quote": "Patient Name: [NAME_1]"
+   },
+   "date": {
+    "value": "18/12/2026",
+    "quote": "Date: 18/12/2026"
+   },
+   "admission_date": null,
+   "discharge_date": null,
+   "total": {
+    "value": 2140,
+    "quote": "Total Rs 2,140"
+   },
+   "line_items": [
+    {
+     "description": "Amoxiclav 625 mg x 10",
+     "amount": 1240,
+     "quote": "Amoxiclav 625 mg x 10 Rs 1,240"
+    },
+    {
+     "description": "Pantoprazole 40 mg x 10",
+     "amount": 900,
+     "quote": "Pantoprazole 40 mg x 10 Rs 900"
+    }
+   ],
+   "room_line": null
+  }
+ },
+ {
+  "kind": "document",
+  "sample": "fixed/prescription.pdf",
+  "answer": {
+   "doc_type": {
+    "value": "prescription",
+    "quote": "Prescription"
+   },
+   "patient_name": {
+    "value": "[NAME_1]",
+    "quote": "Patient Name: [NAME_1]"
+   },
+   "date": {
+    "value": "12/12/2026",
+    "quote": "Date: 12/12/2026"
+   },
+   "admission_date": null,
+   "discharge_date": null,
+   "total": null,
+   "line_items": null,
+   "room_line": null
+  }
+ },
+ {
+  "kind": "document",
+  "sample": "realistic/chemist_bill_photo.png",
+  "answer": {
+   "doc_type": {
+    "value": "pharmacy_bill",
+    "quote": "GREEN CROSS CHEMISTS"
+   },
+   "patient_name": {
+    "value": "[NAME_1]",
+    "quote": "Pt. Name : [NAME_1]"
+   },
+   "date": {
+    "value": null,
+    "quote": null
+   },
+   "admission_date": {
+    "value": null,
+    "quote": null
+   },
+   "discharge_date": {
+    "value": null,
+    "quote": null
+   },
+   "total": {
+    "value": 675,
+    "quote": "Net Amt 675.00"
+   },
+   "line_items": [
+    {
+     "description": "Cefixime 200 mg Tab",
+     "amount": 480,
+     "quote": "Cefixime 200 mg Tab 10 480.00"
+    },
+    {
+     "description": "Paracetamol 650 mg Tab",
+     "amount": 60,
+     "quote": "Paracetamol 650 mg Tab 15 60.00"
+    },
+    {
+     "description": "Pantoprazole 40 mg Tab",
+     "amount": 135,
+     "quote": "Pantoprazole 40 mg Tab 10 135.00"
+    }
+   ],
+   "room_line": null
+  }
+ },
+ {
+  "kind": "document",
+  "sample": "realistic/lakeview_ipd_bill.pdf",
+  "answer": {
+   "doc_type": {
+    "value": "hospital_bill",
+    "quote": "IPD Bill of Supply"
+   },
+   "patient_name": {
+    "value": "Mr. [NAME_1]",
+    "quote": "Pt. Name : Mr. [NAME_1] Age/Sex : 54/M"
+   },
+   "date": {
+    "value": "12/12/2026",
+    "quote": "Inv. No : LV-4471 Inv. Dt : 12-Dec-26"
+   },
+   "admission_date": {
+    "value": "08/12/2026",
+    "quote": "DOA/DOD : 08-Dec-26 / 12-Dec-26 Consultant : Dr. S. Iyer"
+   },
+   "discharge_date": {
+    "value": "12/12/2026",
+    "quote": "DOA/DOD : 08-Dec-26 / 12-Dec-26 Consultant : Dr. S. Iyer"
+   },
+   "total": {
+    "value": 53100,
+    "quote": "Net Payable 53,100.00"
+   },
+   "line_items": [
+    {
+     "description": "Surgeon Professional Fees",
+     "amount": 18000,
+     "quote": "2 Surgeon Professional Fees 1 18,000.00 18,000.00"
+    },
+    {
+     "description": "OT Charges",
+     "amount": 9500,
+     "quote": "3 OT Charges 1 9,500.00 9,500.00"
+    },
+    {
+     "description": "Pathology",
+     "amount": 2700,
+     "quote": "4 Pathology 3 900.00 2,700.00"
+    },
+    {
+     "description": "Gloves and Syringes",
+     "amount": 900,
+     "quote": "5 Gloves and Syringes 12 75.00 900.00"
+    }
+   ],
+   "room_line": {
+    "description": "Pvt Ward - Bed Charges (per day)",
+    "days": 4,
+    "rate": 5500,
+    "amount": 22000,
+    "quote": "1 Pvt Ward - Bed Charges (per day) 4 5,500.00 22,000.00"
+   }
+  }
+ },
+ {
+  "kind": "document",
+  "sample": "realistic/sunrise_hospital_invoice.pdf",
+  "answer": {
+   "doc_type": {
+    "value": "hospital_bill",
+    "quote": "TAX INVOICE / IN-PATIENT"
+   },
+   "patient_name": {
+    "value": "[NAME_1]",
+    "quote": "Patient : [NAME_1] UHID : [ID_1]"
+   },
+   "date": {
+    "value": "12/12/2026",
+    "quote": "Invoice Date : 12 Dec 2026"
+   },
+   "admission_date": {
+    "value": "08/12/2026",
+    "quote": "Admitted On : 08.12.2026"
+   },
+   "discharge_date": {
+    "value": "12/12/2026",
+    "quote": "Discharged On : 12.12.2026"
+   },
+   "total": {
+    "value": 58000,
+    "quote": "Amount Due 58,000"
+   },
+   "line_items": [
+    {
+     "description": "Appendectomy Package",
+     "amount": 26000,
+     "quote": "SG11 Appendectomy Package 1 26,000"
+    },
+    {
+     "description": "Ward Pharmacy",
+     "amount": 3850,
+     "quote": "PH02 Ward Pharmacy 1 3,850"
+    },
+    {
+     "description": "Ultrasound Abdomen",
+     "amount": 1650,
+     "quote": "LB07 Ultrasound Abdomen 1 1,650"
+    },
+    {
+     "description": "Discount",
+     "amount": 1500,
+     "quote": "Less: Discount 1,500"
+    }
+   ],
+   "room_line": {
+    "description": "Room Tariff - Deluxe",
+    "days": 4,
+    "rate": 7000,
+    "amount": 28000,
+    "quote": "RM01 Room Tariff - Deluxe, 4 days x 7,000 4 28,000"
+   }
+  }
+ }
+]

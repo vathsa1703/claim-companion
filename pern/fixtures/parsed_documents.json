@@ -1,0 +1,345 @@
+{
+ "with_issues/discharge_summary.pdf": {
+  "name": "discharge_summary.pdf",
+  "text": "CITY CARE HOSPITAL (FICTIONAL) - DISCHARGE SUMMARY\nPatient Name: Ramesh Kumar\nAge/Sex: 54/M\nDate of Admission: 08/12/2026\nDate of Discharge: 11/12/2026\nDiagnosis: Acute appendicitis\nProcedure: Laparoscopic appendectomy\nAdvice on discharge: Tab. Amoxiclav 625 mg for 5 days; Tab. Pantoprazole 40 mg for 10 days.\nFollow-up after 7 days.",
+  "source": "pdf",
+  "doc_type": "discharge_summary",
+  "patient": "Ramesh Kumar",
+  "dates": {
+   "admission": "2026-12-08",
+   "discharge": "2026-12-11"
+  },
+  "total": null,
+  "items": [],
+  "readable": true,
+  "room_line": null,
+  "evidence": [],
+  "ai_mode": "rules"
+ },
+ "with_issues/hospital_bill.pdf": {
+  "name": "hospital_bill.pdf",
+  "text": "CITY CARE HOSPITAL (FICTIONAL) - FINAL BILL\nPatient Name: Ramesh Kumar\nBill No: CCH/2026/8841\nDate of Admission: 08/12/2026\nDate of Discharge: 12/12/2026\nPayment Mode: UPI (Paytm)\nDescription Amount (Rs)\nRoom Rent (4 days @ 6,000) 24,000\nSurgeon Fee 15,000\nOperation Theatre Charges 8,000\nMedicines (in-patient) 4,250\nConsumables - gloves, syringes, masks 3,200\nLaboratory Tests 2,800\nTotal 57,250",
+  "source": "pdf",
+  "doc_type": "hospital_bill",
+  "patient": "Ramesh Kumar",
+  "dates": {
+   "admission": "2026-12-08",
+   "discharge": "2026-12-12"
+  },
+  "total": 57250,
+  "items": [
+   [
+    "Room Rent (4 days @ 6,000)",
+    24000
+   ],
+   [
+    "Surgeon Fee",
+    15000
+   ],
+   [
+    "Operation Theatre Charges",
+    8000
+   ],
+   [
+    "Medicines (in-patient)",
+    4250
+   ],
+   [
+    "Consumables - gloves, syringes, masks",
+    3200
+   ],
+   [
+    "Laboratory Tests",
+    2800
+   ]
+  ],
+  "readable": true,
+  "room_line": {
+   "description": "Room Rent (4 days @ 6,000)",
+   "days": 4,
+   "rate": 6000,
+   "amount": 24000,
+   "quote": "Room Rent (4 days @ 6,000)"
+  },
+  "evidence": [],
+  "ai_mode": "rules"
+ },
+ "with_issues/investigation_report.pdf": {
+  "name": "investigation_report.pdf",
+  "text": "CITY CARE DIAGNOSTICS (FICTIONAL) - INVESTIGATION REPORT\nPatient Name: Ramesh Kumar\nDate: 08/12/2026\nTest: Complete Blood Count, Ultrasound Abdomen\nImpression: Findings consistent with acute appendicitis.",
+  "source": "pdf",
+  "doc_type": "investigation_report",
+  "patient": "Ramesh Kumar",
+  "dates": {
+   "date": "2026-12-08"
+  },
+  "total": null,
+  "items": [],
+  "readable": true,
+  "room_line": null,
+  "evidence": [],
+  "ai_mode": "rules"
+ },
+ "with_issues/payment_receipt.pdf": {
+  "name": "payment_receipt.pdf",
+  "text": "PAYMENT RECEIPT\nPaid to: City Care Hospital (fictional)\nPatient Name: Ramesh Kumar\nDate: 12/12/2026\nAmount: Rs 57,250\nMode: UPI",
+  "source": "pdf",
+  "doc_type": "payment_receipt",
+  "patient": "Ramesh Kumar",
+  "dates": {
+   "date": "2026-12-12"
+  },
+  "total": 57250,
+  "items": [
+   [
+    "Amount:",
+    57250
+   ]
+  ],
+  "readable": true,
+  "room_line": null,
+  "evidence": [],
+  "ai_mode": "rules"
+ },
+ "with_issues/pharmacy_bill_photo.png": {
+  "name": "pharmacy_bill_photo.png",
+  "text": "SRI MEDICALS (FICTIONAL)\nPharmacy Bill No: SM-5521\n\nPatient Name: Ramesh Kumar\n\nDate: 18/12/2026\n\nAmoxiclav 625 mg x 10 Rs 1,240\nPantoprazole 40 mg x 10 Rs 900\nTotal Rs 2,140\n",
+  "source": "ocr",
+  "doc_type": "pharmacy_bill",
+  "patient": "Ramesh Kumar",
+  "dates": {
+   "date": "2026-12-18"
+  },
+  "total": 2140,
+  "items": [
+   [
+    "Amoxiclav 625 mg x 10",
+    1240
+   ],
+   [
+    "Pantoprazole 40 mg x 10",
+    900
+   ]
+  ],
+  "readable": true,
+  "room_line": null,
+  "evidence": [],
+  "ai_mode": "rules"
+ },
+ "fixed/discharge_summary.pdf": {
+  "name": "discharge_summary.pdf",
+  "text": "CITY CARE HOSPITAL (FICTIONAL) - DISCHARGE SUMMARY\nPatient Name: Ramesh Kumar\nAge/Sex: 54/M\nDate of Admission: 08/12/2026\nDate of Discharge: 12/12/2026\nDiagnosis: Acute appendicitis\nProcedure: Laparoscopic appendectomy\nAdvice on discharge: Tab. Amoxiclav 625 mg for 5 days; Tab. Pantoprazole 40 mg for 10 days.\nFollow-up after 7 days.",
+  "source": "pdf",
+  "doc_type": "discharge_summary",
+  "patient": "Ramesh Kumar",
+  "dates": {
+   "admission": "2026-12-08",
+   "discharge": "2026-12-12"
+  },
+  "total": null,
+  "items": [],
+  "readable": true,
+  "room_line": null,
+  "evidence": [],
+  "ai_mode": "rules"
+ },
+ "fixed/hospital_bill.pdf": {
+  "name": "hospital_bill.pdf",
+  "text": "CITY CARE HOSPITAL (FICTIONAL) - FINAL BILL\nPatient Name: Ramesh Kumar\nBill No: CCH/2026/8841\nDate of Admission: 08/12/2026\nDate of Discharge: 12/12/2026\nPayment Mode: UPI (Paytm)\nDescription Amount (Rs)\nRoom Rent (4 days @ 6,000) 24,000\nSurgeon Fee 15,000\nOperation Theatre Charges 8,000\nMedicines (in-patient) 4,250\nConsumables - gloves, syringes, masks 3,200\nLaboratory Tests 2,800\nTotal 57,250",
+  "source": "pdf",
+  "doc_type": "hospital_bill",
+  "patient": "Ramesh Kumar",
+  "dates": {
+   "admission": "2026-12-08",
+   "discharge": "2026-12-12"
+  },
+  "total": 57250,
+  "items": [
+   [
+    "Room Rent (4 days @ 6,000)",
+    24000
+   ],
+   [
+    "Surgeon Fee",
+    15000
+   ],
+   [
+    "Operation Theatre Charges",
+    8000
+   ],
+   [
+    "Medicines (in-patient)",
+    4250
+   ],
+   [
+    "Consumables - gloves, syringes, masks",
+    3200
+   ],
+   [
+    "Laboratory Tests",
+    2800
+   ]
+  ],
+  "readable": true,
+  "room_line": {
+   "description": "Room Rent (4 days @ 6,000)",
+   "days": 4,
+   "rate": 6000,
+   "amount": 24000,
+   "quote": "Room Rent (4 days @ 6,000)"
+  },
+  "evidence": [],
+  "ai_mode": "rules"
+ },
+ "fixed/investigation_report.pdf": {
+  "name": "investigation_report.pdf",
+  "text": "CITY CARE DIAGNOSTICS (FICTIONAL) - INVESTIGATION REPORT\nPatient Name: Ramesh Kumar\nDate: 08/12/2026\nTest: Complete Blood Count, Ultrasound Abdomen\nImpression: Findings consistent with acute appendicitis.",
+  "source": "pdf",
+  "doc_type": "investigation_report",
+  "patient": "Ramesh Kumar",
+  "dates": {
+   "date": "2026-12-08"
+  },
+  "total": null,
+  "items": [],
+  "readable": true,
+  "room_line": null,
+  "evidence": [],
+  "ai_mode": "rules"
+ },
+ "fixed/payment_receipt.pdf": {
+  "name": "payment_receipt.pdf",
+  "text": "PAYMENT RECEIPT\nPaid to: City Care Hospital (fictional)\nPatient Name: Ramesh Kumar\nDate: 12/12/2026\nAmount: Rs 57,250\nMode: UPI",
+  "source": "pdf",
+  "doc_type": "payment_receipt",
+  "patient": "Ramesh Kumar",
+  "dates": {
+   "date": "2026-12-12"
+  },
+  "total": 57250,
+  "items": [
+   [
+    "Amount:",
+    57250
+   ]
+  ],
+  "readable": true,
+  "room_line": null,
+  "evidence": [],
+  "ai_mode": "rules"
+ },
+ "fixed/pharmacy_bill_photo.png": {
+  "name": "pharmacy_bill_photo.png",
+  "text": "SRI MEDICALS (FICTIONAL)\nPharmacy Bill No: SM-5521\n\nPatient Name: Ramesh Kumar\n\nDate: 18/12/2026\n\nAmoxiclav 625 mg x 10 Rs 1,240\nPantoprazole 40 mg x 10 Rs 900\nTotal Rs 2,140\n",
+  "source": "ocr",
+  "doc_type": "pharmacy_bill",
+  "patient": "Ramesh Kumar",
+  "dates": {
+   "date": "2026-12-18"
+  },
+  "total": 2140,
+  "items": [
+   [
+    "Amoxiclav 625 mg x 10",
+    1240
+   ],
+   [
+    "Pantoprazole 40 mg x 10",
+    900
+   ]
+  ],
+  "readable": true,
+  "room_line": null,
+  "evidence": [],
+  "ai_mode": "rules"
+ },
+ "fixed/prescription.pdf": {
+  "name": "prescription.pdf",
+  "text": "DR. A. RAO, MS (GENERAL SURGERY) - CITY CARE HOSPITAL (FICTIONAL)\nPrescription\nPatient Name: Ramesh Kumar\nDate: 12/12/2026\nRx: Tab. Amoxiclav 625 mg - 1-0-1 x 5 days\nRx: Tab. Pantoprazole 40 mg - 1-0-0 x 10 days\nCondition: Post-operative care, appendectomy",
+  "source": "pdf",
+  "doc_type": "prescription",
+  "patient": "Ramesh Kumar",
+  "dates": {
+   "date": "2026-12-12"
+  },
+  "total": null,
+  "items": [],
+  "readable": true,
+  "room_line": null,
+  "evidence": [],
+  "ai_mode": "rules"
+ },
+ "realistic/chemist_bill_photo.png": {
+  "name": "chemist_bill_photo.png",
+  "text": "—————— <x i ~~.\n\nGREEN CROSS CHEMISTS\n(fictional) Retail Drug Store\n\nPt. Name : R. Kumar Dt : 20-Dec-26\n\nItem Qty Amt (Rs.)\n\nCefixime 200 mg Tab 10 480.00\n\nParacetamol 650 mg Tab 15 60.00\n\nPantoprazole 40 mg Tab 10 135.00\n\nNet Amt 675.00\n",
+  "source": "ocr",
+  "doc_type": "unknown",
+  "patient": null,
+  "dates": {},
+  "total": null,
+  "items": [],
+  "readable": true,
+  "room_line": null,
+  "evidence": [],
+  "ai_mode": "rules"
+ },
+ "realistic/lakeview_ipd_bill.pdf": {
+  "name": "lakeview_ipd_bill.pdf",
+  "text": "LAKEVIEW MULTISPECIALITY (FICTIONAL)\nIPD Bill of Supply\nPt. Name : Mr. Ramesh Kumar Age/Sex : 54/M\nInv. No : LV-4471 Inv. Dt : 12-Dec-26\nDOA/DOD : 08-Dec-26 / 12-Dec-26 Consultant : Dr. S. Iyer\nSr Particulars Qty Rate Amt (Rs.)\n1 Pvt Ward - Bed Charges (per day) 4 5,500.00 22,000.00\n2 Surgeon Professional Fees 1 18,000.00 18,000.00\n3 OT Charges 1 9,500.00 9,500.00\n4 Pathology 3 900.00 2,700.00\n5 Gloves and Syringes 12 75.00 900.00\nNet Payable 53,100.00",
+  "source": "pdf",
+  "doc_type": "unknown",
+  "patient": null,
+  "dates": {},
+  "total": null,
+  "items": [],
+  "readable": true,
+  "room_line": null,
+  "evidence": [],
+  "ai_mode": "rules"
+ },
+ "realistic/sunrise_hospital_invoice.pdf": {
+  "name": "sunrise_hospital_invoice.pdf",
+  "text": "Sunrise Hospital (fictional)\nTAX INVOICE / IN-PATIENT\nPatient : RAMESH KUMAR UHID : SRH20264471\nAdmitted On : 08.12.2026 Discharged On : 12.12.2026\nInvoice Date : 12 Dec 2026 Mode : UPI\nCode Service Units Amt (Rs.)\nRM01 Room Tariff - Deluxe, 4 days x 7,000 4 28,000\nSG11 Appendectomy Package 1 26,000\nPH02 Ward Pharmacy 1 3,850\nLB07 Ultrasound Abdomen 1 1,650\nLess: Discount 1,500\nAmount Due 58,000",
+  "source": "pdf",
+  "doc_type": "unknown",
+  "patient": null,
+  "dates": {},
+  "total": null,
+  "items": [
+   [
+    "RM01 Room Tariff - Deluxe, 4 days x 7,000 4",
+    28000
+   ],
+   [
+    "SG11 Appendectomy Package 1",
+    26000
+   ],
+   [
+    "PH02 Ward Pharmacy 1",
+    3850
+   ],
+   [
+    "LB07 Ultrasound Abdomen 1",
+    1650
+   ],
+   [
+    "Less: Discount",
+    1500
+   ],
+   [
+    "Amount Due",
+    58000
+   ]
+  ],
+  "readable": true,
+  "room_line": {
+   "description": "RM01 Room Tariff - Deluxe, 4 days x 7,000 4",
+   "days": 4,
+   "rate": 7000,
+   "amount": 28000,
+   "quote": "RM01 Room Tariff - Deluxe, 4 days x 7,000 4"
+  },
+  "evidence": [],
+  "ai_mode": "rules"
+ }
+}

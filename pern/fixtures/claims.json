@@ -1,0 +1,3941 @@
+[
+ {
+  "policy": "sample_health_shield_policy.pdf",
+  "use_ai": true,
+  "scenario": "with_issues",
+  "patient": "Ramesh Kumar",
+  "mode": "ai-cached",
+  "doc_modes": [
+   "ai-cached",
+   "ai-cached",
+   "ai-cached",
+   "ai-cached",
+   "ai-cached"
+  ],
+  "findings": [
+   {
+    "severity": "ok",
+    "title": "All documents are readable",
+    "detail": "5 documents read.",
+    "evidence": "Uploaded set",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Patient name matches",
+    "detail": "'Ramesh Kumar' appears consistently on 5 documents.",
+    "evidence": "discharge_summary.pdf, hospital_bill.pdf, investigation_report.pdf, payment_receipt.pdf, pharmacy_bill_photo.png",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Patient is insured on this policy",
+    "detail": "'Ramesh Kumar' is on the policy schedule.",
+    "evidence": "Policy schedule",
+    "clause": "Schedule",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Admission date consistent",
+    "detail": "08 Dec 2026 on bill and summary.",
+    "evidence": "hospital_bill.pdf; discharge_summary.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Discharge date mismatch",
+    "detail": "Bill says 12 Dec 2026, discharge summary says 11 Dec 2026.",
+    "evidence": "hospital_bill.pdf; discharge_summary.pdf",
+    "clause": null,
+    "fix": "Get the hospital to issue a corrected document; insurers query mismatched dates.",
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Bill total adds up",
+    "detail": "Line items sum to Rs 57,250.",
+    "evidence": "hospital_bill.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "warning",
+    "title": "Room rent above policy limit",
+    "detail": "Rs 6,000/day vs limit Rs 5,000/day (1% of sum insured). Related charges may be paid proportionately (about 83%); a possible deduction of roughly Rs 8,299.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "3.2",
+    "fix": "Nothing to fix; know this before you submit so the deduction is not a surprise.",
+    "amount": 8299
+   },
+   {
+    "severity": "info",
+    "title": "Non-payable items on the bill",
+    "detail": "'Consumables - gloves, syringes, masks' (Rs 3,200) matches excluded items: gloves, syringes, masks.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "Annex I",
+    "fix": "Expect this amount to be deducted.",
+    "amount": 3200
+   },
+   {
+    "severity": "ok",
+    "title": "Pharmacy bill may be claimable",
+    "detail": "Dated 18 Dec 2026, within 60 days after discharge; Rs 2,140 can be included as post-hospitalisation expense.",
+    "evidence": "pharmacy_bill_photo.png",
+    "clause": "3.4",
+    "fix": null,
+    "amount": 2140
+   },
+   {
+    "severity": "blocker",
+    "title": "Prescription missing for pharmacy bill",
+    "detail": "Post-hospitalisation medicines must be prescribed by the treating doctor.",
+    "evidence": "pharmacy_bill_photo.png",
+    "clause": "3.4",
+    "fix": "Upload the doctor's prescription for these medicines.",
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Other required documents provided",
+    "detail": "Apart from the prescription, every document the policy asks for is in the set (you add the signed claim form yourself).",
+    "evidence": "Uploaded set",
+    "clause": "6.1",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "KYC not needed for this amount",
+    "detail": "Claim is not above Rs 100,000.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "6.3",
+    "fix": null,
+    "amount": null
+   }
+  ],
+  "score": 62,
+  "checklist": [
+   8,
+   12
+  ],
+  "checklist_text": "Claim readiness checklist: 8 of 12 checks passed"
+ },
+ {
+  "policy": "sample_health_shield_policy.pdf",
+  "use_ai": true,
+  "scenario": "with_issues",
+  "patient": "Lakshmi Kumar",
+  "mode": "ai-cached",
+  "doc_modes": [
+   "ai-cached",
+   "ai-cached",
+   "ai-cached",
+   "ai-cached",
+   "ai-cached"
+  ],
+  "findings": [
+   {
+    "severity": "ok",
+    "title": "All documents are readable",
+    "detail": "5 documents read.",
+    "evidence": "Uploaded set",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Patient name mismatch",
+    "detail": "Name differs from 'Lakshmi Kumar' in: discharge_summary.pdf, hospital_bill.pdf, investigation_report.pdf, payment_receipt.pdf, pharmacy_bill_photo.png.",
+    "evidence": "discharge_summary.pdf; hospital_bill.pdf; investigation_report.pdf; payment_receipt.pdf; pharmacy_bill_photo.png",
+    "clause": null,
+    "fix": "Ask the hospital or pharmacy to correct the name on the document.",
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Patient is insured on this policy",
+    "detail": "'Lakshmi Kumar' is on the policy schedule.",
+    "evidence": "Policy schedule",
+    "clause": "Schedule",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Admission date consistent",
+    "detail": "08 Dec 2026 on bill and summary.",
+    "evidence": "hospital_bill.pdf; discharge_summary.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Discharge date mismatch",
+    "detail": "Bill says 12 Dec 2026, discharge summary says 11 Dec 2026.",
+    "evidence": "hospital_bill.pdf; discharge_summary.pdf",
+    "clause": null,
+    "fix": "Get the hospital to issue a corrected document; insurers query mismatched dates.",
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Bill total adds up",
+    "detail": "Line items sum to Rs 57,250.",
+    "evidence": "hospital_bill.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "warning",
+    "title": "Room rent above policy limit",
+    "detail": "Rs 6,000/day vs limit Rs 5,000/day (1% of sum insured). Related charges may be paid proportionately (about 83%); a possible deduction of roughly Rs 8,299.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "3.2",
+    "fix": "Nothing to fix; know this before you submit so the deduction is not a surprise.",
+    "amount": 8299
+   },
+   {
+    "severity": "info",
+    "title": "Non-payable items on the bill",
+    "detail": "'Consumables - gloves, syringes, masks' (Rs 3,200) matches excluded items: gloves, syringes, masks.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "Annex I",
+    "fix": "Expect this amount to be deducted.",
+    "amount": 3200
+   },
+   {
+    "severity": "ok",
+    "title": "Pharmacy bill may be claimable",
+    "detail": "Dated 18 Dec 2026, within 60 days after discharge; Rs 2,140 can be included as post-hospitalisation expense.",
+    "evidence": "pharmacy_bill_photo.png",
+    "clause": "3.4",
+    "fix": null,
+    "amount": 2140
+   },
+   {
+    "severity": "blocker",
+    "title": "Prescription missing for pharmacy bill",
+    "detail": "Post-hospitalisation medicines must be prescribed by the treating doctor.",
+    "evidence": "pharmacy_bill_photo.png",
+    "clause": "3.4",
+    "fix": "Upload the doctor's prescription for these medicines.",
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Other required documents provided",
+    "detail": "Apart from the prescription, every document the policy asks for is in the set (you add the signed claim form yourself).",
+    "evidence": "Uploaded set",
+    "clause": "6.1",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "KYC not needed for this amount",
+    "detail": "Claim is not above Rs 100,000.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "6.3",
+    "fix": null,
+    "amount": null
+   }
+  ],
+  "score": 47,
+  "checklist": [
+   7,
+   12
+  ],
+  "checklist_text": "Claim readiness checklist: 7 of 12 checks passed"
+ },
+ {
+  "policy": "sample_health_shield_policy.pdf",
+  "use_ai": true,
+  "scenario": "with_issues",
+  "patient": "Someone else",
+  "mode": "ai-cached",
+  "doc_modes": [
+   "ai-cached",
+   "ai-cached",
+   "ai-cached",
+   "ai-cached",
+   "ai-cached"
+  ],
+  "findings": [
+   {
+    "severity": "ok",
+    "title": "All documents are readable",
+    "detail": "5 documents read.",
+    "evidence": "Uploaded set",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Patient name mismatch",
+    "detail": "Name differs from 'Someone else' in: discharge_summary.pdf, hospital_bill.pdf, investigation_report.pdf, payment_receipt.pdf, pharmacy_bill_photo.png.",
+    "evidence": "discharge_summary.pdf; hospital_bill.pdf; investigation_report.pdf; payment_receipt.pdf; pharmacy_bill_photo.png",
+    "clause": null,
+    "fix": "Ask the hospital or pharmacy to correct the name on the document.",
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Patient is not an insured person on this policy",
+    "detail": "Insured persons: Ramesh Kumar, Lakshmi Kumar.",
+    "evidence": "Policy schedule",
+    "clause": "Schedule",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Admission date consistent",
+    "detail": "08 Dec 2026 on bill and summary.",
+    "evidence": "hospital_bill.pdf; discharge_summary.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Discharge date mismatch",
+    "detail": "Bill says 12 Dec 2026, discharge summary says 11 Dec 2026.",
+    "evidence": "hospital_bill.pdf; discharge_summary.pdf",
+    "clause": null,
+    "fix": "Get the hospital to issue a corrected document; insurers query mismatched dates.",
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Bill total adds up",
+    "detail": "Line items sum to Rs 57,250.",
+    "evidence": "hospital_bill.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "warning",
+    "title": "Room rent above policy limit",
+    "detail": "Rs 6,000/day vs limit Rs 5,000/day (1% of sum insured). Related charges may be paid proportionately (about 83%); a possible deduction of roughly Rs 8,299.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "3.2",
+    "fix": "Nothing to fix; know this before you submit so the deduction is not a surprise.",
+    "amount": 8299
+   },
+   {
+    "severity": "info",
+    "title": "Non-payable items on the bill",
+    "detail": "'Consumables - gloves, syringes, masks' (Rs 3,200) matches excluded items: gloves, syringes, masks.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "Annex I",
+    "fix": "Expect this amount to be deducted.",
+    "amount": 3200
+   },
+   {
+    "severity": "ok",
+    "title": "Pharmacy bill may be claimable",
+    "detail": "Dated 18 Dec 2026, within 60 days after discharge; Rs 2,140 can be included as post-hospitalisation expense.",
+    "evidence": "pharmacy_bill_photo.png",
+    "clause": "3.4",
+    "fix": null,
+    "amount": 2140
+   },
+   {
+    "severity": "blocker",
+    "title": "Prescription missing for pharmacy bill",
+    "detail": "Post-hospitalisation medicines must be prescribed by the treating doctor.",
+    "evidence": "pharmacy_bill_photo.png",
+    "clause": "3.4",
+    "fix": "Upload the doctor's prescription for these medicines.",
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Other required documents provided",
+    "detail": "Apart from the prescription, every document the policy asks for is in the set (you add the signed claim form yourself).",
+    "evidence": "Uploaded set",
+    "clause": "6.1",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "KYC not needed for this amount",
+    "detail": "Claim is not above Rs 100,000.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "6.3",
+    "fix": null,
+    "amount": null
+   }
+  ],
+  "score": 32,
+  "checklist": [
+   6,
+   12
+  ],
+  "checklist_text": "Claim readiness checklist: 6 of 12 checks passed"
+ },
+ {
+  "policy": "sample_health_shield_policy.pdf",
+  "use_ai": true,
+  "scenario": "fixed",
+  "patient": "Ramesh Kumar",
+  "mode": "ai-cached",
+  "doc_modes": [
+   "ai-cached",
+   "ai-cached",
+   "ai-cached",
+   "ai-cached",
+   "ai-cached",
+   "ai-cached"
+  ],
+  "findings": [
+   {
+    "severity": "ok",
+    "title": "All documents are readable",
+    "detail": "6 documents read.",
+    "evidence": "Uploaded set",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Patient name matches",
+    "detail": "'Ramesh Kumar' appears consistently on 6 documents.",
+    "evidence": "discharge_summary.pdf, hospital_bill.pdf, investigation_report.pdf, payment_receipt.pdf, pharmacy_bill_photo.png, prescription.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Patient is insured on this policy",
+    "detail": "'Ramesh Kumar' is on the policy schedule.",
+    "evidence": "Policy schedule",
+    "clause": "Schedule",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Admission date consistent",
+    "detail": "08 Dec 2026 on bill and summary.",
+    "evidence": "hospital_bill.pdf; discharge_summary.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Discharge date consistent",
+    "detail": "12 Dec 2026 on bill and summary.",
+    "evidence": "hospital_bill.pdf; discharge_summary.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Bill total adds up",
+    "detail": "Line items sum to Rs 57,250.",
+    "evidence": "hospital_bill.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "warning",
+    "title": "Room rent above policy limit",
+    "detail": "Rs 6,000/day vs limit Rs 5,000/day (1% of sum insured). Related charges may be paid proportionately (about 83%); a possible deduction of roughly Rs 8,299.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "3.2",
+    "fix": "Nothing to fix; know this before you submit so the deduction is not a surprise.",
+    "amount": 8299
+   },
+   {
+    "severity": "info",
+    "title": "Non-payable items on the bill",
+    "detail": "'Consumables - gloves, syringes, masks' (Rs 3,200) matches excluded items: gloves, syringes, masks.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "Annex I",
+    "fix": "Expect this amount to be deducted.",
+    "amount": 3200
+   },
+   {
+    "severity": "ok",
+    "title": "Pharmacy bill may be claimable",
+    "detail": "Dated 18 Dec 2026, within 60 days after discharge; Rs 2,140 can be included as post-hospitalisation expense.",
+    "evidence": "pharmacy_bill_photo.png",
+    "clause": "3.4",
+    "fix": null,
+    "amount": 2140
+   },
+   {
+    "severity": "ok",
+    "title": "Prescription provided for pharmacy bill",
+    "detail": "A prescription is in the uploaded set.",
+    "evidence": "pharmacy_bill_photo.png",
+    "clause": "3.4",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Required documents provided",
+    "detail": "Every document the policy asks for is in the set (you add the signed claim form yourself).",
+    "evidence": "Uploaded set",
+    "clause": "6.1",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "KYC not needed for this amount",
+    "detail": "Claim is not above Rs 100,000.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "6.3",
+    "fix": null,
+    "amount": null
+   }
+  ],
+  "score": 92,
+  "checklist": [
+   10,
+   12
+  ],
+  "checklist_text": "Claim readiness checklist: 10 of 12 checks passed"
+ },
+ {
+  "policy": "sample_health_shield_policy.pdf",
+  "use_ai": true,
+  "scenario": "fixed",
+  "patient": "Lakshmi Kumar",
+  "mode": "ai-cached",
+  "doc_modes": [
+   "ai-cached",
+   "ai-cached",
+   "ai-cached",
+   "ai-cached",
+   "ai-cached",
+   "ai-cached"
+  ],
+  "findings": [
+   {
+    "severity": "ok",
+    "title": "All documents are readable",
+    "detail": "6 documents read.",
+    "evidence": "Uploaded set",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Patient name mismatch",
+    "detail": "Name differs from 'Lakshmi Kumar' in: discharge_summary.pdf, hospital_bill.pdf, investigation_report.pdf, payment_receipt.pdf, pharmacy_bill_photo.png, prescription.pdf.",
+    "evidence": "discharge_summary.pdf; hospital_bill.pdf; investigation_report.pdf; payment_receipt.pdf; pharmacy_bill_photo.png; prescription.pdf",
+    "clause": null,
+    "fix": "Ask the hospital or pharmacy to correct the name on the document.",
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Patient is insured on this policy",
+    "detail": "'Lakshmi Kumar' is on the policy schedule.",
+    "evidence": "Policy schedule",
+    "clause": "Schedule",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Admission date consistent",
+    "detail": "08 Dec 2026 on bill and summary.",
+    "evidence": "hospital_bill.pdf; discharge_summary.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Discharge date consistent",
+    "detail": "12 Dec 2026 on bill and summary.",
+    "evidence": "hospital_bill.pdf; discharge_summary.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Bill total adds up",
+    "detail": "Line items sum to Rs 57,250.",
+    "evidence": "hospital_bill.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "warning",
+    "title": "Room rent above policy limit",
+    "detail": "Rs 6,000/day vs limit Rs 5,000/day (1% of sum insured). Related charges may be paid proportionately (about 83%); a possible deduction of roughly Rs 8,299.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "3.2",
+    "fix": "Nothing to fix; know this before you submit so the deduction is not a surprise.",
+    "amount": 8299
+   },
+   {
+    "severity": "info",
+    "title": "Non-payable items on the bill",
+    "detail": "'Consumables - gloves, syringes, masks' (Rs 3,200) matches excluded items: gloves, syringes, masks.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "Annex I",
+    "fix": "Expect this amount to be deducted.",
+    "amount": 3200
+   },
+   {
+    "severity": "ok",
+    "title": "Pharmacy bill may be claimable",
+    "detail": "Dated 18 Dec 2026, within 60 days after discharge; Rs 2,140 can be included as post-hospitalisation expense.",
+    "evidence": "pharmacy_bill_photo.png",
+    "clause": "3.4",
+    "fix": null,
+    "amount": 2140
+   },
+   {
+    "severity": "ok",
+    "title": "Prescription provided for pharmacy bill",
+    "detail": "A prescription is in the uploaded set.",
+    "evidence": "pharmacy_bill_photo.png",
+    "clause": "3.4",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Required documents provided",
+    "detail": "Every document the policy asks for is in the set (you add the signed claim form yourself).",
+    "evidence": "Uploaded set",
+    "clause": "6.1",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "KYC not needed for this amount",
+    "detail": "Claim is not above Rs 100,000.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "6.3",
+    "fix": null,
+    "amount": null
+   }
+  ],
+  "score": 77,
+  "checklist": [
+   9,
+   12
+  ],
+  "checklist_text": "Claim readiness checklist: 9 of 12 checks passed"
+ },
+ {
+  "policy": "sample_health_shield_policy.pdf",
+  "use_ai": true,
+  "scenario": "fixed",
+  "patient": "Someone else",
+  "mode": "ai-cached",
+  "doc_modes": [
+   "ai-cached",
+   "ai-cached",
+   "ai-cached",
+   "ai-cached",
+   "ai-cached",
+   "ai-cached"
+  ],
+  "findings": [
+   {
+    "severity": "ok",
+    "title": "All documents are readable",
+    "detail": "6 documents read.",
+    "evidence": "Uploaded set",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Patient name mismatch",
+    "detail": "Name differs from 'Someone else' in: discharge_summary.pdf, hospital_bill.pdf, investigation_report.pdf, payment_receipt.pdf, pharmacy_bill_photo.png, prescription.pdf.",
+    "evidence": "discharge_summary.pdf; hospital_bill.pdf; investigation_report.pdf; payment_receipt.pdf; pharmacy_bill_photo.png; prescription.pdf",
+    "clause": null,
+    "fix": "Ask the hospital or pharmacy to correct the name on the document.",
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Patient is not an insured person on this policy",
+    "detail": "Insured persons: Ramesh Kumar, Lakshmi Kumar.",
+    "evidence": "Policy schedule",
+    "clause": "Schedule",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Admission date consistent",
+    "detail": "08 Dec 2026 on bill and summary.",
+    "evidence": "hospital_bill.pdf; discharge_summary.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Discharge date consistent",
+    "detail": "12 Dec 2026 on bill and summary.",
+    "evidence": "hospital_bill.pdf; discharge_summary.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Bill total adds up",
+    "detail": "Line items sum to Rs 57,250.",
+    "evidence": "hospital_bill.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "warning",
+    "title": "Room rent above policy limit",
+    "detail": "Rs 6,000/day vs limit Rs 5,000/day (1% of sum insured). Related charges may be paid proportionately (about 83%); a possible deduction of roughly Rs 8,299.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "3.2",
+    "fix": "Nothing to fix; know this before you submit so the deduction is not a surprise.",
+    "amount": 8299
+   },
+   {
+    "severity": "info",
+    "title": "Non-payable items on the bill",
+    "detail": "'Consumables - gloves, syringes, masks' (Rs 3,200) matches excluded items: gloves, syringes, masks.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "Annex I",
+    "fix": "Expect this amount to be deducted.",
+    "amount": 3200
+   },
+   {
+    "severity": "ok",
+    "title": "Pharmacy bill may be claimable",
+    "detail": "Dated 18 Dec 2026, within 60 days after discharge; Rs 2,140 can be included as post-hospitalisation expense.",
+    "evidence": "pharmacy_bill_photo.png",
+    "clause": "3.4",
+    "fix": null,
+    "amount": 2140
+   },
+   {
+    "severity": "ok",
+    "title": "Prescription provided for pharmacy bill",
+    "detail": "A prescription is in the uploaded set.",
+    "evidence": "pharmacy_bill_photo.png",
+    "clause": "3.4",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Required documents provided",
+    "detail": "Every document the policy asks for is in the set (you add the signed claim form yourself).",
+    "evidence": "Uploaded set",
+    "clause": "6.1",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "KYC not needed for this amount",
+    "detail": "Claim is not above Rs 100,000.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "6.3",
+    "fix": null,
+    "amount": null
+   }
+  ],
+  "score": 62,
+  "checklist": [
+   8,
+   12
+  ],
+  "checklist_text": "Claim readiness checklist: 8 of 12 checks passed"
+ },
+ {
+  "policy": "sample_health_shield_policy.pdf",
+  "use_ai": true,
+  "scenario": "realistic",
+  "patient": "Ramesh Kumar",
+  "mode": "ai-cached",
+  "doc_modes": [
+   "ai-cached",
+   "ai-cached",
+   "ai-cached"
+  ],
+  "findings": [
+   {
+    "severity": "ok",
+    "title": "All documents are readable",
+    "detail": "3 documents read.",
+    "evidence": "Uploaded set",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "warning",
+    "title": "Check patient name",
+    "detail": "The name on 1 document(s) is spelled slightly differently from 'Ramesh Kumar'.",
+    "evidence": "chemist_bill_photo.png: 'R. Kumar' vs 'Ramesh Kumar'",
+    "clause": null,
+    "fix": "Insurers match names closely. If this is the same person, consider asking for a corrected document or attach an ID proof.",
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Patient is insured on this policy",
+    "detail": "'Ramesh Kumar' is on the policy schedule.",
+    "evidence": "Policy schedule",
+    "clause": "Schedule",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Bill total adds up",
+    "detail": "Line items sum to Rs 53,100.",
+    "evidence": "lakeview_ipd_bill.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "warning",
+    "title": "Room rent above policy limit",
+    "detail": "Rs 5,500/day vs limit Rs 5,000/day (1% of sum insured). Related charges may be paid proportionately (about 91%); a possible deduction of roughly Rs 4,827.",
+    "evidence": "lakeview_ipd_bill.pdf",
+    "clause": "3.2",
+    "fix": "Nothing to fix; know this before you submit so the deduction is not a surprise.",
+    "amount": 4827
+   },
+   {
+    "severity": "info",
+    "title": "Non-payable items on the bill",
+    "detail": "'Gloves and Syringes' (Rs 900) matches excluded items: gloves, syringes.",
+    "evidence": "lakeview_ipd_bill.pdf",
+    "clause": "Annex I",
+    "fix": "Expect this amount to be deducted.",
+    "amount": 900
+   },
+   {
+    "severity": "blocker",
+    "title": "Required document missing",
+    "detail": "Policy asks for: payment receipt.",
+    "evidence": "Uploaded set",
+    "clause": "6.1",
+    "fix": "Upload: payment receipt.",
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Required document missing",
+    "detail": "Policy asks for: discharge summary.",
+    "evidence": "Uploaded set",
+    "clause": "6.1",
+    "fix": "Upload: discharge summary.",
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Required document missing",
+    "detail": "Policy asks for: prescriptions for medicines purchased.",
+    "evidence": "Uploaded set",
+    "clause": "6.1",
+    "fix": "Upload: prescriptions for medicines purchased.",
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Required document missing",
+    "detail": "Policy asks for: investigation reports.",
+    "evidence": "Uploaded set",
+    "clause": "6.1",
+    "fix": "Upload: investigation reports.",
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "KYC not needed for this amount",
+    "detail": "Claim is not above Rs 100,000.",
+    "evidence": "lakeview_ipd_bill.pdf",
+    "clause": "6.3",
+    "fix": null,
+    "amount": null
+   }
+  ],
+  "score": 27,
+  "checklist": [
+   4,
+   11
+  ],
+  "checklist_text": "Claim readiness checklist: 4 of 11 checks passed"
+ },
+ {
+  "policy": "sample_health_shield_policy.pdf",
+  "use_ai": true,
+  "scenario": "realistic",
+  "patient": "Lakshmi Kumar",
+  "mode": "ai-cached",
+  "doc_modes": [
+   "ai-cached",
+   "ai-cached",
+   "ai-cached"
+  ],
+  "findings": [
+   {
+    "severity": "ok",
+    "title": "All documents are readable",
+    "detail": "3 documents read.",
+    "evidence": "Uploaded set",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Patient name mismatch",
+    "detail": "Name differs from 'Lakshmi Kumar' in: chemist_bill_photo.png, lakeview_ipd_bill.pdf, sunrise_hospital_invoice.pdf.",
+    "evidence": "chemist_bill_photo.png; lakeview_ipd_bill.pdf; sunrise_hospital_invoice.pdf",
+    "clause": null,
+    "fix": "Ask the hospital or pharmacy to correct the name on the document.",
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Patient is insured on this policy",
+    "detail": "'Lakshmi Kumar' is on the policy schedule.",
+    "evidence": "Policy schedule",
+    "clause": "Schedule",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Bill total adds up",
+    "detail": "Line items sum to Rs 53,100.",
+    "evidence": "lakeview_ipd_bill.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "warning",
+    "title": "Room rent above policy limit",
+    "detail": "Rs 5,500/day vs limit Rs 5,000/day (1% of sum insured). Related charges may be paid proportionately (about 91%); a possible deduction of roughly Rs 4,827.",
+    "evidence": "lakeview_ipd_bill.pdf",
+    "clause": "3.2",
+    "fix": "Nothing to fix; know this before you submit so the deduction is not a surprise.",
+    "amount": 4827
+   },
+   {
+    "severity": "info",
+    "title": "Non-payable items on the bill",
+    "detail": "'Gloves and Syringes' (Rs 900) matches excluded items: gloves, syringes.",
+    "evidence": "lakeview_ipd_bill.pdf",
+    "clause": "Annex I",
+    "fix": "Expect this amount to be deducted.",
+    "amount": 900
+   },
+   {
+    "severity": "blocker",
+    "title": "Required document missing",
+    "detail": "Policy asks for: payment receipt.",
+    "evidence": "Uploaded set",
+    "clause": "6.1",
+    "fix": "Upload: payment receipt.",
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Required document missing",
+    "detail": "Policy asks for: discharge summary.",
+    "evidence": "Uploaded set",
+    "clause": "6.1",
+    "fix": "Upload: discharge summary.",
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Required document missing",
+    "detail": "Policy asks for: prescriptions for medicines purchased.",
+    "evidence": "Uploaded set",
+    "clause": "6.1",
+    "fix": "Upload: prescriptions for medicines purchased.",
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Required document missing",
+    "detail": "Policy asks for: investigation reports.",
+    "evidence": "Uploaded set",
+    "clause": "6.1",
+    "fix": "Upload: investigation reports.",
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "KYC not needed for this amount",
+    "detail": "Claim is not above Rs 100,000.",
+    "evidence": "lakeview_ipd_bill.pdf",
+    "clause": "6.3",
+    "fix": null,
+    "amount": null
+   }
+  ],
+  "score": 17,
+  "checklist": [
+   4,
+   11
+  ],
+  "checklist_text": "Claim readiness checklist: 4 of 11 checks passed"
+ },
+ {
+  "policy": "sample_health_shield_policy.pdf",
+  "use_ai": true,
+  "scenario": "realistic",
+  "patient": "Someone else",
+  "mode": "ai-cached",
+  "doc_modes": [
+   "ai-cached",
+   "ai-cached",
+   "ai-cached"
+  ],
+  "findings": [
+   {
+    "severity": "ok",
+    "title": "All documents are readable",
+    "detail": "3 documents read.",
+    "evidence": "Uploaded set",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Patient name mismatch",
+    "detail": "Name differs from 'Someone else' in: chemist_bill_photo.png, lakeview_ipd_bill.pdf, sunrise_hospital_invoice.pdf.",
+    "evidence": "chemist_bill_photo.png; lakeview_ipd_bill.pdf; sunrise_hospital_invoice.pdf",
+    "clause": null,
+    "fix": "Ask the hospital or pharmacy to correct the name on the document.",
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Patient is not an insured person on this policy",
+    "detail": "Insured persons: Ramesh Kumar, Lakshmi Kumar.",
+    "evidence": "Policy schedule",
+    "clause": "Schedule",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Bill total adds up",
+    "detail": "Line items sum to Rs 53,100.",
+    "evidence": "lakeview_ipd_bill.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "warning",
+    "title": "Room rent above policy limit",
+    "detail": "Rs 5,500/day vs limit Rs 5,000/day (1% of sum insured). Related charges may be paid proportionately (about 91%); a possible deduction of roughly Rs 4,827.",
+    "evidence": "lakeview_ipd_bill.pdf",
+    "clause": "3.2",
+    "fix": "Nothing to fix; know this before you submit so the deduction is not a surprise.",
+    "amount": 4827
+   },
+   {
+    "severity": "info",
+    "title": "Non-payable items on the bill",
+    "detail": "'Gloves and Syringes' (Rs 900) matches excluded items: gloves, syringes.",
+    "evidence": "lakeview_ipd_bill.pdf",
+    "clause": "Annex I",
+    "fix": "Expect this amount to be deducted.",
+    "amount": 900
+   },
+   {
+    "severity": "blocker",
+    "title": "Required document missing",
+    "detail": "Policy asks for: payment receipt.",
+    "evidence": "Uploaded set",
+    "clause": "6.1",
+    "fix": "Upload: payment receipt.",
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Required document missing",
+    "detail": "Policy asks for: discharge summary.",
+    "evidence": "Uploaded set",
+    "clause": "6.1",
+    "fix": "Upload: discharge summary.",
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Required document missing",
+    "detail": "Policy asks for: prescriptions for medicines purchased.",
+    "evidence": "Uploaded set",
+    "clause": "6.1",
+    "fix": "Upload: prescriptions for medicines purchased.",
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Required document missing",
+    "detail": "Policy asks for: investigation reports.",
+    "evidence": "Uploaded set",
+    "clause": "6.1",
+    "fix": "Upload: investigation reports.",
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "KYC not needed for this amount",
+    "detail": "Claim is not above Rs 100,000.",
+    "evidence": "lakeview_ipd_bill.pdf",
+    "clause": "6.3",
+    "fix": null,
+    "amount": null
+   }
+  ],
+  "score": 2,
+  "checklist": [
+   3,
+   11
+  ],
+  "checklist_text": "Claim readiness checklist: 3 of 11 checks passed"
+ },
+ {
+  "policy": "sample_health_shield_policy.pdf",
+  "use_ai": false,
+  "scenario": "with_issues",
+  "patient": "Ramesh Kumar",
+  "mode": "rules",
+  "doc_modes": [
+   "rules",
+   "rules",
+   "rules",
+   "rules",
+   "rules"
+  ],
+  "findings": [
+   {
+    "severity": "ok",
+    "title": "All documents are readable",
+    "detail": "5 documents read.",
+    "evidence": "Uploaded set",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Patient name matches",
+    "detail": "'Ramesh Kumar' appears consistently on 5 documents.",
+    "evidence": "discharge_summary.pdf, hospital_bill.pdf, investigation_report.pdf, payment_receipt.pdf, pharmacy_bill_photo.png",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Patient is insured on this policy",
+    "detail": "'Ramesh Kumar' is on the policy schedule.",
+    "evidence": "Policy schedule",
+    "clause": "Schedule",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Admission date consistent",
+    "detail": "08 Dec 2026 on bill and summary.",
+    "evidence": "hospital_bill.pdf; discharge_summary.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Discharge date mismatch",
+    "detail": "Bill says 12 Dec 2026, discharge summary says 11 Dec 2026.",
+    "evidence": "hospital_bill.pdf; discharge_summary.pdf",
+    "clause": null,
+    "fix": "Get the hospital to issue a corrected document; insurers query mismatched dates.",
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Bill total adds up",
+    "detail": "Line items sum to Rs 57,250.",
+    "evidence": "hospital_bill.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "warning",
+    "title": "Room rent above policy limit",
+    "detail": "Rs 6,000/day vs limit Rs 5,000/day (1% of sum insured). Related charges may be paid proportionately (about 83%); a possible deduction of roughly Rs 8,299.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "3.2",
+    "fix": "Nothing to fix; know this before you submit so the deduction is not a surprise.",
+    "amount": 8299
+   },
+   {
+    "severity": "info",
+    "title": "Non-payable items on the bill",
+    "detail": "'Consumables - gloves, syringes, masks' (Rs 3,200) matches excluded items: gloves, syringes, masks.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "Annex I",
+    "fix": "Expect this amount to be deducted.",
+    "amount": 3200
+   },
+   {
+    "severity": "ok",
+    "title": "Pharmacy bill may be claimable",
+    "detail": "Dated 18 Dec 2026, within 60 days after discharge; Rs 2,140 can be included as post-hospitalisation expense.",
+    "evidence": "pharmacy_bill_photo.png",
+    "clause": "3.4",
+    "fix": null,
+    "amount": 2140
+   },
+   {
+    "severity": "blocker",
+    "title": "Prescription missing for pharmacy bill",
+    "detail": "Post-hospitalisation medicines must be prescribed by the treating doctor.",
+    "evidence": "pharmacy_bill_photo.png",
+    "clause": "3.4",
+    "fix": "Upload the doctor's prescription for these medicines.",
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Other required documents provided",
+    "detail": "Apart from the prescription, every document the policy asks for is in the set (you add the signed claim form yourself).",
+    "evidence": "Uploaded set",
+    "clause": "6.1",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "KYC not needed for this amount",
+    "detail": "Claim is not above Rs 100,000.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "6.3",
+    "fix": null,
+    "amount": null
+   }
+  ],
+  "score": 62,
+  "checklist": [
+   8,
+   12
+  ],
+  "checklist_text": "Claim readiness checklist: 8 of 12 checks passed"
+ },
+ {
+  "policy": "sample_health_shield_policy.pdf",
+  "use_ai": false,
+  "scenario": "with_issues",
+  "patient": "Lakshmi Kumar",
+  "mode": "rules",
+  "doc_modes": [
+   "rules",
+   "rules",
+   "rules",
+   "rules",
+   "rules"
+  ],
+  "findings": [
+   {
+    "severity": "ok",
+    "title": "All documents are readable",
+    "detail": "5 documents read.",
+    "evidence": "Uploaded set",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Patient name mismatch",
+    "detail": "Name differs from 'Lakshmi Kumar' in: discharge_summary.pdf, hospital_bill.pdf, investigation_report.pdf, payment_receipt.pdf, pharmacy_bill_photo.png.",
+    "evidence": "discharge_summary.pdf; hospital_bill.pdf; investigation_report.pdf; payment_receipt.pdf; pharmacy_bill_photo.png",
+    "clause": null,
+    "fix": "Ask the hospital or pharmacy to correct the name on the document.",
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Patient is insured on this policy",
+    "detail": "'Lakshmi Kumar' is on the policy schedule.",
+    "evidence": "Policy schedule",
+    "clause": "Schedule",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Admission date consistent",
+    "detail": "08 Dec 2026 on bill and summary.",
+    "evidence": "hospital_bill.pdf; discharge_summary.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Discharge date mismatch",
+    "detail": "Bill says 12 Dec 2026, discharge summary says 11 Dec 2026.",
+    "evidence": "hospital_bill.pdf; discharge_summary.pdf",
+    "clause": null,
+    "fix": "Get the hospital to issue a corrected document; insurers query mismatched dates.",
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Bill total adds up",
+    "detail": "Line items sum to Rs 57,250.",
+    "evidence": "hospital_bill.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "warning",
+    "title": "Room rent above policy limit",
+    "detail": "Rs 6,000/day vs limit Rs 5,000/day (1% of sum insured). Related charges may be paid proportionately (about 83%); a possible deduction of roughly Rs 8,299.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "3.2",
+    "fix": "Nothing to fix; know this before you submit so the deduction is not a surprise.",
+    "amount": 8299
+   },
+   {
+    "severity": "info",
+    "title": "Non-payable items on the bill",
+    "detail": "'Consumables - gloves, syringes, masks' (Rs 3,200) matches excluded items: gloves, syringes, masks.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "Annex I",
+    "fix": "Expect this amount to be deducted.",
+    "amount": 3200
+   },
+   {
+    "severity": "ok",
+    "title": "Pharmacy bill may be claimable",
+    "detail": "Dated 18 Dec 2026, within 60 days after discharge; Rs 2,140 can be included as post-hospitalisation expense.",
+    "evidence": "pharmacy_bill_photo.png",
+    "clause": "3.4",
+    "fix": null,
+    "amount": 2140
+   },
+   {
+    "severity": "blocker",
+    "title": "Prescription missing for pharmacy bill",
+    "detail": "Post-hospitalisation medicines must be prescribed by the treating doctor.",
+    "evidence": "pharmacy_bill_photo.png",
+    "clause": "3.4",
+    "fix": "Upload the doctor's prescription for these medicines.",
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Other required documents provided",
+    "detail": "Apart from the prescription, every document the policy asks for is in the set (you add the signed claim form yourself).",
+    "evidence": "Uploaded set",
+    "clause": "6.1",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "KYC not needed for this amount",
+    "detail": "Claim is not above Rs 100,000.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "6.3",
+    "fix": null,
+    "amount": null
+   }
+  ],
+  "score": 47,
+  "checklist": [
+   7,
+   12
+  ],
+  "checklist_text": "Claim readiness checklist: 7 of 12 checks passed"
+ },
+ {
+  "policy": "sample_health_shield_policy.pdf",
+  "use_ai": false,
+  "scenario": "with_issues",
+  "patient": "Someone else",
+  "mode": "rules",
+  "doc_modes": [
+   "rules",
+   "rules",
+   "rules",
+   "rules",
+   "rules"
+  ],
+  "findings": [
+   {
+    "severity": "ok",
+    "title": "All documents are readable",
+    "detail": "5 documents read.",
+    "evidence": "Uploaded set",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Patient name mismatch",
+    "detail": "Name differs from 'Someone else' in: discharge_summary.pdf, hospital_bill.pdf, investigation_report.pdf, payment_receipt.pdf, pharmacy_bill_photo.png.",
+    "evidence": "discharge_summary.pdf; hospital_bill.pdf; investigation_report.pdf; payment_receipt.pdf; pharmacy_bill_photo.png",
+    "clause": null,
+    "fix": "Ask the hospital or pharmacy to correct the name on the document.",
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Patient is not an insured person on this policy",
+    "detail": "Insured persons: Ramesh Kumar, Lakshmi Kumar.",
+    "evidence": "Policy schedule",
+    "clause": "Schedule",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Admission date consistent",
+    "detail": "08 Dec 2026 on bill and summary.",
+    "evidence": "hospital_bill.pdf; discharge_summary.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Discharge date mismatch",
+    "detail": "Bill says 12 Dec 2026, discharge summary says 11 Dec 2026.",
+    "evidence": "hospital_bill.pdf; discharge_summary.pdf",
+    "clause": null,
+    "fix": "Get the hospital to issue a corrected document; insurers query mismatched dates.",
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Bill total adds up",
+    "detail": "Line items sum to Rs 57,250.",
+    "evidence": "hospital_bill.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "warning",
+    "title": "Room rent above policy limit",
+    "detail": "Rs 6,000/day vs limit Rs 5,000/day (1% of sum insured). Related charges may be paid proportionately (about 83%); a possible deduction of roughly Rs 8,299.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "3.2",
+    "fix": "Nothing to fix; know this before you submit so the deduction is not a surprise.",
+    "amount": 8299
+   },
+   {
+    "severity": "info",
+    "title": "Non-payable items on the bill",
+    "detail": "'Consumables - gloves, syringes, masks' (Rs 3,200) matches excluded items: gloves, syringes, masks.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "Annex I",
+    "fix": "Expect this amount to be deducted.",
+    "amount": 3200
+   },
+   {
+    "severity": "ok",
+    "title": "Pharmacy bill may be claimable",
+    "detail": "Dated 18 Dec 2026, within 60 days after discharge; Rs 2,140 can be included as post-hospitalisation expense.",
+    "evidence": "pharmacy_bill_photo.png",
+    "clause": "3.4",
+    "fix": null,
+    "amount": 2140
+   },
+   {
+    "severity": "blocker",
+    "title": "Prescription missing for pharmacy bill",
+    "detail": "Post-hospitalisation medicines must be prescribed by the treating doctor.",
+    "evidence": "pharmacy_bill_photo.png",
+    "clause": "3.4",
+    "fix": "Upload the doctor's prescription for these medicines.",
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Other required documents provided",
+    "detail": "Apart from the prescription, every document the policy asks for is in the set (you add the signed claim form yourself).",
+    "evidence": "Uploaded set",
+    "clause": "6.1",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "KYC not needed for this amount",
+    "detail": "Claim is not above Rs 100,000.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "6.3",
+    "fix": null,
+    "amount": null
+   }
+  ],
+  "score": 32,
+  "checklist": [
+   6,
+   12
+  ],
+  "checklist_text": "Claim readiness checklist: 6 of 12 checks passed"
+ },
+ {
+  "policy": "sample_health_shield_policy.pdf",
+  "use_ai": false,
+  "scenario": "fixed",
+  "patient": "Ramesh Kumar",
+  "mode": "rules",
+  "doc_modes": [
+   "rules",
+   "rules",
+   "rules",
+   "rules",
+   "rules",
+   "rules"
+  ],
+  "findings": [
+   {
+    "severity": "ok",
+    "title": "All documents are readable",
+    "detail": "6 documents read.",
+    "evidence": "Uploaded set",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Patient name matches",
+    "detail": "'Ramesh Kumar' appears consistently on 6 documents.",
+    "evidence": "discharge_summary.pdf, hospital_bill.pdf, investigation_report.pdf, payment_receipt.pdf, pharmacy_bill_photo.png, prescription.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Patient is insured on this policy",
+    "detail": "'Ramesh Kumar' is on the policy schedule.",
+    "evidence": "Policy schedule",
+    "clause": "Schedule",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Admission date consistent",
+    "detail": "08 Dec 2026 on bill and summary.",
+    "evidence": "hospital_bill.pdf; discharge_summary.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Discharge date consistent",
+    "detail": "12 Dec 2026 on bill and summary.",
+    "evidence": "hospital_bill.pdf; discharge_summary.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Bill total adds up",
+    "detail": "Line items sum to Rs 57,250.",
+    "evidence": "hospital_bill.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "warning",
+    "title": "Room rent above policy limit",
+    "detail": "Rs 6,000/day vs limit Rs 5,000/day (1% of sum insured). Related charges may be paid proportionately (about 83%); a possible deduction of roughly Rs 8,299.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "3.2",
+    "fix": "Nothing to fix; know this before you submit so the deduction is not a surprise.",
+    "amount": 8299
+   },
+   {
+    "severity": "info",
+    "title": "Non-payable items on the bill",
+    "detail": "'Consumables - gloves, syringes, masks' (Rs 3,200) matches excluded items: gloves, syringes, masks.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "Annex I",
+    "fix": "Expect this amount to be deducted.",
+    "amount": 3200
+   },
+   {
+    "severity": "ok",
+    "title": "Pharmacy bill may be claimable",
+    "detail": "Dated 18 Dec 2026, within 60 days after discharge; Rs 2,140 can be included as post-hospitalisation expense.",
+    "evidence": "pharmacy_bill_photo.png",
+    "clause": "3.4",
+    "fix": null,
+    "amount": 2140
+   },
+   {
+    "severity": "ok",
+    "title": "Prescription provided for pharmacy bill",
+    "detail": "A prescription is in the uploaded set.",
+    "evidence": "pharmacy_bill_photo.png",
+    "clause": "3.4",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Required documents provided",
+    "detail": "Every document the policy asks for is in the set (you add the signed claim form yourself).",
+    "evidence": "Uploaded set",
+    "clause": "6.1",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "KYC not needed for this amount",
+    "detail": "Claim is not above Rs 100,000.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "6.3",
+    "fix": null,
+    "amount": null
+   }
+  ],
+  "score": 92,
+  "checklist": [
+   10,
+   12
+  ],
+  "checklist_text": "Claim readiness checklist: 10 of 12 checks passed"
+ },
+ {
+  "policy": "sample_health_shield_policy.pdf",
+  "use_ai": false,
+  "scenario": "fixed",
+  "patient": "Lakshmi Kumar",
+  "mode": "rules",
+  "doc_modes": [
+   "rules",
+   "rules",
+   "rules",
+   "rules",
+   "rules",
+   "rules"
+  ],
+  "findings": [
+   {
+    "severity": "ok",
+    "title": "All documents are readable",
+    "detail": "6 documents read.",
+    "evidence": "Uploaded set",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Patient name mismatch",
+    "detail": "Name differs from 'Lakshmi Kumar' in: discharge_summary.pdf, hospital_bill.pdf, investigation_report.pdf, payment_receipt.pdf, pharmacy_bill_photo.png, prescription.pdf.",
+    "evidence": "discharge_summary.pdf; hospital_bill.pdf; investigation_report.pdf; payment_receipt.pdf; pharmacy_bill_photo.png; prescription.pdf",
+    "clause": null,
+    "fix": "Ask the hospital or pharmacy to correct the name on the document.",
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Patient is insured on this policy",
+    "detail": "'Lakshmi Kumar' is on the policy schedule.",
+    "evidence": "Policy schedule",
+    "clause": "Schedule",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Admission date consistent",
+    "detail": "08 Dec 2026 on bill and summary.",
+    "evidence": "hospital_bill.pdf; discharge_summary.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Discharge date consistent",
+    "detail": "12 Dec 2026 on bill and summary.",
+    "evidence": "hospital_bill.pdf; discharge_summary.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Bill total adds up",
+    "detail": "Line items sum to Rs 57,250.",
+    "evidence": "hospital_bill.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "warning",
+    "title": "Room rent above policy limit",
+    "detail": "Rs 6,000/day vs limit Rs 5,000/day (1% of sum insured). Related charges may be paid proportionately (about 83%); a possible deduction of roughly Rs 8,299.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "3.2",
+    "fix": "Nothing to fix; know this before you submit so the deduction is not a surprise.",
+    "amount": 8299
+   },
+   {
+    "severity": "info",
+    "title": "Non-payable items on the bill",
+    "detail": "'Consumables - gloves, syringes, masks' (Rs 3,200) matches excluded items: gloves, syringes, masks.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "Annex I",
+    "fix": "Expect this amount to be deducted.",
+    "amount": 3200
+   },
+   {
+    "severity": "ok",
+    "title": "Pharmacy bill may be claimable",
+    "detail": "Dated 18 Dec 2026, within 60 days after discharge; Rs 2,140 can be included as post-hospitalisation expense.",
+    "evidence": "pharmacy_bill_photo.png",
+    "clause": "3.4",
+    "fix": null,
+    "amount": 2140
+   },
+   {
+    "severity": "ok",
+    "title": "Prescription provided for pharmacy bill",
+    "detail": "A prescription is in the uploaded set.",
+    "evidence": "pharmacy_bill_photo.png",
+    "clause": "3.4",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Required documents provided",
+    "detail": "Every document the policy asks for is in the set (you add the signed claim form yourself).",
+    "evidence": "Uploaded set",
+    "clause": "6.1",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "KYC not needed for this amount",
+    "detail": "Claim is not above Rs 100,000.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "6.3",
+    "fix": null,
+    "amount": null
+   }
+  ],
+  "score": 77,
+  "checklist": [
+   9,
+   12
+  ],
+  "checklist_text": "Claim readiness checklist: 9 of 12 checks passed"
+ },
+ {
+  "policy": "sample_health_shield_policy.pdf",
+  "use_ai": false,
+  "scenario": "fixed",
+  "patient": "Someone else",
+  "mode": "rules",
+  "doc_modes": [
+   "rules",
+   "rules",
+   "rules",
+   "rules",
+   "rules",
+   "rules"
+  ],
+  "findings": [
+   {
+    "severity": "ok",
+    "title": "All documents are readable",
+    "detail": "6 documents read.",
+    "evidence": "Uploaded set",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Patient name mismatch",
+    "detail": "Name differs from 'Someone else' in: discharge_summary.pdf, hospital_bill.pdf, investigation_report.pdf, payment_receipt.pdf, pharmacy_bill_photo.png, prescription.pdf.",
+    "evidence": "discharge_summary.pdf; hospital_bill.pdf; investigation_report.pdf; payment_receipt.pdf; pharmacy_bill_photo.png; prescription.pdf",
+    "clause": null,
+    "fix": "Ask the hospital or pharmacy to correct the name on the document.",
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Patient is not an insured person on this policy",
+    "detail": "Insured persons: Ramesh Kumar, Lakshmi Kumar.",
+    "evidence": "Policy schedule",
+    "clause": "Schedule",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Admission date consistent",
+    "detail": "08 Dec 2026 on bill and summary.",
+    "evidence": "hospital_bill.pdf; discharge_summary.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Discharge date consistent",
+    "detail": "12 Dec 2026 on bill and summary.",
+    "evidence": "hospital_bill.pdf; discharge_summary.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Bill total adds up",
+    "detail": "Line items sum to Rs 57,250.",
+    "evidence": "hospital_bill.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "warning",
+    "title": "Room rent above policy limit",
+    "detail": "Rs 6,000/day vs limit Rs 5,000/day (1% of sum insured). Related charges may be paid proportionately (about 83%); a possible deduction of roughly Rs 8,299.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "3.2",
+    "fix": "Nothing to fix; know this before you submit so the deduction is not a surprise.",
+    "amount": 8299
+   },
+   {
+    "severity": "info",
+    "title": "Non-payable items on the bill",
+    "detail": "'Consumables - gloves, syringes, masks' (Rs 3,200) matches excluded items: gloves, syringes, masks.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "Annex I",
+    "fix": "Expect this amount to be deducted.",
+    "amount": 3200
+   },
+   {
+    "severity": "ok",
+    "title": "Pharmacy bill may be claimable",
+    "detail": "Dated 18 Dec 2026, within 60 days after discharge; Rs 2,140 can be included as post-hospitalisation expense.",
+    "evidence": "pharmacy_bill_photo.png",
+    "clause": "3.4",
+    "fix": null,
+    "amount": 2140
+   },
+   {
+    "severity": "ok",
+    "title": "Prescription provided for pharmacy bill",
+    "detail": "A prescription is in the uploaded set.",
+    "evidence": "pharmacy_bill_photo.png",
+    "clause": "3.4",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Required documents provided",
+    "detail": "Every document the policy asks for is in the set (you add the signed claim form yourself).",
+    "evidence": "Uploaded set",
+    "clause": "6.1",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "KYC not needed for this amount",
+    "detail": "Claim is not above Rs 100,000.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "6.3",
+    "fix": null,
+    "amount": null
+   }
+  ],
+  "score": 62,
+  "checklist": [
+   8,
+   12
+  ],
+  "checklist_text": "Claim readiness checklist: 8 of 12 checks passed"
+ },
+ {
+  "policy": "sample_health_shield_policy.pdf",
+  "use_ai": false,
+  "scenario": "realistic",
+  "patient": "Ramesh Kumar",
+  "mode": "rules",
+  "doc_modes": [
+   "rules",
+   "rules",
+   "rules"
+  ],
+  "findings": [
+   {
+    "severity": "ok",
+    "title": "All documents are readable",
+    "detail": "3 documents read.",
+    "evidence": "Uploaded set",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Patient is insured on this policy",
+    "detail": "'Ramesh Kumar' is on the policy schedule.",
+    "evidence": "Policy schedule",
+    "clause": "Schedule",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Required document missing",
+    "detail": "Policy asks for: original hospital bill with itemised breakdown.",
+    "evidence": "Uploaded set",
+    "clause": "6.1",
+    "fix": "Upload: original hospital bill with itemised breakdown.",
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Required document missing",
+    "detail": "Policy asks for: payment receipt.",
+    "evidence": "Uploaded set",
+    "clause": "6.1",
+    "fix": "Upload: payment receipt.",
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Required document missing",
+    "detail": "Policy asks for: discharge summary.",
+    "evidence": "Uploaded set",
+    "clause": "6.1",
+    "fix": "Upload: discharge summary.",
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Required document missing",
+    "detail": "Policy asks for: prescriptions for medicines purchased.",
+    "evidence": "Uploaded set",
+    "clause": "6.1",
+    "fix": "Upload: prescriptions for medicines purchased.",
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Required document missing",
+    "detail": "Policy asks for: investigation reports.",
+    "evidence": "Uploaded set",
+    "clause": "6.1",
+    "fix": "Upload: investigation reports.",
+    "amount": null
+   }
+  ],
+  "score": 25,
+  "checklist": [
+   2,
+   7
+  ],
+  "checklist_text": "Claim readiness checklist: 2 of 7 checks passed"
+ },
+ {
+  "policy": "sample_health_shield_policy.pdf",
+  "use_ai": false,
+  "scenario": "realistic",
+  "patient": "Lakshmi Kumar",
+  "mode": "rules",
+  "doc_modes": [
+   "rules",
+   "rules",
+   "rules"
+  ],
+  "findings": [
+   {
+    "severity": "ok",
+    "title": "All documents are readable",
+    "detail": "3 documents read.",
+    "evidence": "Uploaded set",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Patient is insured on this policy",
+    "detail": "'Lakshmi Kumar' is on the policy schedule.",
+    "evidence": "Policy schedule",
+    "clause": "Schedule",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Required document missing",
+    "detail": "Policy asks for: original hospital bill with itemised breakdown.",
+    "evidence": "Uploaded set",
+    "clause": "6.1",
+    "fix": "Upload: original hospital bill with itemised breakdown.",
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Required document missing",
+    "detail": "Policy asks for: payment receipt.",
+    "evidence": "Uploaded set",
+    "clause": "6.1",
+    "fix": "Upload: payment receipt.",
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Required document missing",
+    "detail": "Policy asks for: discharge summary.",
+    "evidence": "Uploaded set",
+    "clause": "6.1",
+    "fix": "Upload: discharge summary.",
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Required document missing",
+    "detail": "Policy asks for: prescriptions for medicines purchased.",
+    "evidence": "Uploaded set",
+    "clause": "6.1",
+    "fix": "Upload: prescriptions for medicines purchased.",
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Required document missing",
+    "detail": "Policy asks for: investigation reports.",
+    "evidence": "Uploaded set",
+    "clause": "6.1",
+    "fix": "Upload: investigation reports.",
+    "amount": null
+   }
+  ],
+  "score": 25,
+  "checklist": [
+   2,
+   7
+  ],
+  "checklist_text": "Claim readiness checklist: 2 of 7 checks passed"
+ },
+ {
+  "policy": "sample_health_shield_policy.pdf",
+  "use_ai": false,
+  "scenario": "realistic",
+  "patient": "Someone else",
+  "mode": "rules",
+  "doc_modes": [
+   "rules",
+   "rules",
+   "rules"
+  ],
+  "findings": [
+   {
+    "severity": "ok",
+    "title": "All documents are readable",
+    "detail": "3 documents read.",
+    "evidence": "Uploaded set",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Patient is not an insured person on this policy",
+    "detail": "Insured persons: Ramesh Kumar, Lakshmi Kumar.",
+    "evidence": "Policy schedule",
+    "clause": "Schedule",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Required document missing",
+    "detail": "Policy asks for: original hospital bill with itemised breakdown.",
+    "evidence": "Uploaded set",
+    "clause": "6.1",
+    "fix": "Upload: original hospital bill with itemised breakdown.",
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Required document missing",
+    "detail": "Policy asks for: payment receipt.",
+    "evidence": "Uploaded set",
+    "clause": "6.1",
+    "fix": "Upload: payment receipt.",
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Required document missing",
+    "detail": "Policy asks for: discharge summary.",
+    "evidence": "Uploaded set",
+    "clause": "6.1",
+    "fix": "Upload: discharge summary.",
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Required document missing",
+    "detail": "Policy asks for: prescriptions for medicines purchased.",
+    "evidence": "Uploaded set",
+    "clause": "6.1",
+    "fix": "Upload: prescriptions for medicines purchased.",
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Required document missing",
+    "detail": "Policy asks for: investigation reports.",
+    "evidence": "Uploaded set",
+    "clause": "6.1",
+    "fix": "Upload: investigation reports.",
+    "amount": null
+   }
+  ],
+  "score": 10,
+  "checklist": [
+   1,
+   7
+  ],
+  "checklist_text": "Claim readiness checklist: 1 of 7 checks passed"
+ },
+ {
+  "policy": "secure_care_plus_policy.pdf",
+  "use_ai": true,
+  "scenario": "with_issues",
+  "patient": "Ramesh Kumar",
+  "mode": "ai-cached",
+  "doc_modes": [
+   "ai-cached",
+   "ai-cached",
+   "ai-cached",
+   "ai-cached",
+   "ai-cached"
+  ],
+  "findings": [
+   {
+    "severity": "ok",
+    "title": "All documents are readable",
+    "detail": "5 documents read.",
+    "evidence": "Uploaded set",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Patient name matches",
+    "detail": "'Ramesh Kumar' appears consistently on 5 documents.",
+    "evidence": "discharge_summary.pdf, hospital_bill.pdf, investigation_report.pdf, payment_receipt.pdf, pharmacy_bill_photo.png",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Patient is insured on this policy",
+    "detail": "'Ramesh Kumar' is on the policy schedule.",
+    "evidence": "Policy schedule",
+    "clause": "Schedule",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Admission date consistent",
+    "detail": "08 Dec 2026 on bill and summary.",
+    "evidence": "hospital_bill.pdf; discharge_summary.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Discharge date mismatch",
+    "detail": "Bill says 12 Dec 2026, discharge summary says 11 Dec 2026.",
+    "evidence": "hospital_bill.pdf; discharge_summary.pdf",
+    "clause": null,
+    "fix": "Get the hospital to issue a corrected document; insurers query mismatched dates.",
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Bill total adds up",
+    "detail": "Line items sum to Rs 57,250.",
+    "evidence": "hospital_bill.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "warning",
+    "title": "Room rent above policy limit",
+    "detail": "Rs 6,000/day vs limit Rs 4,500/day (1.5% of sum insured). Related charges may be paid proportionately (about 75%); a possible deduction of roughly Rs 12,450.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "2.1",
+    "fix": "Nothing to fix; know this before you submit so the deduction is not a surprise.",
+    "amount": 12450
+   },
+   {
+    "severity": "info",
+    "title": "Non-payable items on the bill",
+    "detail": "'Consumables - gloves, syringes, masks' (Rs 3,200) matches excluded items: gloves, syringes.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "Annex I",
+    "fix": "Expect this amount to be deducted.",
+    "amount": 3200
+   },
+   {
+    "severity": "ok",
+    "title": "Pharmacy bill may be claimable",
+    "detail": "Dated 18 Dec 2026, within 90 days after discharge; Rs 2,140 can be included as post-hospitalisation expense.",
+    "evidence": "pharmacy_bill_photo.png",
+    "clause": "2.3",
+    "fix": null,
+    "amount": 2140
+   },
+   {
+    "severity": "blocker",
+    "title": "Prescription missing for pharmacy bill",
+    "detail": "Post-hospitalisation medicines must be prescribed by the treating doctor.",
+    "evidence": "pharmacy_bill_photo.png",
+    "clause": "2.3",
+    "fix": "Upload the doctor's prescription for these medicines.",
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Other required documents provided",
+    "detail": "Apart from the prescription, every document the policy asks for is in the set (you add the signed claim form yourself).",
+    "evidence": "Uploaded set",
+    "clause": "4.1",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "KYC not needed for this amount",
+    "detail": "Claim is not above Rs 200,000.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "4.3",
+    "fix": null,
+    "amount": null
+   }
+  ],
+  "score": 62,
+  "checklist": [
+   8,
+   12
+  ],
+  "checklist_text": "Claim readiness checklist: 8 of 12 checks passed"
+ },
+ {
+  "policy": "secure_care_plus_policy.pdf",
+  "use_ai": true,
+  "scenario": "with_issues",
+  "patient": "Lakshmi Kumar",
+  "mode": "ai-cached",
+  "doc_modes": [
+   "ai-cached",
+   "ai-cached",
+   "ai-cached",
+   "ai-cached",
+   "ai-cached"
+  ],
+  "findings": [
+   {
+    "severity": "ok",
+    "title": "All documents are readable",
+    "detail": "5 documents read.",
+    "evidence": "Uploaded set",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Patient name mismatch",
+    "detail": "Name differs from 'Lakshmi Kumar' in: discharge_summary.pdf, hospital_bill.pdf, investigation_report.pdf, payment_receipt.pdf, pharmacy_bill_photo.png.",
+    "evidence": "discharge_summary.pdf; hospital_bill.pdf; investigation_report.pdf; payment_receipt.pdf; pharmacy_bill_photo.png",
+    "clause": null,
+    "fix": "Ask the hospital or pharmacy to correct the name on the document.",
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Patient is insured on this policy",
+    "detail": "'Lakshmi Kumar' is on the policy schedule.",
+    "evidence": "Policy schedule",
+    "clause": "Schedule",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Admission date consistent",
+    "detail": "08 Dec 2026 on bill and summary.",
+    "evidence": "hospital_bill.pdf; discharge_summary.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Discharge date mismatch",
+    "detail": "Bill says 12 Dec 2026, discharge summary says 11 Dec 2026.",
+    "evidence": "hospital_bill.pdf; discharge_summary.pdf",
+    "clause": null,
+    "fix": "Get the hospital to issue a corrected document; insurers query mismatched dates.",
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Bill total adds up",
+    "detail": "Line items sum to Rs 57,250.",
+    "evidence": "hospital_bill.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "warning",
+    "title": "Room rent above policy limit",
+    "detail": "Rs 6,000/day vs limit Rs 4,500/day (1.5% of sum insured). Related charges may be paid proportionately (about 75%); a possible deduction of roughly Rs 12,450.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "2.1",
+    "fix": "Nothing to fix; know this before you submit so the deduction is not a surprise.",
+    "amount": 12450
+   },
+   {
+    "severity": "info",
+    "title": "Non-payable items on the bill",
+    "detail": "'Consumables - gloves, syringes, masks' (Rs 3,200) matches excluded items: gloves, syringes.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "Annex I",
+    "fix": "Expect this amount to be deducted.",
+    "amount": 3200
+   },
+   {
+    "severity": "ok",
+    "title": "Pharmacy bill may be claimable",
+    "detail": "Dated 18 Dec 2026, within 90 days after discharge; Rs 2,140 can be included as post-hospitalisation expense.",
+    "evidence": "pharmacy_bill_photo.png",
+    "clause": "2.3",
+    "fix": null,
+    "amount": 2140
+   },
+   {
+    "severity": "blocker",
+    "title": "Prescription missing for pharmacy bill",
+    "detail": "Post-hospitalisation medicines must be prescribed by the treating doctor.",
+    "evidence": "pharmacy_bill_photo.png",
+    "clause": "2.3",
+    "fix": "Upload the doctor's prescription for these medicines.",
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Other required documents provided",
+    "detail": "Apart from the prescription, every document the policy asks for is in the set (you add the signed claim form yourself).",
+    "evidence": "Uploaded set",
+    "clause": "4.1",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "KYC not needed for this amount",
+    "detail": "Claim is not above Rs 200,000.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "4.3",
+    "fix": null,
+    "amount": null
+   }
+  ],
+  "score": 47,
+  "checklist": [
+   7,
+   12
+  ],
+  "checklist_text": "Claim readiness checklist: 7 of 12 checks passed"
+ },
+ {
+  "policy": "secure_care_plus_policy.pdf",
+  "use_ai": true,
+  "scenario": "with_issues",
+  "patient": "Someone else",
+  "mode": "ai-cached",
+  "doc_modes": [
+   "ai-cached",
+   "ai-cached",
+   "ai-cached",
+   "ai-cached",
+   "ai-cached"
+  ],
+  "findings": [
+   {
+    "severity": "ok",
+    "title": "All documents are readable",
+    "detail": "5 documents read.",
+    "evidence": "Uploaded set",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Patient name mismatch",
+    "detail": "Name differs from 'Someone else' in: discharge_summary.pdf, hospital_bill.pdf, investigation_report.pdf, payment_receipt.pdf, pharmacy_bill_photo.png.",
+    "evidence": "discharge_summary.pdf; hospital_bill.pdf; investigation_report.pdf; payment_receipt.pdf; pharmacy_bill_photo.png",
+    "clause": null,
+    "fix": "Ask the hospital or pharmacy to correct the name on the document.",
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Patient is not an insured person on this policy",
+    "detail": "Insured persons: Ramesh Kumar, Lakshmi Kumar.",
+    "evidence": "Policy schedule",
+    "clause": "Schedule",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Admission date consistent",
+    "detail": "08 Dec 2026 on bill and summary.",
+    "evidence": "hospital_bill.pdf; discharge_summary.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Discharge date mismatch",
+    "detail": "Bill says 12 Dec 2026, discharge summary says 11 Dec 2026.",
+    "evidence": "hospital_bill.pdf; discharge_summary.pdf",
+    "clause": null,
+    "fix": "Get the hospital to issue a corrected document; insurers query mismatched dates.",
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Bill total adds up",
+    "detail": "Line items sum to Rs 57,250.",
+    "evidence": "hospital_bill.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "warning",
+    "title": "Room rent above policy limit",
+    "detail": "Rs 6,000/day vs limit Rs 4,500/day (1.5% of sum insured). Related charges may be paid proportionately (about 75%); a possible deduction of roughly Rs 12,450.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "2.1",
+    "fix": "Nothing to fix; know this before you submit so the deduction is not a surprise.",
+    "amount": 12450
+   },
+   {
+    "severity": "info",
+    "title": "Non-payable items on the bill",
+    "detail": "'Consumables - gloves, syringes, masks' (Rs 3,200) matches excluded items: gloves, syringes.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "Annex I",
+    "fix": "Expect this amount to be deducted.",
+    "amount": 3200
+   },
+   {
+    "severity": "ok",
+    "title": "Pharmacy bill may be claimable",
+    "detail": "Dated 18 Dec 2026, within 90 days after discharge; Rs 2,140 can be included as post-hospitalisation expense.",
+    "evidence": "pharmacy_bill_photo.png",
+    "clause": "2.3",
+    "fix": null,
+    "amount": 2140
+   },
+   {
+    "severity": "blocker",
+    "title": "Prescription missing for pharmacy bill",
+    "detail": "Post-hospitalisation medicines must be prescribed by the treating doctor.",
+    "evidence": "pharmacy_bill_photo.png",
+    "clause": "2.3",
+    "fix": "Upload the doctor's prescription for these medicines.",
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Other required documents provided",
+    "detail": "Apart from the prescription, every document the policy asks for is in the set (you add the signed claim form yourself).",
+    "evidence": "Uploaded set",
+    "clause": "4.1",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "KYC not needed for this amount",
+    "detail": "Claim is not above Rs 200,000.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "4.3",
+    "fix": null,
+    "amount": null
+   }
+  ],
+  "score": 32,
+  "checklist": [
+   6,
+   12
+  ],
+  "checklist_text": "Claim readiness checklist: 6 of 12 checks passed"
+ },
+ {
+  "policy": "secure_care_plus_policy.pdf",
+  "use_ai": true,
+  "scenario": "fixed",
+  "patient": "Ramesh Kumar",
+  "mode": "ai-cached",
+  "doc_modes": [
+   "ai-cached",
+   "ai-cached",
+   "ai-cached",
+   "ai-cached",
+   "ai-cached",
+   "ai-cached"
+  ],
+  "findings": [
+   {
+    "severity": "ok",
+    "title": "All documents are readable",
+    "detail": "6 documents read.",
+    "evidence": "Uploaded set",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Patient name matches",
+    "detail": "'Ramesh Kumar' appears consistently on 6 documents.",
+    "evidence": "discharge_summary.pdf, hospital_bill.pdf, investigation_report.pdf, payment_receipt.pdf, pharmacy_bill_photo.png, prescription.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Patient is insured on this policy",
+    "detail": "'Ramesh Kumar' is on the policy schedule.",
+    "evidence": "Policy schedule",
+    "clause": "Schedule",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Admission date consistent",
+    "detail": "08 Dec 2026 on bill and summary.",
+    "evidence": "hospital_bill.pdf; discharge_summary.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Discharge date consistent",
+    "detail": "12 Dec 2026 on bill and summary.",
+    "evidence": "hospital_bill.pdf; discharge_summary.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Bill total adds up",
+    "detail": "Line items sum to Rs 57,250.",
+    "evidence": "hospital_bill.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "warning",
+    "title": "Room rent above policy limit",
+    "detail": "Rs 6,000/day vs limit Rs 4,500/day (1.5% of sum insured). Related charges may be paid proportionately (about 75%); a possible deduction of roughly Rs 12,450.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "2.1",
+    "fix": "Nothing to fix; know this before you submit so the deduction is not a surprise.",
+    "amount": 12450
+   },
+   {
+    "severity": "info",
+    "title": "Non-payable items on the bill",
+    "detail": "'Consumables - gloves, syringes, masks' (Rs 3,200) matches excluded items: gloves, syringes.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "Annex I",
+    "fix": "Expect this amount to be deducted.",
+    "amount": 3200
+   },
+   {
+    "severity": "ok",
+    "title": "Pharmacy bill may be claimable",
+    "detail": "Dated 18 Dec 2026, within 90 days after discharge; Rs 2,140 can be included as post-hospitalisation expense.",
+    "evidence": "pharmacy_bill_photo.png",
+    "clause": "2.3",
+    "fix": null,
+    "amount": 2140
+   },
+   {
+    "severity": "ok",
+    "title": "Prescription provided for pharmacy bill",
+    "detail": "A prescription is in the uploaded set.",
+    "evidence": "pharmacy_bill_photo.png",
+    "clause": "2.3",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Required documents provided",
+    "detail": "Every document the policy asks for is in the set (you add the signed claim form yourself).",
+    "evidence": "Uploaded set",
+    "clause": "4.1",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "KYC not needed for this amount",
+    "detail": "Claim is not above Rs 200,000.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "4.3",
+    "fix": null,
+    "amount": null
+   }
+  ],
+  "score": 92,
+  "checklist": [
+   10,
+   12
+  ],
+  "checklist_text": "Claim readiness checklist: 10 of 12 checks passed"
+ },
+ {
+  "policy": "secure_care_plus_policy.pdf",
+  "use_ai": true,
+  "scenario": "fixed",
+  "patient": "Lakshmi Kumar",
+  "mode": "ai-cached",
+  "doc_modes": [
+   "ai-cached",
+   "ai-cached",
+   "ai-cached",
+   "ai-cached",
+   "ai-cached",
+   "ai-cached"
+  ],
+  "findings": [
+   {
+    "severity": "ok",
+    "title": "All documents are readable",
+    "detail": "6 documents read.",
+    "evidence": "Uploaded set",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Patient name mismatch",
+    "detail": "Name differs from 'Lakshmi Kumar' in: discharge_summary.pdf, hospital_bill.pdf, investigation_report.pdf, payment_receipt.pdf, pharmacy_bill_photo.png, prescription.pdf.",
+    "evidence": "discharge_summary.pdf; hospital_bill.pdf; investigation_report.pdf; payment_receipt.pdf; pharmacy_bill_photo.png; prescription.pdf",
+    "clause": null,
+    "fix": "Ask the hospital or pharmacy to correct the name on the document.",
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Patient is insured on this policy",
+    "detail": "'Lakshmi Kumar' is on the policy schedule.",
+    "evidence": "Policy schedule",
+    "clause": "Schedule",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Admission date consistent",
+    "detail": "08 Dec 2026 on bill and summary.",
+    "evidence": "hospital_bill.pdf; discharge_summary.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Discharge date consistent",
+    "detail": "12 Dec 2026 on bill and summary.",
+    "evidence": "hospital_bill.pdf; discharge_summary.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Bill total adds up",
+    "detail": "Line items sum to Rs 57,250.",
+    "evidence": "hospital_bill.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "warning",
+    "title": "Room rent above policy limit",
+    "detail": "Rs 6,000/day vs limit Rs 4,500/day (1.5% of sum insured). Related charges may be paid proportionately (about 75%); a possible deduction of roughly Rs 12,450.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "2.1",
+    "fix": "Nothing to fix; know this before you submit so the deduction is not a surprise.",
+    "amount": 12450
+   },
+   {
+    "severity": "info",
+    "title": "Non-payable items on the bill",
+    "detail": "'Consumables - gloves, syringes, masks' (Rs 3,200) matches excluded items: gloves, syringes.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "Annex I",
+    "fix": "Expect this amount to be deducted.",
+    "amount": 3200
+   },
+   {
+    "severity": "ok",
+    "title": "Pharmacy bill may be claimable",
+    "detail": "Dated 18 Dec 2026, within 90 days after discharge; Rs 2,140 can be included as post-hospitalisation expense.",
+    "evidence": "pharmacy_bill_photo.png",
+    "clause": "2.3",
+    "fix": null,
+    "amount": 2140
+   },
+   {
+    "severity": "ok",
+    "title": "Prescription provided for pharmacy bill",
+    "detail": "A prescription is in the uploaded set.",
+    "evidence": "pharmacy_bill_photo.png",
+    "clause": "2.3",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Required documents provided",
+    "detail": "Every document the policy asks for is in the set (you add the signed claim form yourself).",
+    "evidence": "Uploaded set",
+    "clause": "4.1",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "KYC not needed for this amount",
+    "detail": "Claim is not above Rs 200,000.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "4.3",
+    "fix": null,
+    "amount": null
+   }
+  ],
+  "score": 77,
+  "checklist": [
+   9,
+   12
+  ],
+  "checklist_text": "Claim readiness checklist: 9 of 12 checks passed"
+ },
+ {
+  "policy": "secure_care_plus_policy.pdf",
+  "use_ai": true,
+  "scenario": "fixed",
+  "patient": "Someone else",
+  "mode": "ai-cached",
+  "doc_modes": [
+   "ai-cached",
+   "ai-cached",
+   "ai-cached",
+   "ai-cached",
+   "ai-cached",
+   "ai-cached"
+  ],
+  "findings": [
+   {
+    "severity": "ok",
+    "title": "All documents are readable",
+    "detail": "6 documents read.",
+    "evidence": "Uploaded set",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Patient name mismatch",
+    "detail": "Name differs from 'Someone else' in: discharge_summary.pdf, hospital_bill.pdf, investigation_report.pdf, payment_receipt.pdf, pharmacy_bill_photo.png, prescription.pdf.",
+    "evidence": "discharge_summary.pdf; hospital_bill.pdf; investigation_report.pdf; payment_receipt.pdf; pharmacy_bill_photo.png; prescription.pdf",
+    "clause": null,
+    "fix": "Ask the hospital or pharmacy to correct the name on the document.",
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Patient is not an insured person on this policy",
+    "detail": "Insured persons: Ramesh Kumar, Lakshmi Kumar.",
+    "evidence": "Policy schedule",
+    "clause": "Schedule",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Admission date consistent",
+    "detail": "08 Dec 2026 on bill and summary.",
+    "evidence": "hospital_bill.pdf; discharge_summary.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Discharge date consistent",
+    "detail": "12 Dec 2026 on bill and summary.",
+    "evidence": "hospital_bill.pdf; discharge_summary.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Bill total adds up",
+    "detail": "Line items sum to Rs 57,250.",
+    "evidence": "hospital_bill.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "warning",
+    "title": "Room rent above policy limit",
+    "detail": "Rs 6,000/day vs limit Rs 4,500/day (1.5% of sum insured). Related charges may be paid proportionately (about 75%); a possible deduction of roughly Rs 12,450.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "2.1",
+    "fix": "Nothing to fix; know this before you submit so the deduction is not a surprise.",
+    "amount": 12450
+   },
+   {
+    "severity": "info",
+    "title": "Non-payable items on the bill",
+    "detail": "'Consumables - gloves, syringes, masks' (Rs 3,200) matches excluded items: gloves, syringes.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "Annex I",
+    "fix": "Expect this amount to be deducted.",
+    "amount": 3200
+   },
+   {
+    "severity": "ok",
+    "title": "Pharmacy bill may be claimable",
+    "detail": "Dated 18 Dec 2026, within 90 days after discharge; Rs 2,140 can be included as post-hospitalisation expense.",
+    "evidence": "pharmacy_bill_photo.png",
+    "clause": "2.3",
+    "fix": null,
+    "amount": 2140
+   },
+   {
+    "severity": "ok",
+    "title": "Prescription provided for pharmacy bill",
+    "detail": "A prescription is in the uploaded set.",
+    "evidence": "pharmacy_bill_photo.png",
+    "clause": "2.3",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Required documents provided",
+    "detail": "Every document the policy asks for is in the set (you add the signed claim form yourself).",
+    "evidence": "Uploaded set",
+    "clause": "4.1",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "KYC not needed for this amount",
+    "detail": "Claim is not above Rs 200,000.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "4.3",
+    "fix": null,
+    "amount": null
+   }
+  ],
+  "score": 62,
+  "checklist": [
+   8,
+   12
+  ],
+  "checklist_text": "Claim readiness checklist: 8 of 12 checks passed"
+ },
+ {
+  "policy": "secure_care_plus_policy.pdf",
+  "use_ai": true,
+  "scenario": "realistic",
+  "patient": "Ramesh Kumar",
+  "mode": "ai-cached",
+  "doc_modes": [
+   "ai-cached",
+   "ai-cached",
+   "ai-cached"
+  ],
+  "findings": [
+   {
+    "severity": "ok",
+    "title": "All documents are readable",
+    "detail": "3 documents read.",
+    "evidence": "Uploaded set",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "warning",
+    "title": "Check patient name",
+    "detail": "The name on 1 document(s) is spelled slightly differently from 'Ramesh Kumar'.",
+    "evidence": "chemist_bill_photo.png: 'R. Kumar' vs 'Ramesh Kumar'",
+    "clause": null,
+    "fix": "Insurers match names closely. If this is the same person, consider asking for a corrected document or attach an ID proof.",
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Patient is insured on this policy",
+    "detail": "'Ramesh Kumar' is on the policy schedule.",
+    "evidence": "Policy schedule",
+    "clause": "Schedule",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Bill total adds up",
+    "detail": "Line items sum to Rs 53,100.",
+    "evidence": "lakeview_ipd_bill.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "warning",
+    "title": "Room rent above policy limit",
+    "detail": "Rs 5,500/day vs limit Rs 4,500/day (1.5% of sum insured). Related charges may be paid proportionately (about 82%); a possible deduction of roughly Rs 9,654.",
+    "evidence": "lakeview_ipd_bill.pdf",
+    "clause": "2.1",
+    "fix": "Nothing to fix; know this before you submit so the deduction is not a surprise.",
+    "amount": 9654
+   },
+   {
+    "severity": "info",
+    "title": "Non-payable items on the bill",
+    "detail": "'Gloves and Syringes' (Rs 900) matches excluded items: gloves, syringes.",
+    "evidence": "lakeview_ipd_bill.pdf",
+    "clause": "Annex I",
+    "fix": "Expect this amount to be deducted.",
+    "amount": 900
+   },
+   {
+    "severity": "blocker",
+    "title": "Required document missing",
+    "detail": "Policy asks for: proof of payment.",
+    "evidence": "Uploaded set",
+    "clause": "4.1",
+    "fix": "Upload: proof of payment.",
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Required document missing",
+    "detail": "Policy asks for: discharge summary.",
+    "evidence": "Uploaded set",
+    "clause": "4.1",
+    "fix": "Upload: discharge summary.",
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Required document missing",
+    "detail": "Policy asks for: doctor's prescriptions.",
+    "evidence": "Uploaded set",
+    "clause": "4.1",
+    "fix": "Upload: doctor's prescriptions.",
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Required document missing",
+    "detail": "Policy asks for: diagnostic reports.",
+    "evidence": "Uploaded set",
+    "clause": "4.1",
+    "fix": "Upload: diagnostic reports.",
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "KYC not needed for this amount",
+    "detail": "Claim is not above Rs 200,000.",
+    "evidence": "lakeview_ipd_bill.pdf",
+    "clause": "4.3",
+    "fix": null,
+    "amount": null
+   }
+  ],
+  "score": 27,
+  "checklist": [
+   4,
+   11
+  ],
+  "checklist_text": "Claim readiness checklist: 4 of 11 checks passed"
+ },
+ {
+  "policy": "secure_care_plus_policy.pdf",
+  "use_ai": true,
+  "scenario": "realistic",
+  "patient": "Lakshmi Kumar",
+  "mode": "ai-cached",
+  "doc_modes": [
+   "ai-cached",
+   "ai-cached",
+   "ai-cached"
+  ],
+  "findings": [
+   {
+    "severity": "ok",
+    "title": "All documents are readable",
+    "detail": "3 documents read.",
+    "evidence": "Uploaded set",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Patient name mismatch",
+    "detail": "Name differs from 'Lakshmi Kumar' in: chemist_bill_photo.png, lakeview_ipd_bill.pdf, sunrise_hospital_invoice.pdf.",
+    "evidence": "chemist_bill_photo.png; lakeview_ipd_bill.pdf; sunrise_hospital_invoice.pdf",
+    "clause": null,
+    "fix": "Ask the hospital or pharmacy to correct the name on the document.",
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Patient is insured on this policy",
+    "detail": "'Lakshmi Kumar' is on the policy schedule.",
+    "evidence": "Policy schedule",
+    "clause": "Schedule",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Bill total adds up",
+    "detail": "Line items sum to Rs 53,100.",
+    "evidence": "lakeview_ipd_bill.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "warning",
+    "title": "Room rent above policy limit",
+    "detail": "Rs 5,500/day vs limit Rs 4,500/day (1.5% of sum insured). Related charges may be paid proportionately (about 82%); a possible deduction of roughly Rs 9,654.",
+    "evidence": "lakeview_ipd_bill.pdf",
+    "clause": "2.1",
+    "fix": "Nothing to fix; know this before you submit so the deduction is not a surprise.",
+    "amount": 9654
+   },
+   {
+    "severity": "info",
+    "title": "Non-payable items on the bill",
+    "detail": "'Gloves and Syringes' (Rs 900) matches excluded items: gloves, syringes.",
+    "evidence": "lakeview_ipd_bill.pdf",
+    "clause": "Annex I",
+    "fix": "Expect this amount to be deducted.",
+    "amount": 900
+   },
+   {
+    "severity": "blocker",
+    "title": "Required document missing",
+    "detail": "Policy asks for: proof of payment.",
+    "evidence": "Uploaded set",
+    "clause": "4.1",
+    "fix": "Upload: proof of payment.",
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Required document missing",
+    "detail": "Policy asks for: discharge summary.",
+    "evidence": "Uploaded set",
+    "clause": "4.1",
+    "fix": "Upload: discharge summary.",
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Required document missing",
+    "detail": "Policy asks for: doctor's prescriptions.",
+    "evidence": "Uploaded set",
+    "clause": "4.1",
+    "fix": "Upload: doctor's prescriptions.",
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Required document missing",
+    "detail": "Policy asks for: diagnostic reports.",
+    "evidence": "Uploaded set",
+    "clause": "4.1",
+    "fix": "Upload: diagnostic reports.",
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "KYC not needed for this amount",
+    "detail": "Claim is not above Rs 200,000.",
+    "evidence": "lakeview_ipd_bill.pdf",
+    "clause": "4.3",
+    "fix": null,
+    "amount": null
+   }
+  ],
+  "score": 17,
+  "checklist": [
+   4,
+   11
+  ],
+  "checklist_text": "Claim readiness checklist: 4 of 11 checks passed"
+ },
+ {
+  "policy": "secure_care_plus_policy.pdf",
+  "use_ai": true,
+  "scenario": "realistic",
+  "patient": "Someone else",
+  "mode": "ai-cached",
+  "doc_modes": [
+   "ai-cached",
+   "ai-cached",
+   "ai-cached"
+  ],
+  "findings": [
+   {
+    "severity": "ok",
+    "title": "All documents are readable",
+    "detail": "3 documents read.",
+    "evidence": "Uploaded set",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Patient name mismatch",
+    "detail": "Name differs from 'Someone else' in: chemist_bill_photo.png, lakeview_ipd_bill.pdf, sunrise_hospital_invoice.pdf.",
+    "evidence": "chemist_bill_photo.png; lakeview_ipd_bill.pdf; sunrise_hospital_invoice.pdf",
+    "clause": null,
+    "fix": "Ask the hospital or pharmacy to correct the name on the document.",
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Patient is not an insured person on this policy",
+    "detail": "Insured persons: Ramesh Kumar, Lakshmi Kumar.",
+    "evidence": "Policy schedule",
+    "clause": "Schedule",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Bill total adds up",
+    "detail": "Line items sum to Rs 53,100.",
+    "evidence": "lakeview_ipd_bill.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "warning",
+    "title": "Room rent above policy limit",
+    "detail": "Rs 5,500/day vs limit Rs 4,500/day (1.5% of sum insured). Related charges may be paid proportionately (about 82%); a possible deduction of roughly Rs 9,654.",
+    "evidence": "lakeview_ipd_bill.pdf",
+    "clause": "2.1",
+    "fix": "Nothing to fix; know this before you submit so the deduction is not a surprise.",
+    "amount": 9654
+   },
+   {
+    "severity": "info",
+    "title": "Non-payable items on the bill",
+    "detail": "'Gloves and Syringes' (Rs 900) matches excluded items: gloves, syringes.",
+    "evidence": "lakeview_ipd_bill.pdf",
+    "clause": "Annex I",
+    "fix": "Expect this amount to be deducted.",
+    "amount": 900
+   },
+   {
+    "severity": "blocker",
+    "title": "Required document missing",
+    "detail": "Policy asks for: proof of payment.",
+    "evidence": "Uploaded set",
+    "clause": "4.1",
+    "fix": "Upload: proof of payment.",
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Required document missing",
+    "detail": "Policy asks for: discharge summary.",
+    "evidence": "Uploaded set",
+    "clause": "4.1",
+    "fix": "Upload: discharge summary.",
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Required document missing",
+    "detail": "Policy asks for: doctor's prescriptions.",
+    "evidence": "Uploaded set",
+    "clause": "4.1",
+    "fix": "Upload: doctor's prescriptions.",
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Required document missing",
+    "detail": "Policy asks for: diagnostic reports.",
+    "evidence": "Uploaded set",
+    "clause": "4.1",
+    "fix": "Upload: diagnostic reports.",
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "KYC not needed for this amount",
+    "detail": "Claim is not above Rs 200,000.",
+    "evidence": "lakeview_ipd_bill.pdf",
+    "clause": "4.3",
+    "fix": null,
+    "amount": null
+   }
+  ],
+  "score": 2,
+  "checklist": [
+   3,
+   11
+  ],
+  "checklist_text": "Claim readiness checklist: 3 of 11 checks passed"
+ },
+ {
+  "policy": "secure_care_plus_policy.pdf",
+  "use_ai": false,
+  "scenario": "with_issues",
+  "patient": "Ramesh Kumar",
+  "mode": "rules",
+  "doc_modes": [
+   "rules",
+   "rules",
+   "rules",
+   "rules",
+   "rules"
+  ],
+  "findings": [
+   {
+    "severity": "ok",
+    "title": "All documents are readable",
+    "detail": "5 documents read.",
+    "evidence": "Uploaded set",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Patient name matches",
+    "detail": "'Ramesh Kumar' appears consistently on 5 documents.",
+    "evidence": "discharge_summary.pdf, hospital_bill.pdf, investigation_report.pdf, payment_receipt.pdf, pharmacy_bill_photo.png",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Patient is insured on this policy",
+    "detail": "'Ramesh Kumar' is on the policy schedule.",
+    "evidence": "Policy schedule",
+    "clause": "Schedule",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Admission date consistent",
+    "detail": "08 Dec 2026 on bill and summary.",
+    "evidence": "hospital_bill.pdf; discharge_summary.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Discharge date mismatch",
+    "detail": "Bill says 12 Dec 2026, discharge summary says 11 Dec 2026.",
+    "evidence": "hospital_bill.pdf; discharge_summary.pdf",
+    "clause": null,
+    "fix": "Get the hospital to issue a corrected document; insurers query mismatched dates.",
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Bill total adds up",
+    "detail": "Line items sum to Rs 57,250.",
+    "evidence": "hospital_bill.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "info",
+    "title": "Non-payable items on the bill",
+    "detail": "'Consumables - gloves, syringes, masks' (Rs 3,200) matches excluded items: gloves, syringes.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "Annex I",
+    "fix": "Expect this amount to be deducted.",
+    "amount": 3200
+   }
+  ],
+  "score": 82,
+  "checklist": [
+   5,
+   7
+  ],
+  "checklist_text": "Claim readiness checklist: 5 of 7 checks passed"
+ },
+ {
+  "policy": "secure_care_plus_policy.pdf",
+  "use_ai": false,
+  "scenario": "with_issues",
+  "patient": "Lakshmi Kumar",
+  "mode": "rules",
+  "doc_modes": [
+   "rules",
+   "rules",
+   "rules",
+   "rules",
+   "rules"
+  ],
+  "findings": [
+   {
+    "severity": "ok",
+    "title": "All documents are readable",
+    "detail": "5 documents read.",
+    "evidence": "Uploaded set",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Patient name mismatch",
+    "detail": "Name differs from 'Lakshmi Kumar' in: discharge_summary.pdf, hospital_bill.pdf, investigation_report.pdf, payment_receipt.pdf, pharmacy_bill_photo.png.",
+    "evidence": "discharge_summary.pdf; hospital_bill.pdf; investigation_report.pdf; payment_receipt.pdf; pharmacy_bill_photo.png",
+    "clause": null,
+    "fix": "Ask the hospital or pharmacy to correct the name on the document.",
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Patient is insured on this policy",
+    "detail": "'Lakshmi Kumar' is on the policy schedule.",
+    "evidence": "Policy schedule",
+    "clause": "Schedule",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Admission date consistent",
+    "detail": "08 Dec 2026 on bill and summary.",
+    "evidence": "hospital_bill.pdf; discharge_summary.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Discharge date mismatch",
+    "detail": "Bill says 12 Dec 2026, discharge summary says 11 Dec 2026.",
+    "evidence": "hospital_bill.pdf; discharge_summary.pdf",
+    "clause": null,
+    "fix": "Get the hospital to issue a corrected document; insurers query mismatched dates.",
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Bill total adds up",
+    "detail": "Line items sum to Rs 57,250.",
+    "evidence": "hospital_bill.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "info",
+    "title": "Non-payable items on the bill",
+    "detail": "'Consumables - gloves, syringes, masks' (Rs 3,200) matches excluded items: gloves, syringes.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "Annex I",
+    "fix": "Expect this amount to be deducted.",
+    "amount": 3200
+   }
+  ],
+  "score": 67,
+  "checklist": [
+   4,
+   7
+  ],
+  "checklist_text": "Claim readiness checklist: 4 of 7 checks passed"
+ },
+ {
+  "policy": "secure_care_plus_policy.pdf",
+  "use_ai": false,
+  "scenario": "with_issues",
+  "patient": "Someone else",
+  "mode": "rules",
+  "doc_modes": [
+   "rules",
+   "rules",
+   "rules",
+   "rules",
+   "rules"
+  ],
+  "findings": [
+   {
+    "severity": "ok",
+    "title": "All documents are readable",
+    "detail": "5 documents read.",
+    "evidence": "Uploaded set",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Patient name mismatch",
+    "detail": "Name differs from 'Someone else' in: discharge_summary.pdf, hospital_bill.pdf, investigation_report.pdf, payment_receipt.pdf, pharmacy_bill_photo.png.",
+    "evidence": "discharge_summary.pdf; hospital_bill.pdf; investigation_report.pdf; payment_receipt.pdf; pharmacy_bill_photo.png",
+    "clause": null,
+    "fix": "Ask the hospital or pharmacy to correct the name on the document.",
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Patient is not an insured person on this policy",
+    "detail": "Insured persons: Ramesh Kumar, Lakshmi Kumar.",
+    "evidence": "Policy schedule",
+    "clause": "Schedule",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Admission date consistent",
+    "detail": "08 Dec 2026 on bill and summary.",
+    "evidence": "hospital_bill.pdf; discharge_summary.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Discharge date mismatch",
+    "detail": "Bill says 12 Dec 2026, discharge summary says 11 Dec 2026.",
+    "evidence": "hospital_bill.pdf; discharge_summary.pdf",
+    "clause": null,
+    "fix": "Get the hospital to issue a corrected document; insurers query mismatched dates.",
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Bill total adds up",
+    "detail": "Line items sum to Rs 57,250.",
+    "evidence": "hospital_bill.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "info",
+    "title": "Non-payable items on the bill",
+    "detail": "'Consumables - gloves, syringes, masks' (Rs 3,200) matches excluded items: gloves, syringes.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "Annex I",
+    "fix": "Expect this amount to be deducted.",
+    "amount": 3200
+   }
+  ],
+  "score": 52,
+  "checklist": [
+   3,
+   7
+  ],
+  "checklist_text": "Claim readiness checklist: 3 of 7 checks passed"
+ },
+ {
+  "policy": "secure_care_plus_policy.pdf",
+  "use_ai": false,
+  "scenario": "fixed",
+  "patient": "Ramesh Kumar",
+  "mode": "rules",
+  "doc_modes": [
+   "rules",
+   "rules",
+   "rules",
+   "rules",
+   "rules",
+   "rules"
+  ],
+  "findings": [
+   {
+    "severity": "ok",
+    "title": "All documents are readable",
+    "detail": "6 documents read.",
+    "evidence": "Uploaded set",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Patient name matches",
+    "detail": "'Ramesh Kumar' appears consistently on 6 documents.",
+    "evidence": "discharge_summary.pdf, hospital_bill.pdf, investigation_report.pdf, payment_receipt.pdf, pharmacy_bill_photo.png, prescription.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Patient is insured on this policy",
+    "detail": "'Ramesh Kumar' is on the policy schedule.",
+    "evidence": "Policy schedule",
+    "clause": "Schedule",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Admission date consistent",
+    "detail": "08 Dec 2026 on bill and summary.",
+    "evidence": "hospital_bill.pdf; discharge_summary.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Discharge date consistent",
+    "detail": "12 Dec 2026 on bill and summary.",
+    "evidence": "hospital_bill.pdf; discharge_summary.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Bill total adds up",
+    "detail": "Line items sum to Rs 57,250.",
+    "evidence": "hospital_bill.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "info",
+    "title": "Non-payable items on the bill",
+    "detail": "'Consumables - gloves, syringes, masks' (Rs 3,200) matches excluded items: gloves, syringes.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "Annex I",
+    "fix": "Expect this amount to be deducted.",
+    "amount": 3200
+   }
+  ],
+  "score": 97,
+  "checklist": [
+   6,
+   7
+  ],
+  "checklist_text": "Claim readiness checklist: 6 of 7 checks passed"
+ },
+ {
+  "policy": "secure_care_plus_policy.pdf",
+  "use_ai": false,
+  "scenario": "fixed",
+  "patient": "Lakshmi Kumar",
+  "mode": "rules",
+  "doc_modes": [
+   "rules",
+   "rules",
+   "rules",
+   "rules",
+   "rules",
+   "rules"
+  ],
+  "findings": [
+   {
+    "severity": "ok",
+    "title": "All documents are readable",
+    "detail": "6 documents read.",
+    "evidence": "Uploaded set",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Patient name mismatch",
+    "detail": "Name differs from 'Lakshmi Kumar' in: discharge_summary.pdf, hospital_bill.pdf, investigation_report.pdf, payment_receipt.pdf, pharmacy_bill_photo.png, prescription.pdf.",
+    "evidence": "discharge_summary.pdf; hospital_bill.pdf; investigation_report.pdf; payment_receipt.pdf; pharmacy_bill_photo.png; prescription.pdf",
+    "clause": null,
+    "fix": "Ask the hospital or pharmacy to correct the name on the document.",
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Patient is insured on this policy",
+    "detail": "'Lakshmi Kumar' is on the policy schedule.",
+    "evidence": "Policy schedule",
+    "clause": "Schedule",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Admission date consistent",
+    "detail": "08 Dec 2026 on bill and summary.",
+    "evidence": "hospital_bill.pdf; discharge_summary.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Discharge date consistent",
+    "detail": "12 Dec 2026 on bill and summary.",
+    "evidence": "hospital_bill.pdf; discharge_summary.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Bill total adds up",
+    "detail": "Line items sum to Rs 57,250.",
+    "evidence": "hospital_bill.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "info",
+    "title": "Non-payable items on the bill",
+    "detail": "'Consumables - gloves, syringes, masks' (Rs 3,200) matches excluded items: gloves, syringes.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "Annex I",
+    "fix": "Expect this amount to be deducted.",
+    "amount": 3200
+   }
+  ],
+  "score": 82,
+  "checklist": [
+   5,
+   7
+  ],
+  "checklist_text": "Claim readiness checklist: 5 of 7 checks passed"
+ },
+ {
+  "policy": "secure_care_plus_policy.pdf",
+  "use_ai": false,
+  "scenario": "fixed",
+  "patient": "Someone else",
+  "mode": "rules",
+  "doc_modes": [
+   "rules",
+   "rules",
+   "rules",
+   "rules",
+   "rules",
+   "rules"
+  ],
+  "findings": [
+   {
+    "severity": "ok",
+    "title": "All documents are readable",
+    "detail": "6 documents read.",
+    "evidence": "Uploaded set",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Patient name mismatch",
+    "detail": "Name differs from 'Someone else' in: discharge_summary.pdf, hospital_bill.pdf, investigation_report.pdf, payment_receipt.pdf, pharmacy_bill_photo.png, prescription.pdf.",
+    "evidence": "discharge_summary.pdf; hospital_bill.pdf; investigation_report.pdf; payment_receipt.pdf; pharmacy_bill_photo.png; prescription.pdf",
+    "clause": null,
+    "fix": "Ask the hospital or pharmacy to correct the name on the document.",
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Patient is not an insured person on this policy",
+    "detail": "Insured persons: Ramesh Kumar, Lakshmi Kumar.",
+    "evidence": "Policy schedule",
+    "clause": "Schedule",
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Admission date consistent",
+    "detail": "08 Dec 2026 on bill and summary.",
+    "evidence": "hospital_bill.pdf; discharge_summary.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Discharge date consistent",
+    "detail": "12 Dec 2026 on bill and summary.",
+    "evidence": "hospital_bill.pdf; discharge_summary.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Bill total adds up",
+    "detail": "Line items sum to Rs 57,250.",
+    "evidence": "hospital_bill.pdf",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "info",
+    "title": "Non-payable items on the bill",
+    "detail": "'Consumables - gloves, syringes, masks' (Rs 3,200) matches excluded items: gloves, syringes.",
+    "evidence": "hospital_bill.pdf",
+    "clause": "Annex I",
+    "fix": "Expect this amount to be deducted.",
+    "amount": 3200
+   }
+  ],
+  "score": 67,
+  "checklist": [
+   4,
+   7
+  ],
+  "checklist_text": "Claim readiness checklist: 4 of 7 checks passed"
+ },
+ {
+  "policy": "secure_care_plus_policy.pdf",
+  "use_ai": false,
+  "scenario": "realistic",
+  "patient": "Ramesh Kumar",
+  "mode": "rules",
+  "doc_modes": [
+   "rules",
+   "rules",
+   "rules"
+  ],
+  "findings": [
+   {
+    "severity": "ok",
+    "title": "All documents are readable",
+    "detail": "3 documents read.",
+    "evidence": "Uploaded set",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Patient is insured on this policy",
+    "detail": "'Ramesh Kumar' is on the policy schedule.",
+    "evidence": "Policy schedule",
+    "clause": "Schedule",
+    "fix": null,
+    "amount": null
+   }
+  ],
+  "score": 100,
+  "checklist": [
+   2,
+   2
+  ],
+  "checklist_text": "Claim readiness checklist: 2 of 2 checks passed"
+ },
+ {
+  "policy": "secure_care_plus_policy.pdf",
+  "use_ai": false,
+  "scenario": "realistic",
+  "patient": "Lakshmi Kumar",
+  "mode": "rules",
+  "doc_modes": [
+   "rules",
+   "rules",
+   "rules"
+  ],
+  "findings": [
+   {
+    "severity": "ok",
+    "title": "All documents are readable",
+    "detail": "3 documents read.",
+    "evidence": "Uploaded set",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "ok",
+    "title": "Patient is insured on this policy",
+    "detail": "'Lakshmi Kumar' is on the policy schedule.",
+    "evidence": "Policy schedule",
+    "clause": "Schedule",
+    "fix": null,
+    "amount": null
+   }
+  ],
+  "score": 100,
+  "checklist": [
+   2,
+   2
+  ],
+  "checklist_text": "Claim readiness checklist: 2 of 2 checks passed"
+ },
+ {
+  "policy": "secure_care_plus_policy.pdf",
+  "use_ai": false,
+  "scenario": "realistic",
+  "patient": "Someone else",
+  "mode": "rules",
+  "doc_modes": [
+   "rules",
+   "rules",
+   "rules"
+  ],
+  "findings": [
+   {
+    "severity": "ok",
+    "title": "All documents are readable",
+    "detail": "3 documents read.",
+    "evidence": "Uploaded set",
+    "clause": null,
+    "fix": null,
+    "amount": null
+   },
+   {
+    "severity": "blocker",
+    "title": "Patient is not an insured person on this policy",
+    "detail": "Insured persons: Ramesh Kumar, Lakshmi Kumar.",
+    "evidence": "Policy schedule",
+    "clause": "Schedule",
+    "fix": null,
+    "amount": null
+   }
+  ],
+  "score": 85,
+  "checklist": [
+   1,
+   2
+  ],
+  "checklist_text": "Claim readiness checklist: 1 of 2 checks passed"
+ }
+]
