@@ -125,6 +125,10 @@ bg, msg = MODE[mode]
 if use_ai and mode == "rules":
     msg = "⚠️ AI unavailable and no saved run for this policy, so only the fixed rule-based reader ran."
 st.markdown(f'<div class="mode" style="background:{bg}">{msg}</div>', unsafe_allow_html=True)
+if any(r.get("truncated") for r in report):
+    st.warning("This policy is long. The AI was shown the most relevant clauses, but some clauses that may matter "
+               "did not fit. Terms are still checked against the full policy; any term shown as 'not found' "
+               "may exist in a part the AI did not see. Please check the policy PDF.")
 st.markdown(f'<span class="note">Policy {facts.policy_number or "-"} · insured: {", ".join(facts.insured_persons) or "-"} · '
             f'{len(clauses)} clauses · {len(pol_pages)} page(s)</span>', unsafe_allow_html=True)
 

@@ -59,6 +59,70 @@ POLICY TEXT:
 """
 
 
+PROMPT_LIMIT = 14000   # characters of policy text sent to the model
+HEADER_LIMIT = 2500    # the schedule header (policy number, insured persons, sum insured) is always kept
+UNIT_LIMIT = 1200      # one piece of text sent to the model: a clause, or a slice of a long one
+GROUP_DEPTH = 5        # for each term group, the top-N ranked pieces count as "relevant"
+TERM_GROUPS = {        # what each group of terms is looking for (BM25 queries over the clause index)
+    "sum insured": "sum insured basic cover schedule policy year limit rupees",
+    "room rent": "room rent accommodation boarding per day ceiling percent of the sum insured icu",
+    "pre/post hospitalisation": "pre-hospitalisation post-hospitalisation days before admission after discharge preceding following",
+    "claim procedure": "claim procedure submit lodge within days of discharge reimbursement documents required",
+    "kyc": "kyc identity proof address proof documents claim exceeding above",
+    "exclusions": "non-payable not payable non-admissible excluded consumables exclusions annexure list of items",
+}
+
+
+def _units(text: str, clauses: list[Clause]) -> tuple[str, list[tuple[int, str]]]:
+    """Split a policy into (schedule header, [(position, piece)]) using the clause parser.
+    A clause longer than UNIT_LIMIT is cut at sentence ends so a quote is rarely split."""
+    first = re.search(r"(?m)^\s*\d+\.\d+\s", text)
+    header = text[: min(first.start() if first else HEADER_LIMIT, HEADER_LIMIT)].strip()
+    body = [(f"{c.section}: {c.text}" if c.cid.startswith("Annex") else c.text) for c in clauses]
+    if len(clauses) < 3:   # no numbered clauses: fall back to paragraph windows
+        body = [p.strip() for p in re.split(r"\n\s*\n|\n(?=[A-Z0-9][^\n]{0,60}\n)", text[len(header):]) if p.strip()]
+    out: list[tuple[int, str]] = []
+    for piece in body:
+        while len(piece) > UNIT_LIMIT:
+            cut = piece.rfind(". ", 0, UNIT_LIMIT)
+            cut = cut + 1 if cut > UNIT_LIMIT // 3 else UNIT_LIMIT
+            out.append((len(out), piece[:cut].strip())); piece = piece[cut:].strip()
+        if piece:
+            out.append((len(out), piece))
+    return header, out
+
+
+def select_text(text: str, clauses: list[Clause], limit: int | None = None) -> tuple[str, bool]:
+    """Pick at most ~`limit` characters of the policy to send to the model: the schedule header,
+    then the pieces BM25 ranks most relevant to each term group, taken round-robin so no group
+    starves. Returns (text, truncated); truncated is True only if a piece that ranked as relevant
+    to some term had to be left out. Verification always runs against the FULL text."""
+    limit = PROMPT_LIMIT if limit is None else limit
+    if len(text) <= limit:
+        return text, False
+    from rank_bm25 import BM25Okapi
+    from .policy import PolicyIndex
+    header, units = _units(text, clauses)
+    if not units:
+        return text[:limit], True
+    bm25 = BM25Okapi([PolicyIndex._tok(u) for _, u in units])
+    ranked = []
+    for q in TERM_GROUPS.values():
+        s = bm25.get_scores(PolicyIndex._tok(q))
+        ranked.append([i for i in sorted(range(len(units)), key=lambda i: -s[i]) if s[i] > 0])
+    chosen, used = set(), len(header)
+    for depth in range(max(len(r) for r in ranked)):
+        progressed = False
+        for r in ranked:
+            if depth < len(r) and r[depth] not in chosen and used + len(units[r[depth]][1]) + 1 <= limit:
+                chosen.add(r[depth]); used += len(units[r[depth]][1]) + 1; progressed = True
+        if not progressed and used >= limit - 200:
+            break
+    relevant = {i for r in ranked for i in r[:GROUP_DEPTH]}
+    picked = "\n".join(units[i][1] for i in sorted(chosen))
+    return (header + "\n" + picked).strip(), bool(relevant - chosen)
+
+
 def _norm(s: str) -> str:
     s = s.replace("\u2019", "'").replace("\u2018", "'").replace("\u201c", '"').replace("\u201d", '"')
     return re.sub(r"\s+", " ", s).strip().lower()
@@ -78,12 +142,15 @@ def _cache_path(text: str) -> Path:
     return CACHE_DIR / (hashlib.sha1(text.encode()).hexdigest()[:16] + ".json")
 
 
-def propose(text: str, chat: Callable[[str], str], use_cache: bool = True) -> tuple[dict, bool]:
+def propose(text: str, chat: Callable[[str], str], use_cache: bool = True,
+            prompt_text: str | None = None) -> tuple[dict, bool]:
     """Ask the model for terms. Returns (raw dict, served_from_cache). A successful live
-    answer is saved, so the same policy can be shown later without a network."""
+    answer is saved, so the same policy can be shown later without a network.
+    prompt_text is the (possibly shortened) policy text shown to the model; the cache is
+    keyed by the FULL text."""
     p = _cache_path(text)
     try:
-        raw = chat(PROMPT.format(text=text[:14000]))
+        raw = chat(PROMPT.format(text=prompt_text if prompt_text is not None else text[:PROMPT_LIMIT]))
         raw = raw[raw.find("{"): raw.rfind("}") + 1]
         data = json.loads(raw)
         if use_cache:
@@ -227,8 +294,10 @@ def merge(ai: PolicyFacts, rules: PolicyFacts, hold: set[str] = frozenset()) -> 
     return ai
 
 
-def _finish(data, text, clauses, pages, rules):
-    facts, report = verify(data, text, clauses, pages)
+def _finish(data, text, clauses, pages, rules, truncated=False):
+    facts, report = verify(data, text, clauses, pages)   # always against the FULL policy text
+    for r in report:
+        r["truncated"] = truncated   # True: the model did not see every relevant clause
     hold = {r["field"] for r in report if r["status"] in ("needs_review", "rejected")} - \
            {r["field"] for r in report if r["status"] == "verified"}
     return merge(facts, rules, hold), report
@@ -241,14 +310,15 @@ def read_policy(text: str, clauses: list[Clause], chat: Callable[[str], str] | N
     rules = extract_facts(text, clauses)
     if not use_ai:
         return rules, [], "rules"
+    shown, truncated = select_text(text, clauses)
     if chat is None:
         try:   # no live model: reuse a saved run if this exact policy was read before
             data, _ = propose(text, lambda _p: (_ for _ in ()).throw(RuntimeError("offline")))
         except Exception:
             return rules, [], "rules"
-        return (*_finish(data, text, clauses, pages, rules), "ai-cached")
+        return (*_finish(data, text, clauses, pages, rules, truncated), "ai-cached")
     try:
-        data, cached = propose(text, chat)
+        data, cached = propose(text, chat, prompt_text=shown)
     except Exception:
         return read_policy(text, clauses, None, pages)
-    return (*_finish(data, text, clauses, pages, rules), "ai-cached" if cached else "ai")
+    return (*_finish(data, text, clauses, pages, rules, truncated), "ai-cached" if cached else "ai")
