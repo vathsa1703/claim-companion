@@ -144,6 +144,25 @@ def test_ai_switch_off_uses_rules_only():
     assert mode == "rules" and report == [] and facts.room_rent_pct is None
 
 
+def _score(scenario, facts):
+    from claim_companion.checks import readiness
+    docs = [parse_document(p.name, p.read_bytes()) for p in sorted((ROOT / scenario).iterdir())]
+    return readiness(run_checks(docs, facts, "Ramesh Kumar"))
+
+
+def test_demo_scores_are_locked():
+    """The numbers shown in the demo and README: Secure Care Plus 62 (AI on) / 82 (AI off); Health Shield fixed 92."""
+    clauses = parse_clauses(B)
+    ai_facts, _, _ = ai_policy.read_policy(B, clauses, fake(GOOD), PAGES)
+    off_facts, _, _ = ai_policy.read_policy(B, clauses, fake(GOOD), use_ai=False)
+    assert _score("with_issues", ai_facts) == 62
+    assert _score("with_issues", off_facts) == 82
+    with pdfplumber.open(ROOT / "policy" / "sample_health_shield_policy.pdf") as pdf:
+        shield = "\n".join(p.extract_text() for p in pdf.pages)
+    s_facts = extract_facts(shield, parse_clauses(shield))
+    assert _score("fixed", s_facts) == 92
+
+
 def test_verifier_stress_test_lets_no_wrong_value_through():
     import importlib.util
     spec = importlib.util.spec_from_file_location("ev", Path(__file__).resolve().parents[1] / "scripts" / "eval_ai_policy.py")

@@ -2,6 +2,8 @@
 others and with the policy. Each finding carries its evidence and the clause it rests on.
 All checks are plain Python rules, so the numbers are reproducible."""
 from __future__ import annotations
+import difflib
+import re
 from dataclasses import dataclass
 from datetime import timedelta
 from .documents import Document
@@ -45,8 +47,45 @@ class Finding:
     amount: int | None = None
 
 
+NAME_TITLES = {"mr", "mrs", "ms", "miss", "shri", "sri", "smt", "shrimati", "dr", "master", "mx"}
+
+
 def _norm(name: str | None) -> str:
-    return " ".join((name or "").lower().split())
+    """Normalise a person's name: lowercase, drop titles (Mr/Mrs/Shri/Smt/Dr...), punctuation, extra spaces."""
+    words = re.sub(r"[^a-z0-9]+", " ", (name or "").lower()).split()
+    return " ".join(w for w in words if w not in NAME_TITLES)
+
+
+def _initials_consistent(a: list[str], b: list[str]) -> bool:
+    """True if the shorter name is the longer one with some words reduced to initials
+    ("r kumar" vs "ramesh kumar"), keeping the same order and the same surname."""
+    short, long_ = (a, b) if len(a) <= len(b) else (b, a)
+    if not short or short[-1] != long_[-1] or len(short) < 2 and len(long_) > 1:
+        return False
+    i = 0
+    for w in short[:-1]:
+        while i < len(long_) - 1 and not (w == long_[i] or (len(w) == 1 and long_[i].startswith(w))
+                                          or (len(long_[i]) == 1 and w.startswith(long_[i]))):
+            i += 1
+        if i >= len(long_) - 1:
+            return False
+        i += 1
+    return any(len(w) == 1 for w in a + b) or len(a) != len(b)
+
+
+def name_match(a: str | None, b: str | None) -> str:
+    """'exact' (same after normalising), 'close' (initials or a small spelling difference,
+    difflib ratio >= 0.85) or 'different'."""
+    na, nb = _norm(a), _norm(b)
+    if not na or not nb:
+        return "different"
+    if na == nb:
+        return "exact"
+    if _initials_consistent(na.split(), nb.split()):
+        return "close"
+    if difflib.SequenceMatcher(None, na, nb).ratio() >= 0.85:
+        return "close"
+    return "different"
 
 
 def run_checks(docs: list[Document], facts: PolicyFacts, patient: str) -> list[Finding]:
@@ -65,15 +104,23 @@ def run_checks(docs: list[Document], facts: PolicyFacts, patient: str) -> list[F
 
     # 2. patient name across documents and against the policy
     names = {d.name: d.patient for d in docs if d.patient}
-    bad = [n for n, p in names.items() if _norm(p) != _norm(patient)]
+    kinds = {n: name_match(p, patient) for n, p in names.items()}
+    bad = [n for n, k in kinds.items() if k == "different"]
+    close = [n for n, k in kinds.items() if k == "close"]
     if bad:
         out.append(Finding("blocker", "Patient name mismatch",
                            f"Name differs from '{patient}' in: {', '.join(bad)}.", "; ".join(bad),
                            fix="Ask the hospital or pharmacy to correct the name on the document."))
-    else:
+    if close:
+        out.append(Finding("warning", "Check patient name",
+                           f"The name on {len(close)} document(s) is spelled slightly differently from '{patient}'.",
+                           "; ".join(f"{n}: '{names[n]}' vs '{patient}'" for n in close),
+                           fix="Insurers match names closely. If this is the same person, consider asking for a corrected "
+                               "document or attach an ID proof."))
+    if not bad and not close:
         out.append(Finding("ok", "Patient name matches", f"'{patient}' appears consistently on {len(names)} documents.",
                            ", ".join(names)))
-    if facts.insured_persons and _norm(patient) not in {_norm(p) for p in facts.insured_persons}:
+    if facts.insured_persons and not any(name_match(patient, p) != "different" for p in facts.insured_persons):
         out.append(Finding("blocker", "Patient is not an insured person on this policy",
                            f"Insured persons: {', '.join(facts.insured_persons)}.", "Policy schedule", "Schedule"))
 
