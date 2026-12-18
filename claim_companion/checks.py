@@ -33,6 +33,19 @@ def doc_type_for(req: str) -> str | None:
     return None
 
 
+def _whole_word(item: str) -> re.Pattern:
+    """Match a non-payable item as whole words, allowing a plural: 'gloves' also matches 'glove'."""
+    base = item.strip().lower()
+    base = base[:-1] if base.endswith("s") else base
+    return re.compile(r"\b" + re.escape(base) + r"(?:s|es)?\b", re.I)
+
+
+def _is_room_item(desc: str, amount: int, room: dict) -> bool:
+    """Is this bill line the room line (same amount, and the descriptions share a word)?"""
+    words = lambda s: set(re.findall(r"[a-z]{3,}", (s or "").lower()))   # noqa: E731
+    return amount == room["amount"] and (desc == room.get("description") or bool(words(desc) & words(room.get("description"))))
+
+
 PENALTY = {"blocker": 15, "warning": 5, "info": 3, "ok": 0}
 
 
@@ -148,30 +161,28 @@ def run_checks(docs: list[Document], facts: PolicyFacts, patient: str) -> list[F
             out.append(Finding("ok", "Bill total adds up", f"Line items sum to Rs {s:,}.", bill.name))
 
     # 5. room rent vs policy limit (proportionate deduction)
-    if bill and facts.room_rent_limit:
-        for desc, amt in bill.items:
-            if "room rent" in desc.lower():
-                days = None
-                import re
-                if (m := re.search(r"(\d+)\s*days?\s*@\s*([\d,]+)", desc)):
-                    days, per_day = int(m.group(1)), int(m.group(2).replace(",", ""))
-                else:
-                    per_day = amt
-                if per_day > facts.room_rent_limit:
-                    ratio = facts.room_rent_limit / per_day
-                    assoc = sum(a for d_, a in bill.items if not any(x in d_.lower() for x in ("room rent", "medicines", "consumables")))
-                    est = int(assoc * (1 - ratio)) + (amt - facts.room_rent_limit * (days or 1))
-                    out.append(Finding("warning", "Room rent above policy limit",
-                                       f"Rs {per_day:,}/day vs limit Rs {facts.room_rent_limit:,}/day "
-                                       f"({facts.room_rent_pct:g}% of sum insured). Related charges may be paid "
-                                       f"proportionately (about {ratio:.0%}); a possible deduction of roughly Rs {est:,}.",
-                                       bill.name, facts.cite.get("room_rent"), amount=est,
-                                       fix="Nothing to fix; know this before you submit so the deduction is not a surprise."))
+    # The room line comes from the document reader: the verified AI reading when available,
+    # otherwise the plain pattern matcher. Either way it is {description, days, rate, amount}.
+    room = bill.room_line if bill else None
+    if bill and facts.room_rent_limit and room:
+        amt, days, rate = room["amount"], room.get("days"), room.get("rate")
+        per_day = rate or (round(amt / days) if days else amt)   # no days or rate on the line: treat it as one day
+        if per_day > facts.room_rent_limit:
+            ratio = facts.room_rent_limit / per_day
+            assoc = sum(a for d_, a in bill.items
+                        if not _is_room_item(d_, a, room) and not any(x in d_.lower() for x in ("medicines", "consumables")))
+            est = int(assoc * (1 - ratio)) + (amt - facts.room_rent_limit * (days or 1))
+            out.append(Finding("warning", "Room rent above policy limit",
+                               f"Rs {per_day:,}/day vs limit Rs {facts.room_rent_limit:,}/day "
+                               f"({facts.room_rent_pct:g}% of sum insured). Related charges may be paid "
+                               f"proportionately (about {ratio:.0%}); a possible deduction of roughly Rs {est:,}.",
+                               bill.name, facts.cite.get("room_rent"), amount=est,
+                               fix="Nothing to fix; know this before you submit so the deduction is not a surprise."))
 
-    # 6. non-payable consumables
+    # 6. non-payable consumables (whole words only: "cotton" must not match "cottonwood")
     if bill and facts.non_payable:
         for desc, amt in bill.items:
-            hits = [x for x in facts.non_payable if x.rstrip("s") in desc.lower()]
+            hits = [x for x in facts.non_payable if _whole_word(x).search(desc)]
             if hits:
                 out.append(Finding("info", "Non-payable items on the bill",
                                    f"'{desc}' (Rs {amt:,}) matches excluded items: {', '.join(hits)}.",

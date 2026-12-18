@@ -34,6 +34,24 @@ class Document:
     total: int | None = None
     items: list[tuple[str, int]] = field(default_factory=list)
     readable: bool = True
+    room_line: dict | None = None      # {"description", "days", "rate", "amount", "quote"}; days/rate may be None
+    evidence: list[dict] = field(default_factory=list)   # AI reading report rows (see ai_document.py)
+    ai_mode: str = "rules"             # "ai", "ai-cached" or "rules"
+
+
+ROOM_LINE = re.compile(r"(?i)\b(?:room|bed|ward|accommodation)\b.*\b(?:rent|charges?|tariff|stay)\b|^\s*room\b")
+
+
+def parse_room_line(items: list[tuple[str, int]]) -> dict | None:
+    """Find the room / bed charge among bill items and, when the line says so, its days and daily rate
+    ("4 days @ 6,000", "3 nights x Rs 5,500"). Plain pattern matching; no model involved."""
+    for desc, amt in items:
+        if ROOM_LINE.search(desc):
+            d = re.search(r"(\d+)\s*(?:days?|nights?)", desc, re.I)
+            r = re.search(r"(?:@|\bx\b|×|\*|\bat\b)\s*(?:rs\.?\s*)?([\d,]+)", desc, re.I)
+            return {"description": desc, "days": int(d.group(1)) if d else None,
+                    "rate": _amount(r.group(1)) if r else None, "amount": amt, "quote": desc}
+    return None
 
 
 def read_bytes(name: str, data: bytes) -> tuple[str, str]:
@@ -103,4 +121,5 @@ def parse_document(name: str, data: bytes) -> Document:
             d.items.append((desc, amt))
     if d.total is None and (m := re.search(r"Amount:\s*Rs\.?\s*([\d,]+)", text)):
         d.total = _amount(m.group(1))
+    d.room_line = parse_room_line(d.items)
     return d

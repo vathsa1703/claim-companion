@@ -1,0 +1,33 @@
+{
+ "doc_type": {
+  "value": "pharmacy_bill",
+  "quote": "SRI MEDICALS (FICTIONAL)"
+ },
+ "patient_name": {
+  "value": "[NAME_1]",
+  "quote": "Patient Name: [NAME_1]"
+ },
+ "date": {
+  "value": "18/12/2026",
+  "quote": "Date: 18/12/2026"
+ },
+ "admission_date": null,
+ "discharge_date": null,
+ "total": {
+  "value": 2140,
+  "quote": "Total Rs 2,140"
+ },
+ "line_items": [
+  {
+   "description": "Amoxiclav 625 mg x 10",
+   "amount": 1240,
+   "quote": "Amoxiclav 625 mg x 10 Rs 1,240"
+  },
+  {
+   "description": "Pantoprazole 40 mg x 10",
+   "amount": 900,
+   "quote": "Pantoprazole 40 mg x 10 Rs 900"
+  }
+ ],
+ "room_line": null
+}

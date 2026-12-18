@@ -1,0 +1,22 @@
+{
+ "doc_type": {
+  "value": "payment_receipt",
+  "quote": "PAYMENT RECEIPT"
+ },
+ "patient_name": {
+  "value": "[NAME_1]",
+  "quote": "Patient Name: [NAME_1]"
+ },
+ "date": {
+  "value": "12/12/2026",
+  "quote": "Date: 12/12/2026"
+ },
+ "admission_date": null,
+ "discharge_date": null,
+ "total": {
+  "value": 57250,
+  "quote": "Amount: Rs 57,250"
+ },
+ "line_items": [],
+ "room_line": null
+}

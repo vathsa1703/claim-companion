@@ -1,0 +1,60 @@
+{
+ "doc_type": {
+  "value": "other",
+  "quote": "CITY CARE HOSPITAL (FICTIONAL) - FINAL BILL"
+ },
+ "patient_name": {
+  "value": "[NAME_1]",
+  "quote": "Patient Name: [NAME_1]"
+ },
+ "date": {
+  "value": null,
+  "quote": null
+ },
+ "admission_date": {
+  "value": "08/12/2026",
+  "quote": "Date of Admission: 08/12/2026"
+ },
+ "discharge_date": {
+  "value": "12/12/2026",
+  "quote": "Date of Discharge: 12/12/2026"
+ },
+ "total": {
+  "value": 57250,
+  "quote": "Total 57,250"
+ },
+ "line_items": [
+  {
+   "description": "Surgeon Fee",
+   "amount": 15000,
+   "quote": "Surgeon Fee 15,000"
+  },
+  {
+   "description": "Operation Theatre Charges",
+   "amount": 8000,
+   "quote": "Operation Theatre Charges 8,000"
+  },
+  {
+   "description": "Medicines (in-patient)",
+   "amount": 4250,
+   "quote": "Medicines (in-patient) 4,250"
+  },
+  {
+   "description": "Consumables - gloves, syringes, masks",
+   "amount": 3200,
+   "quote": "Consumables - gloves, syringes, masks 3,200"
+  },
+  {
+   "description": "Laboratory Tests",
+   "amount": 2800,
+   "quote": "Laboratory Tests 2,800"
+  }
+ ],
+ "room_line": {
+  "description": "Room Rent (4 days @ 6,000)",
+  "days": 4,
+  "rate": 6000,
+  "amount": 24000,
+  "quote": "Room Rent (4 days @ 6,000) 24,000"
+ }
+}

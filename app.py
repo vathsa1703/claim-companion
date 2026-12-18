@@ -10,7 +10,7 @@ from claim_companion.policy import load_policy
 from claim_companion.documents import parse_document
 from claim_companion.checks import run_checks, readiness
 from claim_companion.trigger import SAMPLE_PAYMENTS, detect
-from claim_companion import explain, packet, ai_policy
+from claim_companion import explain, packet, ai_policy, ai_document
 import hashlib
 import html
 
@@ -85,21 +85,23 @@ st.markdown('<span class="note">Paid in cash or by card? Upload a photo of the b
 # Sidebar: the AI switch --------------------------------------------------------
 with st.sidebar:
     st.markdown("### AI reading")
-    use_ai = st.toggle("AI reads the policy", value=True,
-                       help="Off = only the fixed rule-based reader, which understands one wording.")
-    st.caption("The AI proposes each term with an exact quote. Code checks the quote is in the policy, "
-               "the number is in the quote and no clause disagrees. Only checked terms are used.")
+    use_ai = st.toggle("AI reading", value=True,
+                       help="Controls both the policy and your documents. Off = only the fixed rule-based readers, "
+                            "which understand one wording and one bill layout.")
+    st.caption("The AI proposes each value with an exact quote from the policy or document. Code checks the quote is "
+               "really there, the number is in the quote, the dates exist and the bill adds up. Only checked values are used.")
     st.caption("Live AI: " + ("connected (GROQ_API_KEY found)" if explain.available() else
                               "no key, so saved AI runs are used where available"))
     with st.expander("What is sent to the AI"):
         st.markdown(
-            "- Only the **text of the policy** (the most relevant clauses) and your **question**.\n"
+            "- Only the **text** of the policy (the most relevant clauses), of each document you upload, and your **question**. "
+            "Switch **AI reading** off and nothing is sent.\n"
             "- Before sending, **names, policy numbers, phone numbers, e-mail addresses and ID numbers are replaced** "
             "with placeholders like `[NAME_1]` or `[POLICY_NO]`. They are put back on this device, so the checks still "
             "run on your real documents.\n"
             "- Amounts, dates and day counts are sent, because the AI needs them to read the policy.\n"
             "- The mapping from placeholder to real value is kept in memory for that one request. It is never saved or sent.\n"
-            "- Documents you upload are not stored by this app.")
+            "- Documents you upload are not stored by this app. A saved AI run keeps only the masked answer, never your name.")
 
 # 2 ---------------------------------------------------------------------------
 step(2, "Who is the patient?")
@@ -201,9 +203,18 @@ scenario = st.radio("Sample claim", ["with_issues", "fixed"], horizontal=True,
 ups = st.file_uploader("Or upload your own bills, summary, prescriptions (PDF or photo)",
                        type=["pdf", "png", "jpg", "jpeg"], accept_multiple_files=True)
 files = [(u.name, u.read()) for u in ups] if ups else [(p.name, p.read_bytes()) for p in sorted((ROOT / scenario).iterdir())]
-docs = [parse_document(n, b) for n, b in files]
-for d in docs:  # LLM fallback only where the rules found nothing (needs GROQ_API_KEY)
-    if d.patient is None and explain.available():
+
+
+@st.cache_data(show_spinner="AI is reading your documents…")
+def load_docs(files, use_ai, live, patient_name, insured):
+    """Regex reader first, then the AI reading verified by code (ai_document.py). Cached per file set and switch."""
+    chat = (lambda prompt: explain._chat([{"role": "user", "content": prompt}], 2500)) if live else None
+    return [ai_document.read_document(parse_document(n, b), chat, use_ai, names=[patient_name, *insured]) for n, b in files]
+
+
+docs = load_docs(tuple(files), use_ai, explain.available(), patient, tuple(facts.insured_persons))
+for d in docs:  # last-resort LLM name/date fallback, only where neither reader found a patient
+    if use_ai and d.patient is None and explain.available():
         got = explain.extract_fields(d.text, names=[patient])
         d.patient = got.get("patient_name")
         for k in ("date", "admission_date", "discharge_date"):
@@ -216,13 +227,42 @@ st.dataframe([{"File": d.name, "Detected as": d.doc_type.replace("_", " ").title
                "Patient": d.patient or "-", "Total": f"₹{inr(d.total)}" if d.total else "-"} for d in docs],
              hide_index=True, use_container_width=True)
 
+DOC_LABEL = {"doc_type": "Document type", "patient_name": "Patient name", "date": "Document date",
+             "admission_date": "Admission date", "discharge_date": "Discharge date", "total": "Total",
+             "room_line": "Room charge line"}
+for d in docs:
+    if not d.evidence:
+        continue
+    cnt = {k: sum(r["status"] == k for r in d.evidence) for k in CHIP}
+    with st.expander(f"How the AI read this document · {d.name}: {cnt['verified']} verified · {cnt['needs_review']} to review · "
+                     f"{cnt['rejected']} rejected · {cnt['not_found']} not found"):
+        st.caption("🤖 Recorded AI run." if d.ai_mode == "ai-cached" else "🤖 AI read this document live.")
+        st.caption("Each value is used only if its quote is in the document and the numbers check out. "
+                   "Where the AI had no verified value, the plain pattern reader filled the gap.")
+        order = {"needs_review": 0, "rejected": 1, "verified": 2, "not_found": 3}
+        for r in sorted(d.evidence, key=lambda r: order[r["status"]]):
+            v = r["value"]
+            if v is not None and r["field"] == "total":
+                v = f"₹{inr(v)}"
+            elif isinstance(v, list):
+                v = ", ".join(map(str, v))
+            quote = f'<div class="q">“{html.escape(r["quote"])}”</div>' if r.get("quote") and r["status"] != "not_found" else ""
+            reason = f'<div class="r">{html.escape(r["reason"])}</div>' if r.get("reason") else ""
+            label = html.escape(DOC_LABEL.get(r["field"], r["field"]))
+            st.markdown(f'<div class="ev"><div class="h"><span>{label}: <span class="v">{html.escape("-" if v is None else str(v))}</span></span>'
+                        f'<span class="chip {r["status"]}">{CHIP[r["status"]]}</span></div>{quote}{reason}</div>', unsafe_allow_html=True)
+if use_ai and docs and not any(d.evidence for d in docs):
+    st.markdown('<span class="note">⚠️ AI unavailable and no saved run for these documents, so only the pattern reader ran.</span>',
+                unsafe_allow_html=True)
+
 # 5 ---------------------------------------------------------------------------
 step(5, "Claim readiness")
 findings = run_checks(docs, facts, patient)
 score = readiness(findings)
 other = "fixed" if scenario == "with_issues" else "with_issues"
 if not ups:
-    other_docs = [parse_document(p.name, p.read_bytes()) for p in sorted((ROOT / other).iterdir())]
+    other_docs = load_docs(tuple((p.name, p.read_bytes()) for p in sorted((ROOT / other).iterdir())),
+                           use_ai, explain.available(), patient, tuple(facts.insured_persons))
     other_score = readiness(run_checks(other_docs, facts, patient))
 else:
     other_score = None

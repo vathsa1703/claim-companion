@@ -1,0 +1,19 @@
+{
+ "doc_type": {
+  "value": "investigation_report",
+  "quote": "CITY CARE DIAGNOSTICS (FICTIONAL) - INVESTIGATION REPORT"
+ },
+ "patient_name": {
+  "value": "[NAME_1]",
+  "quote": "Patient Name: [NAME_1]"
+ },
+ "date": {
+  "value": "08/12/2026",
+  "quote": "Date: 08/12/2026"
+ },
+ "admission_date": null,
+ "discharge_date": null,
+ "total": null,
+ "line_items": [],
+ "room_line": null
+}

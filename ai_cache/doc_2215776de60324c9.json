@@ -1,0 +1,22 @@
+{
+ "doc_type": {
+  "value": "discharge_summary",
+  "quote": "CITY CARE HOSPITAL (FICTIONAL) - DISCHARGE SUMMARY"
+ },
+ "patient_name": {
+  "value": "[NAME_1]",
+  "quote": "Patient Name: [NAME_1]"
+ },
+ "date": null,
+ "admission_date": {
+  "value": "08/12/2026",
+  "quote": "Date of Admission: 08/12/2026"
+ },
+ "discharge_date": {
+  "value": "12/12/2026",
+  "quote": "Date of Discharge: 12/12/2026"
+ },
+ "total": null,
+ "line_items": [],
+ "room_line": null
+}
