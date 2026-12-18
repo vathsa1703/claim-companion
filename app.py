@@ -8,7 +8,7 @@ import pdfplumber
 import streamlit as st
 from claim_companion.policy import load_policy
 from claim_companion.documents import parse_document
-from claim_companion.checks import run_checks, readiness
+from claim_companion.checks import run_checks, readiness, checklist, checklist_text
 from claim_companion.trigger import SAMPLE_PAYMENTS, detect
 from claim_companion import explain, packet, ai_policy, ai_document
 import hashlib
@@ -68,7 +68,7 @@ def step(n, title):
 
 st.title("🩺 Claim Companion")
 st.markdown('<div class="tag">Paid a hospital or pharmacy bill? See what your insurance covers, and get your claim ready.<br>'
-            '<span class="note">Prototype · fictional sample data · readiness is not an approval probability · the insurer decides every claim</span></div>',
+            '<span class="note">Prototype · fictional sample data · the readiness checklist is not a prediction of approval · the insurer decides every claim</span></div>',
             unsafe_allow_html=True)
 
 # 1 ---------------------------------------------------------------------------
@@ -275,9 +275,10 @@ if use_ai and unread:
         st.rerun()
 
 # 5 ---------------------------------------------------------------------------
-step(5, "Claim readiness")
+step(5, "Claim readiness checklist")
 findings = run_checks(docs, facts, patient)
 score = readiness(findings)
+passed, ran = checklist(findings)
 other = "fixed" if scenario == "with_issues" else "with_issues"
 if not ups:
     other_docs = load_docs(tuple((p.name, p.read_bytes()) for p in sorted((ROOT / other).iterdir())),
@@ -287,15 +288,17 @@ else:
     other_score = None
 col = "#d93025" if score < 70 else ("#f29900" if score < 90 else "#188038")
 a, b = st.columns([1, 1.4])
-a.markdown(f'<div class="ring" style="background:conic-gradient({col} {score*3.6}deg,#eee 0)"><div><b>{score}</b>'
-           f'<small>out of 100</small></div></div>', unsafe_allow_html=True)
+a.markdown(f'<div class="ring" style="background:conic-gradient({col} {360 * passed / max(ran, 1):.0f}deg,#eee 0)"><div><b>{passed}/{ran}</b>'
+           f'<small>checks passed</small></div></div>', unsafe_allow_html=True)
+b.markdown(f"**{checklist_text(findings)}**")
+b.markdown(f'<span class="note">Score {score}/100 (secondary)</span>', unsafe_allow_html=True)
 blockers = sum(f.severity == "blocker" for f in findings)
 eligible = sum(f.amount or 0 for f in findings if f.title.startswith("Pharmacy bill may be claimable"))
 b.metric("Must fix before sending", blockers)
 b.metric("Potentially eligible extra found", f"₹{inr(eligible)}")
 if other_score is not None and scenario == "fixed":
-    b.metric("Readiness change after fixes", f"{score}", delta=score - other_score)
-st.markdown('<span class="note">Readiness measures how complete and consistent your documents are. It is not a prediction of approval.</span>',
+    b.metric("Score change after fixes", f"{score}/100", delta=score - other_score)
+st.markdown('<span class="note">The checklist shows how complete and consistent your documents are. It is not a prediction of approval. Checks that need a missing term or document are not counted.</span>',
             unsafe_allow_html=True)
 order = ["blocker", "warning", "info", "ok"]
 label = {"blocker": "Fix before sending", "warning": "Check", "info": "Expect", "ok": "Looks good"}

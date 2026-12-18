@@ -7,6 +7,7 @@ from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.lib.units import mm
 from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+from .checks import checklist_text
 
 SEV = {"blocker": "Fix before sending", "warning": "Check", "info": "Expect", "ok": "OK"}
 
@@ -18,7 +19,8 @@ def build(patient: str, facts, docs, findings, score: int) -> bytes:
     doc = SimpleDocTemplate(buf, pagesize=A4, leftMargin=16 * mm, rightMargin=16 * mm, topMargin=14 * mm, bottomMargin=14 * mm)
     s = [Paragraph("Claim preparation packet", st["Title"]),
          Paragraph(f"Patient: <b>{patient}</b> &nbsp; Policy: <b>{facts.policy_number or '-'}</b> &nbsp; "
-                   f"Prepared: {date.today():%d %b %Y} &nbsp; Readiness: <b>{score}/100</b>", small),
+                   f"Prepared: {date.today():%d %b %Y}", small),
+         Paragraph(f"<b>{checklist_text(findings)}</b> &nbsp; (score {score}/100; not a prediction of approval)", small),
          Paragraph("This packet helps you prepare a claim. It is not a claim decision: the insurer alone assesses "
                    "and settles claims. Review everything before you send it.", small), Spacer(1, 6)]
 

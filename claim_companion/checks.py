@@ -115,6 +115,9 @@ def run_checks(docs: list[Document], facts: PolicyFacts, patient: str) -> list[F
             out.append(Finding("blocker", "Unreadable document", f"{d.name} could not be read reliably.",
                                d.name, fix="Retake the photo in good light, flat, with all edges visible."))
 
+    if docs and all(d.readable for d in docs):
+        out.append(Finding("ok", "All documents are readable", f"{len(docs)} documents read.", "Uploaded set"))
+
     # 2. patient name across documents and against the policy
     names = {d.name: d.patient for d in docs if d.patient}
     kinds = {n: name_match(p, patient) for n, p in names.items()}
@@ -130,12 +133,15 @@ def run_checks(docs: list[Document], facts: PolicyFacts, patient: str) -> list[F
                            "; ".join(f"{n}: '{names[n]}' vs '{patient}'" for n in close),
                            fix="Insurers match names closely. If this is the same person, consider asking for a corrected "
                                "document or attach an ID proof."))
-    if not bad and not close:
+    if names and not bad and not close:
         out.append(Finding("ok", "Patient name matches", f"'{patient}' appears consistently on {len(names)} documents.",
                            ", ".join(names)))
     if facts.insured_persons and not any(name_match(patient, p) != "different" for p in facts.insured_persons):
         out.append(Finding("blocker", "Patient is not an insured person on this policy",
                            f"Insured persons: {', '.join(facts.insured_persons)}.", "Policy schedule", "Schedule"))
+    elif facts.insured_persons:
+        out.append(Finding("ok", "Patient is insured on this policy", f"'{patient}' is on the policy schedule.",
+                           "Policy schedule", "Schedule"))
 
     # 3. admission and discharge dates: bill vs discharge summary
     if bill and summ:
@@ -153,7 +159,7 @@ def run_checks(docs: list[Document], facts: PolicyFacts, patient: str) -> list[F
     # 4. bill arithmetic
     if bill and bill.total and bill.items:
         s = sum(a for _, a in bill.items)
-        if s != bill.total:
+        if abs(s - bill.total) > 1:   # bills round to the rupee
             out.append(Finding("warning", "Bill total does not add up",
                                f"Line items sum to Rs {s:,} but total says Rs {bill.total:,}.", bill.name,
                                fix="Ask for a corrected itemised bill."))
@@ -178,9 +184,13 @@ def run_checks(docs: list[Document], facts: PolicyFacts, patient: str) -> list[F
                                f"proportionately (about {ratio:.0%}); a possible deduction of roughly Rs {est:,}.",
                                bill.name, facts.cite.get("room_rent"), amount=est,
                                fix="Nothing to fix; know this before you submit so the deduction is not a surprise."))
+        else:
+            out.append(Finding("ok", "Room rent within policy limit", f"Rs {per_day:,}/day vs limit Rs {facts.room_rent_limit:,}/day.",
+                               bill.name, facts.cite.get("room_rent")))
 
     # 6. non-payable consumables (whole words only: "cotton" must not match "cottonwood")
-    if bill and facts.non_payable:
+    if bill and bill.items and facts.non_payable:
+        before = len(out)
         for desc, amt in bill.items:
             hits = [x for x in facts.non_payable if _whole_word(x).search(desc)]
             if hits:
@@ -188,6 +198,9 @@ def run_checks(docs: list[Document], facts: PolicyFacts, patient: str) -> list[F
                                    f"'{desc}' (Rs {amt:,}) matches excluded items: {', '.join(hits)}.",
                                    bill.name, facts.cite.get("non_payable"), amount=amt,
                                    fix="Expect this amount to be deducted."))
+        if len(out) == before:
+            out.append(Finding("ok", "No excluded items on the bill", "No line matches the policy's non-payable list.",
+                               bill.name, facts.cite.get("non_payable")))
 
     # 7. post-hospitalisation pharmacy bills inside the window -> potentially claimable
     discharge = (summ and summ.dates.get("discharge")) or (bill and bill.dates.get("discharge"))
@@ -208,23 +221,47 @@ def run_checks(docs: list[Document], facts: PolicyFacts, patient: str) -> list[F
                                    "Post-hospitalisation medicines must be prescribed by the treating doctor.",
                                    ph.name, facts.cite.get("post_days"),
                                    fix="Upload the doctor's prescription for these medicines."))
+            else:
+                out.append(Finding("ok", "Prescription provided for pharmacy bill", "A prescription is in the uploaded set.",
+                                   ph.name, facts.cite.get("post_days")))
 
     # 8. required documents
-    present = set(by_type)
+    present, missing = set(by_type), False
+    rx_reported = any(f.title.startswith("Prescription missing") for f in out)   # already a finding: do not count it twice
     for req in facts.required_docs:
         t = doc_type_for(req)
         if t == "claim_form" or t is None:
             continue
-        if t not in present and not (t == "prescription" and any(f.title.startswith("Prescription missing") for f in out)):
+        if t not in present and not (t == "prescription" and rx_reported):
+            missing = True
             out.append(Finding("blocker", "Required document missing", f"Policy asks for: {req}.",
                                "Uploaded set", facts.cite.get("required_docs"), fix=f"Upload: {req}."))
 
+    if facts.required_docs and not missing:
+        out.append(Finding("ok", "Other required documents provided" if rx_reported else "Required documents provided",
+                           ("Apart from the prescription, every" if rx_reported else "Every") + " document the policy asks for is in the set "
+                           "(you add the signed claim form yourself).", "Uploaded set", facts.cite.get("required_docs")))
+
     # 9. KYC threshold
-    if bill and bill.total and facts.kyc_above and bill.total > facts.kyc_above:
+    if bill and bill.total and facts.kyc_above and bill.total <= facts.kyc_above:
+        out.append(Finding("ok", "KYC not needed for this amount", f"Claim is not above Rs {facts.kyc_above:,}.",
+                           bill.name, facts.cite.get("kyc")))
+    elif bill and bill.total and facts.kyc_above:
         out.append(Finding("warning", "KYC needed", f"Claim above Rs {facts.kyc_above:,} needs proposer KYC.",
                            bill.name, facts.cite.get("kyc"), fix="Keep ID proof ready."))
     return out
 
 
+def checklist(findings: list[Finding]) -> tuple[int, int]:
+    """(checks passed, checks that ran). A check that could not run (a policy term or document
+    is missing) is in neither number. This is what the user sees first."""
+    return sum(f.severity == "ok" for f in findings), len(findings)
+
+
+def checklist_text(findings: list[Finding]) -> str:
+    return "Claim readiness checklist: {} of {} checks passed".format(*checklist(findings))
+
+
 def readiness(findings: list[Finding]) -> int:
+    """Secondary score out of 100. The weights are our own judgement, not fitted to real claim outcomes."""
     return max(0, 100 - sum(PENALTY[f.severity] for f in findings))

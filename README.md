@@ -16,7 +16,7 @@ Prototype for the Paytm Build for India AI Hackathon (Theme 4: Insurance). Team 
    Only verified terms reach the claim checks. The app shows each term's clause, PDF page and quote so anyone can check it. `policy.py` still splits clauses, runs BM25 retrieval for questions, and keeps a rule-based reader that understands only the first sample's wording; this reader is used when the AI switch is off.
 3. **Document reading** (`documents.py`): digital PDFs via pdfplumber; photos and scans via Tesseract OCR. Classifies each document and extracts patient name, dates, totals and bill line items.
 4. **Cross-document checks** (`checks.py`): name consistency, admission/discharge dates across bill and summary, bill arithmetic, room rent vs policy limit with proportionate-deduction estimate, non-payable consumables, post-discharge pharmacy bills inside the covered window, missing prescriptions, required documents, KYC threshold. Every finding has evidence and a clause reference.
-5. **Readiness score** (not an approval probability) and a **claim packet PDF** (`packet.py`).
+5. **Claim readiness checklist: N of M checks passed**, with a secondary score out of 100 (not a prediction of approval), and a **claim packet PDF** (`packet.py`).
 6. **Optional AI explanations** (`explain.py`): with `GROQ_API_KEY` set, an LLM rephrases only the retrieved clauses in English, Hindi or Kannada, citing clause numbers. Without a key it quotes the clause.
 
 **The AI proposes, the rules verify.** The model reads the policy; every number it reports must be found, word for word, in the policy before it is used. All arithmetic (room-rent caps, deductions, dates) runs in Python.
@@ -39,8 +39,8 @@ streamlit run app.py
 ```
 
 ## Demo scenario
-- "As first uploaded": discharge date mismatch, no prescription for post-discharge medicines, room rent above the limit, consumables on the bill. Readiness 62/100.
-- "After fixing": corrected discharge summary and the prescription added. Readiness 92/100; the pharmacy bill (₹2,140) is flagged as potentially claimable under clause 3.4.
+- "As first uploaded": discharge date mismatch, no prescription for post-discharge medicines, room rent above the limit, consumables on the bill. Claim readiness checklist: 8 of 12 checks passed (score 62/100).
+- "After fixing": corrected discharge summary and the prescription added. Claim readiness checklist: 10 of 12 checks passed (score 92/100); the pharmacy bill (₹2,140) is flagged as potentially claimable under clause 3.4.
 
 ## Not built yet
 Real Paytm or insurer integrations, family accounts, voice, and the rejection-letter decoder.
