@@ -1,0 +1,19 @@
+{
+ "doc_type": {
+  "value": "prescription",
+  "quote": "Prescription"
+ },
+ "patient_name": {
+  "value": "[NAME_1]",
+  "quote": "Patient Name: [NAME_1]"
+ },
+ "date": {
+  "value": "12/12/2026",
+  "quote": "Date: 12/12/2026"
+ },
+ "admission_date": null,
+ "discharge_date": null,
+ "total": null,
+ "line_items": null,
+ "room_line": null
+}

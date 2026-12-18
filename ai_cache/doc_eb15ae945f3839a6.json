@@ -1,0 +1,44 @@
+{
+ "doc_type": {
+  "value": "pharmacy_bill",
+  "quote": "GREEN CROSS CHEMISTS"
+ },
+ "patient_name": {
+  "value": "[NAME_1]",
+  "quote": "Pt. Name : [NAME_1]"
+ },
+ "date": {
+  "value": null,
+  "quote": null
+ },
+ "admission_date": {
+  "value": null,
+  "quote": null
+ },
+ "discharge_date": {
+  "value": null,
+  "quote": null
+ },
+ "total": {
+  "value": 675,
+  "quote": "Net Amt 675.00"
+ },
+ "line_items": [
+  {
+   "description": "Cefixime 200 mg Tab",
+   "amount": 480,
+   "quote": "Cefixime 200 mg Tab 10 480.00"
+  },
+  {
+   "description": "Paracetamol 650 mg Tab",
+   "amount": 60,
+   "quote": "Paracetamol 650 mg Tab 15 60.00"
+  },
+  {
+   "description": "Pantoprazole 40 mg Tab",
+   "amount": 135,
+   "quote": "Pantoprazole 40 mg Tab 10 135.00"
+  }
+ ],
+ "room_line": null
+}

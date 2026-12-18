@@ -1,0 +1,55 @@
+{
+ "doc_type": {
+  "value": "hospital_bill",
+  "quote": "IPD Bill of Supply"
+ },
+ "patient_name": {
+  "value": "Mr. [NAME_1]",
+  "quote": "Pt. Name : Mr. [NAME_1] Age/Sex : 54/M"
+ },
+ "date": {
+  "value": "12/12/2026",
+  "quote": "Inv. No : LV-4471 Inv. Dt : 12-Dec-26"
+ },
+ "admission_date": {
+  "value": "08/12/2026",
+  "quote": "DOA/DOD : 08-Dec-26 / 12-Dec-26 Consultant : Dr. S. Iyer"
+ },
+ "discharge_date": {
+  "value": "12/12/2026",
+  "quote": "DOA/DOD : 08-Dec-26 / 12-Dec-26 Consultant : Dr. S. Iyer"
+ },
+ "total": {
+  "value": 53100,
+  "quote": "Net Payable 53,100.00"
+ },
+ "line_items": [
+  {
+   "description": "Surgeon Professional Fees",
+   "amount": 18000,
+   "quote": "2 Surgeon Professional Fees 1 18,000.00 18,000.00"
+  },
+  {
+   "description": "OT Charges",
+   "amount": 9500,
+   "quote": "3 OT Charges 1 9,500.00 9,500.00"
+  },
+  {
+   "description": "Pathology",
+   "amount": 2700,
+   "quote": "4 Pathology 3 900.00 2,700.00"
+  },
+  {
+   "description": "Gloves and Syringes",
+   "amount": 900,
+   "quote": "5 Gloves and Syringes 12 75.00 900.00"
+  }
+ ],
+ "room_line": {
+  "description": "Pvt Ward - Bed Charges (per day)",
+  "days": 4,
+  "rate": 5500,
+  "amount": 22000,
+  "quote": "1 Pvt Ward - Bed Charges (per day) 4 5,500.00 22,000.00"
+ }
+}

@@ -17,6 +17,6 @@
   "quote": "Date of Discharge: 11/12/2026"
  },
  "total": null,
- "line_items": null,
+ "line_items": [],
  "room_line": null
 }

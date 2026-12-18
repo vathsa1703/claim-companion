@@ -1,16 +1,13 @@
 {
  "doc_type": {
-  "value": "other",
+  "value": "hospital_bill",
   "quote": "CITY CARE HOSPITAL (FICTIONAL) - FINAL BILL"
  },
  "patient_name": {
   "value": "[NAME_1]",
   "quote": "Patient Name: [NAME_1]"
  },
- "date": {
-  "value": null,
-  "quote": null
- },
+ "date": null,
  "admission_date": {
   "value": "08/12/2026",
   "quote": "Date of Admission: 08/12/2026"
@@ -51,7 +48,7 @@
   }
  ],
  "room_line": {
-  "description": "Room Rent (4 days @ 6,000)",
+  "description": "Room Rent",
   "days": 4,
   "rate": 6000,
   "amount": 24000,

@@ -188,7 +188,22 @@ if report:
 q = st.text_input("Ask your policy", "Are pharmacy bills after discharge covered?")
 lang = st.radio("Answer in", ["English", "Hindi", "Kannada"], horizontal=True)
 hits = index.search(q)
-text, used = explain.answer(q, [h[0] for h in hits], lang, names=[patient, *facts.insured_persons])
+
+
+@st.cache_data(show_spinner="Asking the AI…")
+def ask(question, cids, _clauses, language, names, policy_key, live):
+    """Cached, so a click elsewhere on the page does not spend another model request. A failed call is not cached."""
+    text, used = explain.answer(question, _clauses, language, names=names)
+    if live and _clauses and not used:
+        raise RuntimeError(text)
+    return text, used
+
+
+try:
+    text, used = ask(q, tuple(h[0].cid for h in hits), [h[0] for h in hits], lang, (patient, *facts.insured_persons),
+                     hashlib.sha1(pol_bytes).hexdigest(), explain.available())
+except RuntimeError as e:
+    text, used = str(e), False
 st.success(text)
 for cl, _ in hits[:2]:
     st.markdown(f'<div class="clause"><b>[{cl.cid}] {cl.section}</b> · {cl.text}</div>', unsafe_allow_html=True)
@@ -208,7 +223,7 @@ files = [(u.name, u.read()) for u in ups] if ups else [(p.name, p.read_bytes()) 
 @st.cache_data(show_spinner="AI is reading your documents…")
 def load_docs(files, use_ai, live, patient_name, insured):
     """Regex reader first, then the AI reading verified by code (ai_document.py). Cached per file set and switch."""
-    chat = (lambda prompt: explain._chat([{"role": "user", "content": prompt}], 2500)) if live else None
+    chat = (lambda prompt: explain._chat([{"role": "user", "content": prompt}], 1800)) if live else None
     return [ai_document.read_document(parse_document(n, b), chat, use_ai, names=[patient_name, *insured]) for n, b in files]
 
 
@@ -251,9 +266,13 @@ for d in docs:
             label = html.escape(DOC_LABEL.get(r["field"], r["field"]))
             st.markdown(f'<div class="ev"><div class="h"><span>{label}: <span class="v">{html.escape("-" if v is None else str(v))}</span></span>'
                         f'<span class="chip {r["status"]}">{CHIP[r["status"]]}</span></div>{quote}{reason}</div>', unsafe_allow_html=True)
-if use_ai and docs and not any(d.evidence for d in docs):
-    st.markdown('<span class="note">⚠️ AI unavailable and no saved run for these documents, so only the pattern reader ran.</span>',
-                unsafe_allow_html=True)
+unread = [d.name for d in docs if d.readable and not d.evidence]
+if use_ai and unread:
+    st.warning("AI reading was not available (no key, no network or a rate limit) and there is no saved run for: "
+               + ", ".join(unread) + ". Only the pattern reader ran on these.")
+    if explain.available() and st.button("Try the AI reading again"):
+        load_docs.clear()
+        st.rerun()
 
 # 5 ---------------------------------------------------------------------------
 step(5, "Claim readiness")

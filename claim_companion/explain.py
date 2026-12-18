@@ -4,6 +4,8 @@ The LLM never decides coverage and is told to answer only from the given clauses
 from __future__ import annotations
 import json
 import os
+import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -35,6 +37,16 @@ def available() -> bool:
     return bool(os.getenv("GROQ_API_KEY"))
 
 
+RETRIES, MAX_WAIT = 4, 20   # per-minute rate limit: wait as long as the server asks, up to 20 s each time
+
+
+def _retry_after(e) -> float:
+    try:
+        return float(e.headers.get("retry-after")) + 0.5
+    except (AttributeError, TypeError, ValueError):
+        return 5.0
+
+
 def _chat(messages, max_tokens=300):
     body = {"model": MODEL, "temperature": 0.1, "max_tokens": max_tokens, "messages": messages}
     req = urllib.request.Request("https://api.groq.com/openai/v1/chat/completions",
@@ -43,8 +55,15 @@ def _chat(messages, max_tokens=300):
                                           "Content-Type": "application/json",
                                           # Groq's Cloudflare blocks the default Python-urllib UA (error 1010)
                                           "User-Agent": "claim-companion/1.0"})
-    with urllib.request.urlopen(req, timeout=20) as r:
-        return json.load(r)["choices"][0]["message"]["content"].strip()
+    for attempt in range(RETRIES + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=20) as r:
+                return json.load(r)["choices"][0]["message"]["content"].strip()
+        except urllib.error.HTTPError as e:
+            wait = _retry_after(e)
+            if e.code != 429 or attempt == RETRIES or wait > MAX_WAIT:   # a long wait means the daily limit: give up now
+                raise
+            time.sleep(wait)
 
 
 def chat_safe(messages, redactor, max_tokens=300) -> str:

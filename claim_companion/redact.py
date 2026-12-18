@@ -19,18 +19,24 @@ TITLES = {"mr", "mrs", "ms", "miss", "shri", "sri", "smt", "shrimati", "dr", "ma
 _RESERVED = {"name", "policy", "phone", "email", "id", "the", "and", "for", "person", "persons"}
 
 LABELLED_NAMES = re.compile(
-    r"(?im)^[ \t]*(?:insured persons?|insured members?|insured|policy ?holder|proposer|patient name|patient|pt\.? name|"
+    r"(?im)(?:^|(?<=[ \t]))[ \t]*(?:insured persons?|insured members?|insured|policy ?holder|proposer|patient name|patient|pt\.? name|"
     r"member name|name of (?:the )?(?:insured|patient|policy ?holder|proposer))[ \t]*:[ \t]*(.+)$")
 LABELLED_POLICY_NO = re.compile(r"(?i)policy\s*(?:no\.?|number|num)\s*[:#-]?\s*([A-Z0-9][A-Z0-9\-/]{4,})")
 EMAIL = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}")
 PAN = re.compile(r"\b[A-Z]{5}\d{4}[A-Z]\b")
 AADHAAR = re.compile(r"(?<!\d)\d{4}[ -]\d{4}[ -]\d{4}(?!\d)")
 PHONE = re.compile(r"(?<![\d-])(?:\+?91[ -]?|0)?[6-9]\d{4}[ -]?\d{5}(?!\d)")
-LONG_DIGITS = re.compile(r"(?<![\d,.])\d{8,}(?![\d,])")
+LONG_DIGITS = re.compile(r"(?<![\dA-Za-z,.])\d{8,}(?![\d,])")
 ALNUM_ID = re.compile(r"\b(?=[A-Z0-9\-/]*\d)(?=[A-Z0-9\-/]*[A-Z])[A-Z0-9][A-Z0-9\-/]{7,}\b")
 
 
+# labels that often follow a name on the same line of a real bill ("Pt. Name : R Kumar  Age/Sex : 54/M")
+NEXT_LABEL = re.compile(r"(?i)\b(?:age|sex|gender|uhid|mrn|ipd?|opd|reg|bill|invoice|inv|date|dt|doa|dod|ward|bed|room|"
+                        r"phone|ph|mobile|mob|contact|address|policy|tpa|doctor|consultant|no)\b")
+
+
 def _clean_name(s: str) -> str:
+    s = NEXT_LABEL.split(s, maxsplit=1)[0]
     words = re.sub(r"[^A-Za-z .'\-]", " ", s).replace(".", " ").split()
     return " ".join(w for w in words if w.lower() not in TITLES)
 

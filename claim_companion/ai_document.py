@@ -32,7 +32,7 @@ from . import ai_policy
 from .documents import Document, DOC_TYPES, parse_room_line
 from .redact import Redactor
 
-PROMPT_VERSION = "doc-v1"
+PROMPT_VERSION = "doc-v3"   # part of the cache key: change it whenever PROMPT changes
 TEXT_LIMIT = 8000
 FUZZY = 0.9          # OCR text: a quote matches if it is at least this similar to some part of the text
 TYPES = ["hospital_bill", "discharge_summary", "prescription", "pharmacy_bill", "investigation_report", "payment_receipt"]
@@ -46,6 +46,7 @@ TYPE_WORDS = {
     "investigation_report": DOC_TYPES["investigation_report"] + ["report", "test", "pathology", "radiology", "laboratory", "diagnostic"],
     "payment_receipt": DOC_TYPES["payment_receipt"] + ["receipt", "amount paid", "paid"],
 }
+DEDUCTION = re.compile(r"(?i)\b(?:discount|concession|rebate|waiver|less)\b")   # lines that reduce the bill
 ROLE_WORDS = {"admission_date": ("admi", "doa", "adm."), "discharge_date": ("disch", "dod")}
 
 PROMPT = """You read ONE medical claim document and extract its fields. Return ONLY a JSON object.
@@ -56,12 +57,14 @@ Amounts are whole rupees as integers. Dates are dd/mm/yyyy.
 
 Keys:
 - doc_type: {"value": one of hospital_bill, discharge_summary, prescription, pharmacy_bill, investigation_report, payment_receipt, other, "quote": the title or a heading line}
+    hospital_bill = any hospital charge bill or invoice (final, IPD, in-patient, bill of supply); pharmacy_bill = a medicine shop's bill;
+    payment_receipt = proof that money was paid, without itemised charges; other = none of these
 - patient_name: {"value": "...", "quote": "..."}
 - date: {"value": "dd/mm/yyyy", "quote": "..."}   (the bill, receipt or report date; not admission or discharge)
 - admission_date: {"value": "dd/mm/yyyy", "quote": "..."}
 - discharge_date: {"value": "dd/mm/yyyy", "quote": "..."}
 - total: {"value": integer, "quote": "..."}   (the final total or amount paid)
-- line_items: [{"description": "...", "amount": integer, "quote": "..."}]   (one entry per charged line; the amount is that line's own amount; NOT totals or subtotals)
+- line_items: [{"description": "...", "amount": integer, "quote": "..."}]   (one entry per charged line; the amount is that line's own amount; include a discount or concession line with the amount as printed; NOT totals or subtotals)
 - room_line: {"description": "...", "days": integer or null, "rate": integer rupees per day or null, "amount": integer, "quote": "..."} or null   (the room / bed / ward charge)
 
 DOCUMENT TEXT:
@@ -228,6 +231,14 @@ def verify_document(data: dict, text: str, source: str = "pdf") -> tuple[dict, l
         fields["dates"][key] = d
         row(name, "verified", it)
 
+    # a combined "DOA/DOD" line supports either role, so the order is the only guard against a swap
+    a, b = fields["dates"].get("admission"), fields["dates"].get("discharge")
+    if a and b and a > b:
+        for r in rows:
+            if r["field"] in ROLE_WORDS:
+                r.update(status="needs_review", used=False, reason="admission is after discharge; the two dates may be swapped")
+        del fields["dates"]["admission"], fields["dates"]["discharge"]
+
     # line items
     seen_pairs, good_items = set(), []
     raw_items = data.get("line_items")
@@ -254,7 +265,8 @@ def verify_document(data: dict, text: str, source: str = "pdf") -> tuple[dict, l
         dwords = [w for w in re.findall(r"[a-z]{3,}", desc.lower())]
         if dwords and sum(w in _nt(it["quote"]) for w in dwords) * 2 < len(dwords):
             row(label, "needs_review", shown, reason="the description does not match the quoted line"); continue
-        good_items.append((desc, amt))
+        # the model reports the printed amount; the sign is decided here
+        good_items.append((desc, -amt if DEDUCTION.search(desc) else amt))
         row(label, "verified", shown)
     fields["items"] = good_items
 

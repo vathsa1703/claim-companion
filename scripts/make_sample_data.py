@@ -4,12 +4,18 @@ Everything here is invented: the insurer, policy, hospital, pharmacy and patient
 Two scenarios are produced:
   sample_data/with_issues/  - discharge date mismatch, no post-discharge prescription
   sample_data/fixed/        - the same claim after the user fixes both problems
+and, to test reading of layouts the app was not written for:
+  sample_data/realistic/    - two bills in other layouts and a blurred, tilted photo
+
+    python scripts/make_sample_data.py               # everything
+    python scripts/make_sample_data.py --realistic   # only sample_data/realistic/
 """
 from pathlib import Path
 from reportlab.lib.pagesizes import A4
 from reportlab.pdfgen import canvas
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import random
+import sys
 
 ROOT = Path(__file__).resolve().parents[1] / "sample_data"
 
@@ -165,16 +171,23 @@ def receipt_lines():
     ]
 
 
+def font(size, bold=False):
+    """DejaVu on Linux, Arial on Windows or macOS, else Pillow's built-in font at the same size."""
+    for name in (("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "arialbd.ttf", "Arial Bold.ttf") if bold else
+                 ("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", "arial.ttf", "Arial.ttf")):
+        try:
+            return ImageFont.truetype(name, size)
+        except OSError:
+            continue
+    return ImageFont.load_default(size)
+
+
 def pharmacy_png(path):
     """A slightly noisy 'photo' of a pharmacy bill, to exercise OCR."""
     W, H = 1100, 900
     img = Image.new("RGB", (W, H), (248, 246, 238))
     d = ImageDraw.Draw(img)
-    try:
-        f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 34)
-        fb = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 40)
-    except OSError:
-        f = fb = ImageFont.load_default()
+    f, fb = font(34), font(40, bold=True)
     lines = [
         ("SRI MEDICALS (FICTIONAL)", fb),
         ("Pharmacy Bill No: SM-5521", f),
@@ -193,7 +206,75 @@ def pharmacy_png(path):
     img.save(path)
 
 
+def table_bill(path, title, sub, info, header, rows, widths, totals):
+    """A bill drawn as a ruled table, the way hospital billing software prints it."""
+    from reportlab.lib import colors
+    from reportlab.lib.styles import getSampleStyleSheet
+    from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+    path.parent.mkdir(parents=True, exist_ok=True)
+    st = getSampleStyleSheet()
+    head = Table(info, colWidths=[260, 240])
+    head.setStyle(TableStyle([("FONTSIZE", (0, 0), (-1, -1), 9), ("BOX", (0, 0), (-1, -1), 0.5, colors.grey)]))
+    body = Table([header, *rows, *totals], colWidths=widths)
+    body.setStyle(TableStyle([("GRID", (0, 0), (-1, -1), 0.4, colors.grey), ("FONTSIZE", (0, 0), (-1, -1), 9),
+                              ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#e8e8e8")),
+                              ("ALIGN", (2, 0), (-1, -1), "RIGHT")]))
+    SimpleDocTemplate(str(path), pagesize=A4).build(
+        [Paragraph(title, st["Title"]), Paragraph(sub, st["BodyText"]), Spacer(1, 8), head, Spacer(1, 10), body])
+
+
+def chemist_photo(path):
+    """A blurred, tilted, unevenly lit phone photo of a pharmacy bill."""
+    W, H = 1200, 1000
+    img = Image.new("RGB", (W, H), (240, 236, 224))
+    d = ImageDraw.Draw(img)
+    f, fb = font(32), font(40, bold=True)
+    d.text((300, 50), "GREEN CROSS CHEMISTS", fill=(40, 40, 45), font=fb)
+    d.text((300, 105), "(fictional) Retail Drug Store", fill=(60, 60, 65), font=f)
+    d.text((70, 190), "Pt. Name : R. Kumar", fill=(45, 45, 50), font=f)
+    d.text((760, 190), "Dt : 20-Dec-26", fill=(45, 45, 50), font=f)
+    rows = [("Item", "Qty", "Amt (Rs.)"), ("Cefixime 200 mg Tab", "10", "480.00"), ("Paracetamol 650 mg Tab", "15", "60.00"),
+            ("Pantoprazole 40 mg Tab", "10", "135.00"), ("Net Amt", "", "675.00")]
+    for i, (a, b, c) in enumerate(rows):
+        y = 290 + i * 85
+        for x, t in ((70, a), (680, b), (900, c)):
+            d.text((x, y), t, fill=(45, 45, 50), font=f)
+        d.line((60, y + 58, 1120, y + 58), fill=(150, 150, 150), width=2)
+    shade = Image.linear_gradient("L").resize((W, H)).point(lambda v: 255 - v // 5)      # darker towards the bottom
+    img = Image.composite(img, Image.new("RGB", (W, H), (90, 85, 80)), shade)
+    img = img.rotate(2.0, resample=Image.BICUBIC, expand=True, fillcolor=(120, 112, 100)).filter(ImageFilter.GaussianBlur(1.4))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    img.save(path)
+
+
+def realistic():
+    base = ROOT / "realistic"
+    table_bill(base / "lakeview_ipd_bill.pdf", "LAKEVIEW MULTISPECIALITY (FICTIONAL)", "IPD Bill of Supply",
+               [["Pt. Name : Mr. Ramesh Kumar", "Age/Sex : 54/M"], ["Inv. No : LV-4471", "Inv. Dt : 12-Dec-26"],
+                ["DOA/DOD : 08-Dec-26 / 12-Dec-26", "Consultant : Dr. S. Iyer"]],
+               ["Sr", "Particulars", "Qty", "Rate", "Amt (Rs.)"],
+               [["1", "Pvt Ward - Bed Charges (per day)", "4", "5,500.00", "22,000.00"],
+                ["2", "Surgeon Professional Fees", "1", "18,000.00", "18,000.00"],
+                ["3", "OT Charges", "1", "9,500.00", "9,500.00"],
+                ["4", "Pathology", "3", "900.00", "2,700.00"],
+                ["5", "Gloves and Syringes", "12", "75.00", "900.00"]],
+               [30, 220, 50, 90, 100], [["", "Net Payable", "", "", "53,100.00"]])
+    table_bill(base / "sunrise_hospital_invoice.pdf", "Sunrise Hospital (fictional)", "TAX INVOICE / IN-PATIENT",
+               [["Patient : RAMESH KUMAR", "UHID : SRH20264471"], ["Admitted On : 08.12.2026", "Discharged On : 12.12.2026"],
+                ["Invoice Date : 12 Dec 2026", "Mode : UPI"]],
+               ["Code", "Service", "Units", "Amt (Rs.)"],
+               [["RM01", "Room Tariff - Deluxe, 4 days x 7,000", "4", "28,000"], ["SG11", "Appendectomy Package", "1", "26,000"],
+                ["PH02", "Ward Pharmacy", "1", "3,850"], ["LB07", "Ultrasound Abdomen", "1", "1,650"]],
+               [50, 260, 60, 110], [["", "Less: Discount", "", "1,500"], ["", "Amount Due", "", "58,000"]])
+    chemist_photo(base / "chemist_bill_photo.png")
+
+
 def main():
+    if "--realistic" in sys.argv:
+        realistic()
+        print("Sample data written to", ROOT / "realistic")
+        return
+    realistic()
     pdf(ROOT / "policy" / "sample_health_shield_policy.pdf", POLICY_TEXT.splitlines(), size=9.5)
     pdf(ROOT / "policy" / "secure_care_plus_policy.pdf", POLICY_B_TEXT.splitlines(), size=9.5)
     for scen, discharge, with_rx in (("with_issues", "11/12/2026", False), ("fixed", "12/12/2026", True)):
