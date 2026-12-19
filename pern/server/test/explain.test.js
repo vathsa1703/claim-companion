@@ -5,7 +5,7 @@ vi.mock("node:timers/promises", () => {
   const setTimeout = async (ms) => void sleeps.push(ms / 1000);
   return { setTimeout, default: { setTimeout } };
 });
-import { answer, available, groqChat } from "../src/engine/explain.js";
+import { answer, available, cooldown, groqChat } from "../src/engine/explain.js";
 
 const ok = (content) => () => Response.json({ choices: [{ message: { content } }] });
 const fail = (status, retryAfter) => () => new Response("", { status, headers: retryAfter ? { "retry-after": retryAfter } : {} });
@@ -22,6 +22,8 @@ function replay(...outcomes) {
 }
 
 beforeEach(() => {
+  cooldown.reset();
+  cooldown.useClock(() => Date.now());
   sleeps.length = 0;
   vi.stubEnv("GROQ_API_KEY", "test-key");
   vi.stubEnv("GROQ_MODEL", "");
@@ -49,14 +51,22 @@ describe("groqChat", () => {
     expect(calls).toHaveLength(1);
   });
 
-  it("waits as long as the server asks, then succeeds", async () => {
-    const calls = replay(fail(429, "2"), fail(429, "7"), fail(429), ok("hello"));
+  it("waits once, for a short wait the server asks for, then succeeds", async () => {
+    const calls = replay(fail(429, "2"), ok("hello"));
     expect(await groqChat([])).toBe("hello");
-    expect(calls).toHaveLength(4);
-    expect(sleeps).toEqual([2.5, 7.5, 5]);   // 5 s when the server names no time
+    expect(calls).toHaveLength(2);
+    expect(sleeps).toEqual([2.5]);
   });
 
-  it.each([["a long wait (daily limit)", fail(429, "3600"), "429"], ["a wait just over the limit", fail(429, "20"), "429"], ["401", fail(401), "401"], ["404", fail(404), "404"],
+  it("waits 5 s when the server names no time, and never a negative time", async () => {
+    replay(fail(429), ok("a"));
+    await groqChat([]);
+    replay(fail(429, "-30"), ok("b"));
+    await groqChat([]);
+    expect(sleeps).toEqual([5, 0.5]);
+  });
+
+  it.each([["a long wait (daily limit)", fail(429, "3600"), "429"], ["a wait just over the limit", fail(429, "6"), "429"], ["401", fail(401), "401"], ["404", fail(404), "404"],
     ["500 with retry-after", fail(500, "1"), "500"], ["a network error", down, "fetch failed"]])(
     "gives up at once on %s", async (_, outcome, message) => {
       const calls = replay(outcome);
@@ -65,11 +75,33 @@ describe("groqChat", () => {
       expect(sleeps).toEqual([]);
     });
 
-  it("gives up after four retries", async () => {
+  it("gives up after one retry", async () => {
     const calls = replay(fail(429, "1"));
     await expect(groqChat([])).rejects.toThrow("429");
-    expect(calls).toHaveLength(5);
-    expect(sleeps).toEqual([1.5, 1.5, 1.5, 1.5]);
+    expect(calls).toHaveLength(2);
+    expect(sleeps).toEqual([1.5]);
+  });
+
+  it("pauses for a minute after a real failure, so the next screen does not wait again", async () => {
+    let now = 1_000_000;
+    cooldown.useClock(() => now);
+    const calls = replay(down);
+    await expect(groqChat([])).rejects.toThrow("fetch failed");
+    await expect(groqChat([])).rejects.toThrow("paused");
+    expect(calls).toHaveLength(1);                       // the second call never touched the network
+    now += 61_000;
+    replay(ok("back"));
+    expect(await groqChat([])).toBe("back");
+  });
+
+  it("does not pause after a wrong key or model (401, 403, 404), and a success clears the pause", async () => {
+    const calls = replay(fail(401));
+    await expect(groqChat([])).rejects.toThrow("401");
+    await expect(groqChat([])).rejects.toThrow("401");
+    expect(calls).toHaveLength(2);
+    replay(fail(500));
+    await expect(groqChat([])).rejects.toThrow("500");
+    await expect(groqChat([])).rejects.toThrow("paused");
   });
 });
 

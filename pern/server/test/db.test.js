@@ -27,7 +27,7 @@ describe.skipIf(!db)("database (needs PostgreSQL)", () => {
       await a.pool.query("DROP SCHEMA IF EXISTS db_test_race CASCADE");
       await a.pool.query("CREATE SCHEMA db_test_race");
       const applied = (await Promise.all([a.migrate(), b.migrate()])).flat();
-      expect(applied).toEqual(["001_ai_runs.sql", "002_claims.sql"]);
+      expect(applied).toEqual(["001_ai_runs.sql", "002_claims.sql", "003_recorded_runs.sql"]);
     } finally {
       await a.pool.query("DROP SCHEMA IF EXISTS db_test_race CASCADE");
       await Promise.all([a.close(), b.close()]);
@@ -91,8 +91,13 @@ describe.skipIf(!db)("database (needs PostgreSQL)", () => {
     expect(rows).toHaveLength(2);
     expect(rows[0].key).toMatch(/^policy:page \d+\nend$/);
 
+    const recorded = await db.aiRuns.get(rows[0].key);
     await db.aiRuns.set(rows[0].key, "policy", { newer: true });
+    expect(await db.aiRuns.get(rows[0].key)).toEqual(recorded);      // a live answer never overwrites a recorded one
     expect((await seed({ db, engine })).added).toBe(0);
-    expect(await db.aiRuns.get(rows[0].key)).toEqual({ newer: true }); // a newer live answer is kept
+
+    await db.pool.query("UPDATE ai_runs SET answer = '{}' WHERE key = $1", [rows[0].key]);   // damaged some other way
+    expect((await seed({ db, engine })).added).toBe(1);               // the seed puts it back
+    expect(await db.aiRuns.get(rows[0].key)).toEqual(recorded);
   });
 });

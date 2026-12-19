@@ -50,6 +50,7 @@ for (const k of Object.keys(STATES)) STATES[k] = STATES[k].map((p) => pyRegex(p,
 
 const CITE_KEY = { room_rent_pct: "room_rent", kyc_above: "kyc", submit_within_days: "submit_within" };
 const LISTS = ["required_docs", "non_payable", "insured_persons"];
+const FILLER = new Set(["the", "and", "for", "per", "any", "all", "insured", "person", "persons", "member", "members", "policy", "holder", "room", "item", "items", "name", "none", "nil"]);
 const FIELDS = ["policy_number", "insured_persons", ...Object.keys(SCALARS), "required_docs", "non_payable"];
 
 const buildPrompt = (policyText) => `You read a health insurance policy wording and extract the terms a claim checker needs.
@@ -225,7 +226,13 @@ export function verify(data, text, clauses, pages = null) {
     if (LISTS.includes(field)) {
       if (!Array.isArray(proposed)) { row("rejected", "expected a list"); continue; }
       const entries = proposed.map((v) => pyStr(v));
-      const isReal = (v) => norm(v) !== "" && inPolicy(v);
+      // A list entry must be a real item: whole words (so "Ram" is not found inside "Ramesh"), at least 3 characters, and not a
+      // filler word such as "the" or the label "insured" (these used to pass because they occur somewhere in the policy).
+      const isReal = (v) => {
+        const n = norm(v);
+        if (n.length < 3 || FILLER.has(n) || !inPolicy(v)) return false;
+        return new RegExp(`(?<![\\p{L}\\p{N}])${RegExp.escape(n)}(?![\\p{L}\\p{N}])`, "u").test(ntext);
+      };
       const good = entries.filter(isReal).map(strip), bad = entries.filter((v) => !isReal(v));
       if (good.length) {
         facts[field] = field === "insured_persons" ? good : good.map((v) => v.toLowerCase());
@@ -323,15 +330,25 @@ export async function readPolicy({ text, clauses, pages = null, chat = null, cac
   const masked = redactor.redact(shown);   // also before using a saved run: this is what fills the placeholder map
   const key = policyCacheKey(text);
 
-  let mode = "ai";
-  let answer = chat ? await askModel(chat, masked) : null;
+  // An answer is only worth using, or saving, if something in it verifies. A reply such as {} or an error object is not.
+  const build = (answer) => {
+    try {
+      const [facts, report] = finish(redactor.restoreObj(answer), text, clauses, pages, rules, truncated);
+      return { facts, report, verified: report.filter((row) => row.status === "verified").length };
+    } catch {
+      return null;
+    }
+  };
+  const live = chat ? await askModel(chat, masked) : null;
+  const liveReading = live && build(live);
   // A broken cache must not lose a good answer, or stop the rules from working.
-  if (answer) await cache?.set(key, "policy", answer).catch(() => {});
-  else {
-    mode = "ai-cached";
-    answer = await cache?.get(key).catch(() => null);
+  const saved = await cache?.get(key).catch(() => null);
+  const savedReading = saved && build(saved);
+
+  if (liveReading?.verified && (!savedReading || liveReading.verified >= savedReading.verified)) {
+    await cache?.set(key, "policy", live).catch(() => {});
+    return { facts: liveReading.facts, report: liveReading.report, mode: "ai" };
   }
-  if (!answer) return rulesOnly;
-  const [facts, report] = finish(redactor.restoreObj(answer), text, clauses, pages, rules, truncated);
-  return { facts, report, mode };
+  if (savedReading) return { facts: savedReading.facts, report: savedReading.report, mode: "ai-cached" };
+  return rulesOnly;
 }

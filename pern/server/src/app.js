@@ -85,6 +85,14 @@ export function createApp({ db, engine, chat = null, clientDir = CLIENT }) {
     res.type("application/pdf").attachment("claim_packet.pdf").send(pdf);
   });
 
+  api.post("/claims/:id/room", async (req, res) => {
+    const body = req.body ?? {};
+    const pick = (value) => (value === undefined || value === null || value === "" ? undefined : Number(value));
+    const out = UUID.test(req.params.id) ? await claims.simulate(req.params.id, { rate: pick(body.rate), days: pick(body.days) }) : null;
+    if (!out) throw new UserError(404, CLAIM_NOT_FOUND);
+    res.json(out);
+  });
+
   api.post("/ask", async (req, res) => {
     const body = req.body ?? {};
     const question = typeof body.question === "string" ? body.question.trim() : "";

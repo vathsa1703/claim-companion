@@ -152,3 +152,36 @@ describe("readPolicy", () => {
     expect(report.every((row) => row.truncated)).toBe(true);
   });
 });
+
+describe("a bad live answer", () => {
+  const key = policyCacheKey(SECURE.text);
+  const goodAnswer = runs.get("policy/secure_care_plus_policy.pdf");
+
+  it("never replaces the saved answer, and the saved one is used (Secure Care Plus keeps its reading)", async () => {
+    for (const bad of ["{}", '{"error": {"message": "rate limit"}}', '{"sum_insured": {"value": 5, "quote": "not in the policy"}}']) {
+      const cache = memoryCache([[key, { answer: goodAnswer }]]);
+      const got = await read({ chat: async () => bad, cache });
+      expect(got.mode).toBe("ai-cached");
+      expect(got.report.filter((r) => r.status === "verified").length).toBeGreaterThan(5);
+      expect(cache.saved.get(key).answer).toEqual(goodAnswer);
+    }
+  });
+  it("is not saved, and the rules are used, when there is no saved answer either", async () => {
+    const cache = memoryCache();
+    const got = await read({ chat: async () => "{}", cache });
+    expect(got.mode).toBe("rules");
+    expect(cache.saved.size).toBe(0);
+  });
+  it("a good live answer is used and saved", async () => {
+    const cache = memoryCache();
+    const got = await read({ chat: async () => JSON.stringify(goodAnswer), cache });
+    expect(got.mode).toBe("ai");
+    expect(cache.saved.get(key).answer).toEqual(goodAnswer);
+  });
+  it("deeply nested nonsense does not throw", async () => {
+    let nest = {};
+    for (let i = 0; i < 5000; i++) nest = { a: nest };
+    const got = await read({ chat: async () => JSON.stringify({ sum_insured: nest }).slice(0, 100000), cache: memoryCache() });
+    expect(got.mode).toBe("rules");
+  });
+});

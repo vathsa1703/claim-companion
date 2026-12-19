@@ -13,6 +13,7 @@ import { AnnotationMode, getDocument, OPS, Util } from "pdfjs-dist/legacy/build/
 const TOLERANCE = 3;                  // points, pdfplumber's default for both directions
 const OCR_DPI = 200;
 const MAX_PIXELS = 40_000_000;        // an unusually large scanned page is rendered at less than 200 dpi
+const MAX_IMAGE_PIXELS = 100_000_000;  // about 10,000 x 10,000: no phone photo is larger
 const OCR_TIMEOUT = 120_000;
 const LIGATURES = { "ﬀ": "ff", "ﬃ": "ffi", "ﬄ": "ffl", "ﬁ": "fi", "ﬂ": "fl", "ﬆ": "st", "ﬅ": "st" };
 
@@ -23,7 +24,7 @@ const userError = (message, status, cause) => Object.assign(new Error(message, {
 const pdfjsDir = dirname(createRequire(import.meta.url).resolve("pdfjs-dist/package.json")).replaceAll("\\", "/");
 
 /** Open a PDF, call use(page) for each page in turn and return the results. */
-async function withPdf(buffer, use, options = {}) {
+async function withPdf(buffer, use, options = {}, maxPages = Infinity) {
   const task = getDocument({
     data: new Uint8Array(buffer),      // a copy: pdf.js takes ownership of what it is given
     verbosity: 0,
@@ -42,6 +43,9 @@ async function withPdf(buffer, use, options = {}) {
       throw e?.name === "PasswordException"
         ? userError("This PDF is password protected. Remove the password and upload it again.", 400, e)
         : userError("This PDF could not be opened. It may be damaged; save or download it again and retry.", 400, e);
+    }
+    if (pdf.numPages > maxPages) {
+      throw userError(`This PDF has ${pdf.numPages} pages, which is more than the ${maxPages} we read at once. Please upload only the pages for this claim.`, 400);
     }
     const out = [];
     for (let n = 1; n <= pdf.numPages; n++) {
@@ -199,7 +203,8 @@ function charsToText(chars) {
 }
 
 /** The text of each page of a digital PDF ("" for a page that is only a picture). */
-export const extractPdf = (buffer) => withPdf(buffer, async (page) => charsToText(await pageChars(page)));
+/** `maxPages`: refuse a longer PDF with a message for the user (claim documents are short; policies can be long). */
+export const extractPdf = (buffer, { maxPages = Infinity } = {}) => withPdf(buffer, async (page) => charsToText(await pageChars(page)), {}, maxPages);
 
 // ---------------------------------------------------------------- OCR
 /** 8-bit grayscale as a PGM file, with the same weights as Pillow's convert("L"). Needs no encoder and loses nothing. */
@@ -254,24 +259,30 @@ function whiteCanvas(width, height) {
   return canvas;
 }
 
+/** Width and height from a PNG header, or [0, 0] for any other format. */
+const pngSize = (b) => (b.length > 24 && b.readUInt32BE(0) === 0x89504e47 ? [b.readUInt32BE(16), b.readUInt32BE(20)] : [0, 0]);
+
 /** Text of a photo (PNG, JPEG, WebP...). */
 export async function ocrImage(buffer) {
+  const [w, h] = pngSize(buffer);      // checked before decoding: a huge picture can take a minute to open
+  if (w * h > MAX_IMAGE_PIXELS) throw userError("This photo is too large to read. Please take or save it at a smaller size and upload it again.", 400);
   let image;
   try {
     image = await loadImage(Buffer.from(buffer));
   } catch (e) {
     throw userError("This file is not a photo or PDF that can be opened. Upload a PDF, PNG or JPG.", 400, e);
   }
-  const canvas = whiteCanvas(image.width, image.height);
-  canvas.getContext("2d").drawImage(image, 0, 0);
+  const scale = Math.min(1, Math.sqrt(MAX_PIXELS / (image.width * image.height)));   // one big photo must not use all the memory
+  const canvas = whiteCanvas(Math.ceil(image.width * scale), Math.ceil(image.height * scale));
+  canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
   return ocrCanvas(canvas);
 }
 
 /** Text of each page of a scanned PDF: render at 200 dpi, then OCR. */
-export const ocrPdf = (buffer) => withPdf(buffer, async (page) => {
+export const ocrPdf = (buffer, { maxPages = Infinity } = {}) => withPdf(buffer, async (page) => {
   const { width, height } = page.getViewport({ scale: 1 });
   const viewport = page.getViewport({ scale: Math.min(OCR_DPI / 72, Math.sqrt(MAX_PIXELS / (width * height))) });
   const canvas = whiteCanvas(Math.ceil(viewport.width), Math.ceil(viewport.height));
   await page.render({ canvas, canvasContext: canvas.getContext("2d"), viewport }).promise;
   return ocrCanvas(canvas);
-}, { standardFontDataUrl: `${pdfjsDir}/standard_fonts/` });        // only to draw: for reading, the fonts' own metrics are the right ones
+}, { standardFontDataUrl: `${pdfjsDir}/standard_fonts/` }, maxPages);        // only to draw: for reading, the fonts' own metrics are the right ones

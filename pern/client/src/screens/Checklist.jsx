@@ -5,6 +5,9 @@ import { DocumentsNotice } from '../components/ReadingNotice.jsx';
 import ChecklistResult from '../components/ChecklistResult.jsx';
 import Fold from '../components/Fold.jsx';
 import Finding from '../components/Finding.jsx';
+import { Stakes, LikelyQuery, NetworkCheck } from '../components/Stakes.jsx';
+import LeakDetector from '../components/LeakDetector.jsx';
+import RoomSimulator from '../components/RoomSimulator.jsx';
 import { count, rupees } from '../format.js';
 import { unreadTerms } from '../labels.js';
 
@@ -47,38 +50,47 @@ function Result({ claim, firstTry, onRetry }) {
   const skipped = unreadTerms(claim.policy);
   const passed = of('ok');
   return (
-    <>
-      <ChecklistResult claim={claim} firstTry={firstTry} />
-      {claim.eligible_amount > 0 && (
-        <section className="card split">
-          <div className="grow">
-            <h2>Potentially claimable</h2>
-            <p className="small">Medicines bought after discharge, on top of the hospital bill</p>
-          </div>
-          <span className="total">{rupees(claim.eligible_amount)}</span>
-        </section>
-      )}
-      {skipped.length > 0 && (
-        <Notice tone="warning">
-          Some checks did not run, so this count can look better than it should. Not read from the policy: {skipped.join(', ')}.
-        </Notice>
-      )}
-      {GROUPS.map(([severity, title]) => of(severity).length > 0 && (
-        <section key={severity}>
-          <h2 className="group">{title}</h2>
-          <ul className="plain card">{of(severity).map((f, i) => <Finding key={i} finding={f} />)}</ul>
-        </section>
-      ))}
-      {passed.length > 0 && (
-        <Fold title={count(passed.length, 'check') + ' passed'}>
-          <ul className="plain">{passed.map((f, i) => <Finding key={i} finding={f} />)}</ul>
-        </Fold>
-      )}
-      <DocumentsNotice claim={claim} onRetry={onRetry} />
-      <p className="small">
-        The checklist shows how complete and consistent your documents are. A check that needs a missing term or document is
-        not counted.
-      </p>
-    </>
+    <div className="cols">
+      <div className="col">
+        <ChecklistResult claim={claim} firstTry={firstTry} />
+        {claim.scenario === 'with_issues' && <LikelyQuery claim={claim} />}
+        {skipped.length > 0 && (
+          <Notice tone="warning">
+            Some checks did not run, so this count can look better than it should. Not read from the policy: {skipped.join(', ')}.
+          </Notice>
+        )}
+        {GROUPS.map(([severity, title]) => of(severity).length > 0 && (
+          <section key={severity}>
+            <h2 className="group">{title}</h2>
+            <ul className="plain card">{of(severity).map((f, i) => <Finding key={i} finding={f} />)}</ul>
+          </section>
+        ))}
+        {passed.length > 0 && (
+          <Fold title={count(passed.length, 'check') + ' passed'}>
+            <ul className="plain">{passed.map((f, i) => <Finding key={i} finding={f} />)}</ul>
+          </Fold>
+        )}
+        <DocumentsNotice claim={claim} onRetry={onRetry} />
+        <p className="small">
+          The checklist shows how complete and consistent your documents are. A check that needs a missing term or document is
+          not counted.
+        </p>
+      </div>
+      <div className="col">
+        <Stakes claim={claim} />
+        <LeakDetector claim={claim} />
+        <RoomSimulator claim={claim} />
+        {claim.eligible_amount > 0 && (
+          <section className="card split">
+            <div className="grow">
+              <h2>Potentially claimable</h2>
+              <p className="small">Medicines bought after discharge, on top of the hospital bill</p>
+            </div>
+            <span className="total">{rupees(claim.eligible_amount)}</span>
+          </section>
+        )}
+        <NetworkCheck claim={claim} />
+      </div>
+    </div>
   );
 }

@@ -29,3 +29,10 @@ export async function sampleDocuments(scenario) {
   const names = (await readdir(path.join(FOLDER, scenario))).sort();
   return Promise.all(names.map((name) => load(scenario, name)));
 }
+
+let registry;
+/** The network list (a fictional demo file), read once. */
+export async function networkRegistry() {
+  registry ??= JSON.parse(await readFile(path.join(FOLDER, "network", "network_hospitals.json"), "utf8"));
+  return registry;
+}

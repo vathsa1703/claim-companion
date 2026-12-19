@@ -12,6 +12,8 @@ export const DOC_TYPES = {
 };
 
 const ROOM_LINE = /\b(?:room|bed|ward|accommodation)\b.*\b(?:rent|charges?|tariff|stay)\b|^\s*room\b/i;
+const MAX_LINE = 500;
+const MAX_CLAIM_PAGES = 40;    // a claim document is a few pages; policies are read with a higher limit
 const digits = (s) => Number(s.replace(/\D/g, ""));
 
 /** "dd/mm/yyyy" (one-digit day or month allowed) -> "yyyy-mm-dd", or null if it is not a real date. */
@@ -48,9 +50,9 @@ export function classify(text) {
 /** -> [text, "pdf" | "ocr"] */
 async function readBytes(name, buffer) {
   if (!name.toLowerCase().endsWith(".pdf")) return [await ocrImage(buffer), "ocr"];
-  const text = (await extractPdf(buffer)).join("\n");
+  const text = (await extractPdf(buffer, { maxPages: MAX_CLAIM_PAGES })).join("\n");
   if (text.trim()) return [text, "pdf"];
-  return [(await ocrPdf(buffer)).join("\n"), "ocr"];       // a scanned PDF has no text of its own
+  return [(await ocrPdf(buffer, { maxPages: MAX_CLAIM_PAGES })).join("\n"), "ocr"];       // a scanned PDF has no text of its own
 }
 
 /** Read one uploaded file with the pattern reader. */
@@ -72,6 +74,7 @@ export async function parseDocument(name, buffer) {
   }
   // line items: "<description>  <amount>" with Indian digit grouping
   for (const line of text.split(/\r\n|[\n\r\v\f\x1c-\x1e\x85\u2028\u2029]/)) {
+    if (line.length > MAX_LINE) continue;      // a very long line is not a bill line (and could freeze the single thread)
     const m = /^(.*?[A-Za-z].*?)\s+(?:Rs\.?\s*)?(\d{1,3}(?:,\d{2,3})*|\d+)$/.exec(line.trim());
     if (!m) continue;
     const desc = m[1].trim(), amount = digits(m[2]);

@@ -102,3 +102,17 @@ Health Shield: `with_issues` 62 (8/12), `fixed` 92 (10/12). Secure Care Plus: `w
 - Tesseract: `%USERPROFILE%\scoop\shims` must be on PATH and `TESSDATA_PREFIX=%USERPROFILE%\scoop\apps\tesseract-languages\current`. The server finds these itself if unset.
 - The Groq key is in `claim-companion/.env`, loaded with `node --env-file-if-exists`. Never read, print or log it. It allows only 100 requests a day: **tests never call the model.**
 - Dependencies are already installed. Do not run npm install or git commands; say in your report if you need a package.
+
+## Money at risk (added for the finale)
+
+A claim now also carries `exposure`, `network` and `stakes` (none of them changes `score` or `checklist`).
+
+- `exposure` is the claim leak detector: `items[]` (`kind` room_rent | non_payable | window, `low`, `high`, `uncertain`, `steps[]` with
+  label/formula/amount, `evidence {document, line}`, `clause`, `clause_text`), `not_valued[]` (problems with no rupee value, such as a
+  missing document), `total_low`, `total_high`. A number appears only if it is printed on a document or follows from a verified policy term.
+  Lines already counted as non-payable are left out of the proportionate room-rent reduction, so nothing is counted twice.
+- `POST /api/claims/:id/room` with `{rate?, days?}` (whole numbers; rate 100 to 500000, days 1 to 365; omitted means the bill's own)
+  returns `{setup, result, curve}`. `setup.rule` comes from the room-rent clause: `proportionate`, `none` or `unspecified`.
+  With `unspecified` the result is a range (`low`, `high`, `expected: null`), never a single guess. Without a verified limit,
+  `setup.available` is false and there is no simulation. 404 for an unknown or expired claim.
+- The checklist's own arithmetic (`engine/checks.js`) is unchanged, so every golden fixture still holds.

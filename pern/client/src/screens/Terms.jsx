@@ -2,8 +2,7 @@ import Screen from '../components/Screen.jsx';
 import Loading from '../components/Loading.jsx';
 import Notice, { ErrorNotice } from '../components/Notice.jsx';
 import { PolicyNotice } from '../components/ReadingNotice.jsx';
-import Evidence, { evidenceSummary } from '../components/Evidence.jsx';
-import Fold from '../components/Fold.jsx';
+import ReadingPanel from '../components/ReadingPanel.jsx';
 import { clauseName, count } from '../format.js';
 import { termRows, unreadTerms } from '../labels.js';
 
@@ -49,12 +48,7 @@ function PolicyTerms({ policy, useAi, onRetry }) {
         </Notice>
       )}
       <PolicyNotice policy={policy} useAi={useAi} onRetry={onRetry} />
-      {report.length > 0 && (
-        <Fold title="See how we checked this" note={evidenceSummary(report)}>
-          <p className="small">Only verified terms are used in the checks. You can look up any quote on the page shown.</p>
-          <Evidence rows={report} />
-        </Fold>
-      )}
+      <ReadingPanel policy={policy} useAi={useAi} />
       <p className="small">
         {facts.policy_number && <>Policy {facts.policy_number}. </>}
         {facts.insured_persons.length > 0 && <>Insured: {facts.insured_persons.join(', ')}. </>}

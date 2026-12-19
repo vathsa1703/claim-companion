@@ -1,0 +1,13 @@
+{
+  "_note": "Entirely fictional demo list. In a real product this would come from the insurer's published network list or an API.",
+  "source": "Demo network list (fictional)",
+  "updated": "2026-12-01",
+  "hospitals": [
+    { "name": "City Care Hospital", "aliases": ["city care hospital", "city care"], "city": "Bengaluru",
+      "networks": ["health shield"], "cashless": true },
+    { "name": "Lakeview Multispeciality", "aliases": ["lakeview multispeciality", "lakeview"], "city": "Pune",
+      "networks": ["health shield", "secure care plus"], "cashless": true },
+    { "name": "Sunrise Hospital", "aliases": ["sunrise hospital"], "city": "Chennai",
+      "networks": [], "cashless": false }
+  ]
+}

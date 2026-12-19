@@ -10,15 +10,18 @@ export const aiRunsRepository = (pool) => ({
   async set(key, kind, answer) {
     await pool.query(
       `INSERT INTO ai_runs (key, kind, answer) VALUES ($1, $2, $3)
-       ON CONFLICT (key) DO UPDATE SET answer = EXCLUDED.answer, created_at = now()`,
+       ON CONFLICT (key) DO UPDATE SET answer = EXCLUDED.answer, created_at = now() WHERE NOT ai_runs.recorded`,
       [key, kind, toJson(answer)],
     );
   },
 
-  /** For seeding: keeps an answer that is already there. Returns true when a row was added. */
-  async addIfMissing(key, kind, answer) {
+  /** For seeding: stores the recorded answer for a sample file and protects it. A damaged or replaced answer is put back.
+   *  Returns true when a row was added or changed. */
+  async restore(key, kind, answer) {
     const { rowCount } = await pool.query(
-      "INSERT INTO ai_runs (key, kind, answer) VALUES ($1, $2, $3) ON CONFLICT (key) DO NOTHING",
+      `INSERT INTO ai_runs (key, kind, answer, recorded) VALUES ($1, $2, $3, true)
+       ON CONFLICT (key) DO UPDATE SET answer = EXCLUDED.answer, recorded = true, created_at = now()
+       WHERE ai_runs.answer IS DISTINCT FROM EXCLUDED.answer OR NOT ai_runs.recorded`,
       [key, kind, toJson(answer)],
     );
     return rowCount === 1;

@@ -26,6 +26,10 @@ export class Memo {
     this.#entries.delete(key);
   }
 
+  clear() {
+    this.#entries.clear();
+  }
+
   prune() {
     for (const [key, entry] of this.#entries) if (entry.until <= Date.now()) this.#entries.delete(key);
   }

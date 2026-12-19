@@ -26,13 +26,13 @@ export function docTypeFor(req) {
 }
 
 /** Match a non-payable item as whole words, allowing a plural: 'gloves' also matches 'glove'. */
-function wholeWord(item) {
+export function wholeWord(item) {
   const base = item.trim().toLowerCase().replace(/s$/, "");
   return new RegExp(`\\b${base.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?:s|es)?\\b`, "i");
 }
 
 /** Is this bill line the room line (same amount, and the descriptions share a word)? */
-function isRoomItem(desc, amount, room) {
+export function isRoomItem(desc, amount, room) {
   const words = (s) => (s || "").toLowerCase().match(/[a-z]{3,}/g) || [];
   const roomWords = words(room.description);
   return amount === room.amount && (desc === room.description || words(desc).some((w) => roomWords.includes(w)));
@@ -42,6 +42,22 @@ function isRoomItem(desc, amount, room) {
 function roundHalfEven(x) {
   const r = Math.round(x);
   return Math.abs(x % 1) === 0.5 && r % 2 !== 0 ? r - 1 : r;
+}
+
+/** The bill lines a proportionate room-rent reduction applies to: everything except the room itself, medicines and
+ *  consumables, and lines already counted as non-payable (so nothing is deducted twice). */
+export function relatedCharges(items, room, nonPayable = []) {
+  return sum(items.filter(([desc, a]) => !isRoomItem(desc, a, room) && !/medicines|consumables/i.test(desc)
+    && !nonPayable.some((x) => wholeWord(x).test(desc))));
+}
+
+/** The room-rent deduction for a room above the limit. `excess` is the room charge above the limit for the whole stay;
+ *  `proportionate` is the share of related charges the insurer may refuse, if the policy reduces them in the same ratio.
+ *  `share` is limit / actual rate. */
+export function roomDeduction({ amount, days, limit, related, share }) {
+  const excess = amount - limit * (days || 1);
+  const proportionate = Math.trunc(related * (1 - share));
+  return { excess, proportionate, total: proportionate + excess };
 }
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -161,8 +177,8 @@ export function runChecks(docs, facts, patient) {
     const perDay = rate || (days ? roundHalfEven(amount / days) : amount);   // no days or rate on the line: treat it as one day
     if (perDay > limit) {
       const share = limit / perDay;
-      const related = sum(bill.items.filter(([desc, a]) => !isRoomItem(desc, a, room) && !/medicines|consumables/i.test(desc)));
-      const estimate = Math.trunc(related * (1 - share)) + (amount - limit * (days || 1));
+      const related = relatedCharges(bill.items, room);   // the golden checks keep their arithmetic; the leak detector also leaves out non-payable lines
+      const estimate = roomDeduction({ amount, days, limit, related, share }).total;
       add("warning", "Room rent above policy limit",
         `Rs ${comma(perDay)}/day vs limit Rs ${comma(limit)}/day (${g(facts.room_rent_pct)}% of sum insured). Related charges may be paid `
         + `proportionately (about ${roundHalfEven(share * 100)}%); a possible deduction of roughly Rs ${comma(estimate)}.`, bill.name,
@@ -192,8 +208,14 @@ export function runChecks(docs, facts, patient) {
     const d = ph.dates.date, clause = cite("post_days");
     if (!d || !discharge || !facts.post_days) continue;
     if (discharge < d && d <= addDays(discharge, facts.post_days)) {
-      add("ok", "Pharmacy bill may be claimable", `Dated ${showDate(d)}, within ${facts.post_days} days after discharge; `
-        + `Rs ${comma(ph.total || 0)} can be included as post-hospitalisation expense.`, ph.name, { clause, amount: ph.total });
+      if (ph.total) {
+        add("ok", "Pharmacy bill may be claimable", `Dated ${showDate(d)}, within ${facts.post_days} days after discharge; `
+          + `Rs ${comma(ph.total)} can be included as post-hospitalisation expense.`, ph.name, { clause, amount: ph.total });
+      } else {   // never "Rs 0 can be included": say that the total was not read
+        add("warning", "Pharmacy bill total could not be read", `Dated ${showDate(d)}, within ${facts.post_days} days after discharge, `
+          + "so it can be included, but its total could not be read. Check the total on the bill.", ph.name,
+        { clause, fix: "Retake the photo so the total is clear, or type the total on your claim form." });
+      }
     } else {
       add("warning", "Pharmacy bill outside the covered window",
         `Dated ${showDate(d)}; policy covers ${facts.post_days} days after discharge.`, ph.name, { clause });

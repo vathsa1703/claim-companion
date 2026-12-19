@@ -30,12 +30,20 @@ function model(data, doc = BILL, names = []) {
 }
 const rowOf = (doc, field) => doc.evidence.find((r) => r.field === field);
 
+// The only deliberate differences from Python, each with its reason:
+//  "bill room no days": the model left days and rate out; they are now read from its own quoted line, so the row says
+//  "4 days @ Rs 6,000" instead of "Rs 24,000" (the main room-rent finding depends on them). Nothing else changes.
+const DELIBERATE = { "bill room no days": (rows) => rows.map((r) => (r.field === "room_line" ? { ...r, value: "4 days @ Rs 6,000" } : r)) };
+
 describe("verifyDocument gives the same fields and rows as Python", () => {
   it("has cases", () => expect(cases.length).toBeGreaterThan(50));
   cases.forEach((c, i) => it(`${i}. ${c.label} (${c.source})`, () => {
     const [fields, rows] = verifyDocument(c.data, c.text, c.source);
-    expect(rows).toStrictEqual(c.rows);
-    expect(fields).toStrictEqual(c.fields);
+    expect(rows).toStrictEqual(DELIBERATE[c.label] ? DELIBERATE[c.label](c.rows) : c.rows);
+    if (DELIBERATE[c.label]) {
+      expect(fields.room_line).toMatchObject({ days: 4, rate: 6000, amount: 24000 });
+      expect({ ...fields, room_line: null }).toStrictEqual({ ...c.fields, room_line: null });
+    } else expect(fields).toStrictEqual(c.fields);
   }));
 });
 
@@ -158,5 +166,25 @@ describe("readDocument", () => {
     expect(doc.items).toEqual(BILL.items);
     expect(rowOf(doc, "item: MRI Scan").reason).toMatch(/invented/);
     expect(rowOf(doc, "item: Surgeon Fee").reason).toMatch(/wrong amount/);
+  });
+});
+
+describe("a bad live answer", () => {
+  it("is not used and not saved when nothing in it verifies", async () => {
+    for (const bad of ["{}", '{"error": {"message": "rate limit"}}', '{"doc_type": {"value": "hospital_bill", "quote": "invented line"}}']) {
+      const cache = memoryCache(), chat = vi.fn(async () => bad);
+      const doc = await readDocument(BILL, { chat, cache, names: NAMES });
+      expect(doc.ai_mode).toBe("rules");
+      expect(doc.evidence).toEqual([]);
+      expect(cache.set).not.toHaveBeenCalled();
+    }
+  });
+  it("does not replace a better saved answer when asked to read again", async () => {
+    const good = runs.find((r) => r.sample === "with_issues/hospital_bill.pdf").answer;
+    const cache = memoryCache([[documentCacheKey(BILL.text), good]]);
+    const chat = vi.fn(async () => '{"doc_type": {"value": "hospital_bill", "quote": "FINAL BILL"}}');   // verifies one field, the saved one verifies more
+    await readDocument(BILL, { chat, cache, names: NAMES, fresh: true });
+    expect(cache.set).not.toHaveBeenCalled();
+    expect(cache.map.get(documentCacheKey(BILL.text))).toEqual(good);
   });
 });

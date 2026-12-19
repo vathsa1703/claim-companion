@@ -8,7 +8,15 @@ describe("golden: redact_cases.json", () => {
   it.each(load("redact_cases.json").map((c, i) => [i, c]))("case %i: masked text, map and round trip", (_, c) => {
     const r = Redactor.fromText(c.text, c.names);
     const masked = r.redact(c.text);
-    expect({ masked, map: r.map, restored: r.restore(masked) }).toStrictEqual({ masked: c.masked, map: c.map, restored: c.restored });
+    // The one deliberate difference from Python: "Sum Insured: Rs 5,00,000 per policy year" used to read "per" as a person's
+    // name (a label "insured:" followed by an amount). It is now left alone, so those placeholders do not appear.
+    let want = { masked: c.masked, map: { ...c.map } };
+    for (const [ph, original] of Object.entries(c.map)) {
+      if (original === "per" || original === "per day") {
+        want = { masked: want.masked.replaceAll(ph, original), map: Object.fromEntries(Object.entries(want.map).filter(([k]) => k !== ph)) };
+      }
+    }
+    expect({ masked, map: r.map, restored: r.restore(masked) }).toStrictEqual({ masked: want.masked, map: want.map, restored: c.restored });
   });
 });
 
@@ -63,5 +71,33 @@ describe("masking", () => {
     r.redact("Ramesh Kumar");
     expect(r.restoreObj({ a: ["[NAME_1]", 1, null], b: { c: "x [NAME_1]" }, d: true }))
       .toEqual({ a: ["Ramesh Kumar", 1, null], b: { c: "x Ramesh Kumar" }, d: true });
+  });
+});
+
+describe("labels and shapes that used to slip through", () => {
+  const mask = (text, names = []) => { const r = Redactor.fromText(text, names); return r.redact(text); };
+  it("masks names after more labels, with or without a colon", () => {
+    for (const text of ["Name: Suresh Patil", "Patient's Name: Suresh Patil", "Customer Name: Suresh Patil", "Bill To: Suresh Patil",
+      "Received from Suresh Patil", "Patient Name Suresh Patil", "Patient Name - Suresh Patil"]) {
+      const out = mask(`${text}\nFollow up with Suresh Patil in a week.`);
+      expect(out).not.toMatch(/Suresh|Patil/);
+    }
+  });
+  it("keeps the hospital, drug and doctor names, and amounts after 'Insured'", () => {
+    const text = "Hospital Name: City Care Hospital\nDrug Name: Cefixime\nSum Insured: Rs 5,00,000 per policy year";
+    expect(mask(text)).toBe(text);
+  });
+  it("masks spaced phone numbers, landlines, UPI handles, dotted Aadhaar and lower-case PAN", () => {
+    const out = mask("Call 987 654 3210 or 9876 543 210 or 080-2345 6789. Pay suresh.patil@okaxis. Aadhaar 1234.5678.9012, pan abcde1234f.");
+    expect(out).not.toMatch(/987 654|9876 543|2345 6789|okaxis|1234\.5678|abcde1234f/i);
+  });
+  it("masks the value after UHID, MRN, member id and date of birth, but not amounts or bill dates", () => {
+    const out = mask("UHID: SRH20264471 MRN 99887766 Member ID: AB1234567 DOB: 04/05/1971\nBill date 12/12/2026 Total 57,250");
+    expect(out).not.toMatch(/SRH20264471|99887766|AB1234567|04\/05\/1971/);
+    expect(out).toContain("Bill date 12/12/2026 Total 57,250");
+  });
+  it("keeps money, dates and day counts", () => {
+    const text = "Admitted 08/12/2026, discharged 12/12/2026, 4 days, Room Rent 24,000, Total Rs 57,250";
+    expect(mask(text)).toBe(text);
   });
 });

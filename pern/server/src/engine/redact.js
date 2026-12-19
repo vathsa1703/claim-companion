@@ -51,11 +51,22 @@ const RESERVED = new Set(["name", "policy", "phone", "email", "id", "the", "and"
 const LABELLED_NAMES = pyRegex(
   String.raw`(?:${LINE_START}|(?<=[ \t]))[ \t]*(?:insured persons?|insured members?|insured|policy ?holder|proposer|patient name|patient|pt\.? name|` +
   String.raw`member name|name of (?:the )?(?:insured|patient|policy ?holder|proposer))[ \t]*:[ \t]*(.+)${LINE_END}`, "gi");
+// More ways a name is labelled. A bare "Name:" counts only at the start of a line, so "Hospital Name: City Care" or "Drug Name:" stay.
+const LABELLED_NAMES_MORE = pyRegex(
+  String.raw`(?:${LINE_START}|(?<=[ \t]))[ \t]*(?:patient'?s name|patient name|customer name|bill to|received from|received with thanks from)[ \t]*(?::|-)?[ \t]*(.+)${LINE_END}`, "gi");
+const LABELLED_PATIENT_PLAIN = pyRegex(
+  String.raw`(?:${LINE_START}|(?<=[ \t]))[ \t]*[Pp]atient [Nn]ame[ \t]+([A-Z][^\n]+)${LINE_END}`, "g");   // no colon: "Patient Name Suresh Patil"
+const LABELLED_BARE_NAME = pyRegex(String.raw`${LINE_START}[ \t]*name[ \t]*:[ \t]*(.+)${LINE_END}`, "gi");
 const LABELLED_POLICY_NO = pyRegex(String.raw`policy\s*(?:no\.?|number|num)\s*[:#-]?\s*([A-Z0-9][A-Z0-9\-/]{4,})`, "gi");
 const EMAIL = pyRegex(String.raw`[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}`, "g");
-const PAN = pyRegex(String.raw`\b[A-Z]{5}\d{4}[A-Z]\b`, "g");
-const AADHAAR = pyRegex(String.raw`(?<!\d)\d{4}[ -]\d{4}[ -]\d{4}(?!\d)`, "g");
-const PHONE = pyRegex(String.raw`(?<![\d\-])(?:\+?91[ -]?|0)?[6-9]\d{4}[ -]?\d{5}(?!\d)`, "g");
+const PAN = pyRegex(String.raw`\b[A-Z]{5}\d{4}[A-Z]\b`, "gi");
+const AADHAAR = pyRegex(String.raw`(?<!\d)\d{4}[ .-]\d{4}[ .-]\d{4}(?!\d)`, "g");
+const PHONE = pyRegex(String.raw`(?<![\d\-])(?:\+?91[ -]?|0)?[6-9](?:[ -]?\d){9}(?!\d)`, "g");     // 9876543210, 987 654 3210, 9876 543 210
+const LANDLINE = pyRegex(String.raw`(?<![\d\-])0\d{2,4}[ -]\d{3,4}[ -]?\d{4}(?!\d)`, "g");        // 080-2345 6789
+const UPI = pyRegex(String.raw`\b[A-Za-z0-9._\-]{2,}@[A-Za-z]{2,}\b`, "g");                           // suresh.patil@okaxis (after e-mail addresses)
+// the value after an ID label: hospital numbers, member ids, certificate numbers, birth dates
+const LABELLED_ID = pyRegex(String.raw`\b(?:uhid|mrn|member id|membership no\.?|certificate no\.?|dob|date of birth)(?:[ \t]*[:#-][ \t]*|[ \t]+)` +
+  String.raw`(\d{1,2}[/.\-]\d{1,2}[/.\-]\d{2,4}|[A-Za-z0-9][A-Za-z0-9\-/]{3,})`, "gi");
 const LONG_DIGITS = pyRegex(String.raw`(?<![\dA-Za-z,.])\d{8,}(?![\d,])`, "g");
 const ALNUM_ID = pyRegex(String.raw`\b(?=[A-Z0-9\-/]*\d)(?=[A-Z0-9\-/]*[A-Z])[A-Z0-9][A-Z0-9\-/]{7,}\b`, "g");
 const MONEY_BEFORE = pyRegex(String.raw`(?:rs\.?|inr|₹)\s*$`, "i");
@@ -88,7 +99,11 @@ export class Redactor {
   /** Build a redactor that also learns names and policy numbers written after common labels. */
   static fromText(text, names = [], policyNumbers = []) {
     const r = new Redactor(names, policyNumbers);
-    for (const m of (text || "").matchAll(LABELLED_NAMES)) r.addNames(m[1].split(NAME_SEPARATOR));
+    const money = /^\s*(?:rs\.?|inr|₹|\d)/i;      // "Sum Insured: Rs 5,00,000 per year" is an amount, not a person
+    for (const pattern of [LABELLED_NAMES, LABELLED_NAMES_MORE, LABELLED_PATIENT_PLAIN, LABELLED_BARE_NAME]) {
+      for (const m of (text || "").matchAll(pattern)) if (!money.test(m[1])) r.addNames(m[1].split(NAME_SEPARATOR));
+    }
+    for (const m of (text || "").matchAll(LABELLED_ID)) r.addIds(m[1]);
     for (const m of (text || "").matchAll(LABELLED_POLICY_NO)) r.addPolicyNumber(m[1]);
     return r;
   }
@@ -98,6 +113,11 @@ export class Redactor {
       const n = cleanName(String(raw ?? ""));
       if (n.length >= 3 && !this.names.some((x) => x.toLowerCase() === n.toLowerCase())) this.names.push(n);
     }
+  }
+
+  addIds(value) {
+    this.ids ??= [];
+    if (!this.ids.includes(value)) this.ids.push(value);
   }
 
   addPolicyNumber(p) {
@@ -125,9 +145,12 @@ export class Redactor {
     if (!text) return text;
     for (const p of longestFirst(this.policyNumbers)) text = this.#mask(text, new RegExp(RegExp.escape(p), "giu"), "POLICY_NO");
     text = this.#mask(text, EMAIL, "EMAIL");
+    text = this.#mask(text, UPI, "ID");
+    for (const id of longestFirst(this.ids ?? [])) text = this.#mask(text, new RegExp(RegExp.escape(id), "giu"), "ID");
     text = this.#mask(text, PAN, "ID");
     text = this.#mask(text, AADHAAR, "ID");
     text = this.#mask(text, PHONE, "PHONE");
+    text = this.#mask(text, LANDLINE, "PHONE");
     text = text.replace(LONG_DIGITS, (m, at, all) =>
       MONEY_BEFORE.test(all.slice(Math.max(0, at - 6), at)) ? m : this.#placeholder("ID", m));
     text = this.#mask(text, ALNUM_ID, "ID");

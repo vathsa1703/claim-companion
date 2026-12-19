@@ -6,12 +6,12 @@ const RUNS = new URL("../../fixtures/ai_runs.json", import.meta.url);
 /**
  * Store the recorded (masked) AI answers for the sample files, so the demo works without a model.
  * The key is computed from the text THIS engine reads from each file, because that is how it is looked up later.
- * Safe to repeat: answers that are already there stay. Returns { added, skipped: [sample] }.
+ * Safe to repeat: a recorded answer that was damaged or replaced is put back, and the rest stay. Returns { added, skipped: [sample] }.
  */
 export async function seed({ db, engine }) {
   const runs = JSON.parse(await readFile(RUNS, "utf8"));
   const answers = new Map(runs.map((run) => [run.sample, run.answer]));
-  const skipped = [];
+  const skipped = [], done = new Set();
   let added = 0;
 
   async function save(sample, kind, findKey) {
@@ -23,7 +23,9 @@ export async function seed({ db, engine }) {
       skipped.push(`${sample} (${error.code ?? error.name})`);
       return;
     }
-    if (await db.aiRuns.addIfMissing(key, kind, answers.get(sample))) added++;
+    if (done.has(key)) return;   // two samples with the same text share one answer: the first recorded one
+    done.add(key);
+    if (await db.aiRuns.restore(key, kind, answers.get(sample))) added++;
   }
 
   for (const { id, file } of POLICIES) {

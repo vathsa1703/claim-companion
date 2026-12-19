@@ -7,9 +7,10 @@ import { Redactor } from "./redact.js";
 
 const ENDPOINT = "https://api.groq.com/openai/v1/chat/completions";
 const DEFAULT_MODEL = "openai/gpt-oss-120b";
-const TIMEOUT_MS = 20_000;
-const RETRIES = 4;        // per-minute rate limit: wait as long as the server asks,
-const MAX_WAIT = 20;      // up to this many seconds each time; a longer wait means the daily limit
+const TIMEOUT_MS = 10_000;     // a live demo cannot wait long for a model
+const RETRIES = 1;             // per-minute rate limit: wait as long as the server asks, once,
+const MAX_WAIT = 5;            // and only if it asks for 5 seconds or less; a longer wait means the daily limit
+const COOLDOWN_MS = 60_000;    // after a real failure, do not try the model again for a minute: the next screen must not wait again
 const LANGUAGES = ["English", "Hindi", "Kannada"];
 
 const SYSTEM = "You explain health insurance policy clauses to ordinary people in India. " +
@@ -30,8 +31,13 @@ export const available = () => Boolean(process.env.GROQ_API_KEY);
 /** Seconds to wait, from the retry-after header (5 when it is missing or not a number). */
 function retryAfter(response) {
   const header = response.headers.get("retry-after")?.trim();
-  return header && !Number.isNaN(Number(header)) ? Number(header) + 0.5 : 5;
+  return header && !Number.isNaN(Number(header)) ? Math.max(0, Number(header)) + 0.5 : 5;
 }
+
+// After a timeout, a network error, or a rate limit / server error that did not clear, the model is skipped for a minute.
+let coolUntil = 0;
+let clock = () => Date.now();
+export const cooldown = { reset: () => { coolUntil = 0; }, useClock: (fn) => { clock = fn; } };
 
 /** Send messages exactly as given: the caller masks them first. Throws on any failure. */
 export async function groqChat(messages, maxTokens = 300) {
@@ -46,12 +52,23 @@ export async function groqChat(messages, maxTokens = 300) {
     },
     body: JSON.stringify({ model: process.env.GROQ_MODEL || DEFAULT_MODEL, temperature: 0.1, max_tokens: maxTokens, messages }),
   };
+  if (clock() < coolUntil) throw new Error("the model service is paused for a minute after a failure");
+  const fail = (error) => { coolUntil = clock() + COOLDOWN_MS; throw error; };
   for (let attempt = 0; ; attempt++) {
-    const response = await fetch(ENDPOINT, { ...request, signal: AbortSignal.timeout(TIMEOUT_MS) });
-    if (response.ok) return (await response.json()).choices[0].message.content.trim();
+    let response;
+    try {
+      response = await fetch(ENDPOINT, { ...request, signal: AbortSignal.timeout(TIMEOUT_MS) });
+    } catch (error) {
+      fail(error);   // timeout or network
+    }
+    if (response.ok) { coolUntil = 0; return (await response.json()).choices[0].message.content.trim(); }
     await response.body?.cancel();
     const wait = retryAfter(response);
-    if (response.status !== 429 || attempt === RETRIES || wait > MAX_WAIT) throw new HTTPError(response.status);
+    if (response.status !== 429 || attempt === RETRIES || wait > MAX_WAIT) {
+      const error = new HTTPError(response.status);
+      if (response.status === 429 || response.status >= 500) fail(error);
+      throw error;   // 401, 403, 404...: a wrong key or model will not fix itself, but it is not an outage
+    }
     await sleep(wait * 1000);
   }
 }

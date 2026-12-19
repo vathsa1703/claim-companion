@@ -51,3 +51,8 @@ export async function deleteClaim(claimId) {
     if (error.status !== 404) throw error;   // already gone is what we wanted
   }
 }
+
+/** The room simulator: what a room rate and a length of stay would cost under this claim's policy. Leave rate/days out for the bill's own. */
+export const simulateRoom = (claimId, body = {}) => json(`/claims/${claimId}/room`, {
+  method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+});

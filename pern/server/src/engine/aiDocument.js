@@ -20,6 +20,7 @@ import { Redactor } from "./redact.js";
 
 const PROMPT_VERSION = "doc-v3";   // part of the cache key: change it whenever PROMPT changes
 const TEXT_LIMIT = 8000;
+const MAX_QUOTE = 300;         // a real line is short; a longer quote is refused (it could also freeze the fuzzy search)
 const FUZZY = 0.9;                 // OCR text: a quote matches if it is at least this similar to some part of the text
 
 // words that must appear in the text for a claimed document type (superset of the pattern reader's words)
@@ -137,8 +138,10 @@ function toAmount(v) {
   const s = str(v).replaceAll(",", "").replaceAll("Rs", "").replaceAll("₹", "").trim();
   if (!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(s)) return null;
   const n = Number(s);
-  return Number.isInteger(n) && n >= 0 ? Math.abs(n) : null;      // abs: "-0" is 0
+  if (!Number.isFinite(n) || n < 0) return n === 0 ? 0 : null;
+  return Number.isInteger(n) || /\.\d{2}$/.test(s) ? Math.abs(n) : null;      // rupees, or rupees and two-digit paise: 1,234.50
 }
+const whole = (n) => Math.round(n);      // bills are kept in whole rupees; the exact figure was checked against the quote first
 
 // ---------------------------------------------------------------- verification
 /** Check every proposed field against the document text. Returns [fields to use, report rows]. */
@@ -150,7 +153,7 @@ export function verifyDocument(data, text, source = "pdf") {
 
   const row = (field, status, item, { value = item?.value ?? null, reason = "", used = status === "verified" } = {}) =>
     rows.push({ field, status, quote: item?.quote ? str(item.quote) : "", reason, value, used });
-  const inDocument = (quote) => str(quote).trim() !== "" && quoteOk(str(quote), doc, fuzzy);
+  const inDocument = (quote) => str(quote).trim() !== "" && str(quote).length <= MAX_QUOTE && quoteOk(str(quote), doc, fuzzy);
 
   const itemOf = (name) => {
     const it = answer[name], v = isObject(it) ? it.value : null;
@@ -240,13 +243,14 @@ export function verifyDocument(data, text, source = "pdf") {
       result("rejected", "the same line is already counted (duplicate)");
       continue;
     }
-    seen.push([quote, amount]);
+    const rupees = whole(amount);
+    seen.push([quote, rupees]);
     const words = desc.toLowerCase().match(/[a-z]{3,}/g) || [];
     if (words.filter((w) => quote.includes(w)).length * 2 < words.length) {
       result("needs_review", "the description does not match the quoted line");
       continue;
     }
-    items.push([desc, DEDUCTION.test(desc) ? -amount : amount]);      // the model reports the printed amount; the sign is decided here
+    items.push([desc, DEDUCTION.test(desc) ? -rupees : rupees]);      // the model reports the printed amount; the sign is decided here
     result("verified");
   }
 
@@ -255,16 +259,24 @@ export function verifyDocument(data, text, source = "pdf") {
   if (!isObject(room)) {
     row("room_line", "not_found", null, { reason: "no room / bed charge line found" });
   } else {
-    const amount = toAmount(room.amount), rate = toAmount(room.rate);
-    const days = Number.isInteger(room.days) && room.days > 0 ? room.days : null;
+    const quoted = parseRoomLine([[str(room.quote), 0]]);        // days and rate as printed on the quoted line
+    const amountExact = toAmount(room.amount);
+    const amount = amountExact === null ? null : whole(amountExact);
+    let rate = toAmount(room.rate), days = toAmount(room.days);
+    days = days !== null && Number.isInteger(days) && days > 0 ? days : null;
+    rate = rate === null ? null : whole(rate);
+    if (days === null && quoted?.days) days = quoted.days;       // the model left them out; the quote has them
+    if (rate === null && quoted?.rate) rate = quoted.rate;
     const shown = { quote: room.quote, value: room.description };
-    const missing = [amount, days, rate].find((n) => n !== null && !hasNumber(n, str(room.quote)));
+    const missing = [amountExact, days, rate].find((n) => n !== null && !hasNumber(n, str(room.quote)));
     if (amount === null) {
       row("room_line", "rejected", shown, { reason: "no amount" });
     } else if (!inDocument(room.quote)) {
       row("room_line", "rejected", shown, { reason: "the quoted line is not in the document (invented)" });
     } else if (missing !== undefined) {
       row("room_line", "rejected", shown, { reason: `${g(missing)} is not in the quoted line (misread)` });
+    } else if ((days && days > 365) || (rate && rate < 100)) {
+      row("room_line", "needs_review", shown, { reason: `${days ?? "?"} days at Rs ${comma(rate ?? 0)} a day is not plausible` });
     } else if (days && rate && days * rate !== amount) {
       row("room_line", "needs_review", shown,
         { reason: `${days} days x Rs ${comma(rate)} is Rs ${comma(days * rate)}, not Rs ${comma(amount)}` });
@@ -288,9 +300,11 @@ export function verifyDocument(data, text, source = "pdf") {
       const sum = items.reduce((s, [, a]) => s + a, 0);
       if (!hasNumber(value, str(it.quote))) {
         row("total", "rejected", it, { value, reason: `${comma(value)} is not in the quoted line (misread)` });
+      } else if (!/\b(?:total|amount|net|payable|paid|due|balance|grand)\b/i.test(str(it.quote))) {
+        row("total", "needs_review", it, { value, used: false, reason: "the quoted line does not say it is a total" });
       } else {
-        fields.total = value;
-        if (items.length && Math.abs(sum - value) > 1) {
+        fields.total = whole(value);
+        if (items.length && Math.abs(sum - whole(value)) > 1) {
           row("total", "needs_review", it,
             { value, used: true, reason: `the line items add up to Rs ${comma(sum)} but the total says Rs ${comma(value)}` });
         } else {
@@ -310,28 +324,38 @@ export const documentCacheKey = (text) => `doc_${createHash("sha1").update(PROMP
 async function propose(text, { chat, cache, fresh, names }) {
   const key = documentCacheKey(text);
   const redactor = Redactor.fromText(text, names);
-  const masked = redactor.redact(text.slice(0, TEXT_LIMIT));      // also builds the map that a saved answer needs to be restored
-  const saved = !fresh && cache ? await cache.get(key) : null;
-  if (saved) return [redactor.restoreObj(saved), true];
+  // Mask the WHOLE text first and cut afterwards, so the cut can never leave half a phone number; never cut through a placeholder.
+  const masked = redactor.redact(text).slice(0, TEXT_LIMIT).replace(/\[[A-Z_0-9]*$/, "");   // also builds the map a saved answer needs
+  const saved = cache ? await cache.get(key) : null;
+  if (saved && !fresh) return { data: redactor.restoreObj(saved), cached: true };
   if (!chat) throw new Error("no model and no saved answer");
   const raw = await chat(PROMPT.replace("{text}", () => masked));
-  const data = JSON.parse(raw.slice(raw.indexOf("{"), raw.lastIndexOf("}") + 1));
-  await cache?.set(key, "document", data);
-  return [redactor.restoreObj(data), false];
+  const masked_answer = JSON.parse(raw.slice(raw.indexOf("{"), raw.lastIndexOf("}") + 1));
+  return { data: redactor.restoreObj(masked_answer), cached: false, masked_answer, key, saved, redactor };
 }
+
+const verifiedRows = (rows) => rows.filter((row) => row.status === "verified").length;
 
 /** Improve a pattern-read Document with the verified AI reading and return the result as a new object. With AI off, no model and
  *  no saved answer, or an unreadable document, the pattern reader's result comes back as it is (ai_mode "rules"). */
 export async function readDocument(doc, { chat = null, cache = null, useAi = true, names = [], fresh = false } = {}) {
   const out = { ...doc, dates: { ...doc.dates }, evidence: [], ai_mode: "rules" };
   if (!useAi || !doc.readable) return out;
-  let data, cached;
+  let proposal;
   try {
-    [data, cached] = await propose(doc.text, { chat, cache, fresh, names });
+    proposal = await propose(doc.text, { chat, cache, fresh, names });
   } catch {
     return out;
   }
+  const { data, cached } = proposal;
   const [fields, rows] = verifyDocument(data, doc.text, doc.source);
+  if (!cached) {
+    // A live answer is used and saved only if something in it verifies, and not if it is worse than the one already saved.
+    const better = verifiedRows(rows) > 0
+      && (!proposal.saved || verifiedRows(rows) >= verifiedRows(verifyDocument(proposal.redactor.restoreObj(proposal.saved), doc.text, doc.source)[1]));
+    if (!better) return out;
+    await cache?.set(proposal.key, "document", proposal.masked_answer).catch(() => {});   // the masked answer, as the model gave it
+  }
   out.evidence = rows;
   out.ai_mode = cached ? "ai-cached" : "ai";
   out.doc_type = fields.doc_type || doc.doc_type;

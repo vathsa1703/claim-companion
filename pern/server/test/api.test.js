@@ -120,8 +120,8 @@ describe.skipIf(!db)("API with a fake engine (needs PostgreSQL)", () => {
         patient: "Ramesh Kumar", scenario: "with_issues", use_ai: true, score: 50, checklist: { passed: 5, total: 12 },
         eligible_amount: 2140, unread_documents: [], compare: null, policy: { policy_name: "Health Shield (sample)" },
       });
-      expect(Object.keys(claim).sort()).toEqual(["checklist", "compare", "created_at", "documents", "eligible_amount", "expires_at",
-        "findings", "id", "patient", "policy", "scenario", "score", "unread_documents", "use_ai"]);
+      expect(Object.keys(claim).sort()).toEqual(["checklist", "compare", "created_at", "documents", "eligible_amount", "expires_at", "exposure",
+        "findings", "id", "network", "patient", "policy", "scenario", "score", "stakes", "unread_documents", "use_ai"]);
       expect(calls.readDocument[0].names).toEqual(["Ramesh Kumar", "Ramesh Kumar", "Lakshmi Kumar"]);
 
       const url = `/api/claims/${claim.id}`;

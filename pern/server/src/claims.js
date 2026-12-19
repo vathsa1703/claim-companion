@@ -2,11 +2,14 @@ import { createHash } from "node:crypto";
 import { UserError } from "./errors.js";
 import { limiter } from "./limit.js";
 import { Memo } from "./memo.js";
-import { sampleDocuments } from "./samples.js";
+import { sampleDocuments, networkRegistry } from "./samples.js";
+import { verifyNetwork, stakesOf } from "./network.js";
+import { buildExposure, roomSetup, simulateRoom, roomCurve } from "./exposure.js";
 
 const POLICY_TOKENS = 1500;
 const DOCUMENT_TOKENS = 1800;
 const MINUTE = 60_000;
+const MAX_POLICY_PAGES = 200;
 
 /** The engine's own errors carry a status and a sentence for the user (password, damaged file, no OCR installed). */
 const unreadable = (error, sentence) => (error.status
@@ -20,7 +23,7 @@ const hash = (buffer) => createHash("sha256").update(buffer).digest("hex");
  * `chat(messages, maxTokens)` is the model, or null when there is none.
  * A file is `{ name, buffer, label? }`.
  */
-export function createClaims({ db, engine, chat }) {
+export function createClaims({ db, engine, chat, registry = networkRegistry }) {
   // The free model plan allows 8,000 tokens a minute, so at most two documents are read at once, over all claims.
   const slot = limiter(2);
   // A live policy reading is needed twice in a row (first shown, then used in the claim): ask the model once.
@@ -28,17 +31,25 @@ export function createClaims({ db, engine, chat }) {
 
   const prompt = (maxTokens) => chat && ((text) => chat([{ role: "user", content: text }], maxTokens));
 
-  // A saved answer is a convenience. If it cannot be stored, the reading itself is still good.
-  const cache = {
-    get: (key) => db.aiRuns.get(key),
-    set: (key, kind, answer) => db.aiRuns.set(key, kind, answer).catch((error) =>
-      console.error("An AI answer could not be saved:", error.code ?? error.name)),
-  };
+  // Answers about the sample files are recorded in the database. Answers about a file a person uploaded stay in memory for a few
+  // minutes (so going back costs no second request) and are never written to the database: a name the masking missed
+  // would otherwise outlive "Delete my data".
+  const uploaded = new Memo({ max: 200, ttlMs: 15 * MINUTE });
+  const cacheFor = (persist) => ({
+    get: async (key) => uploaded.get(key) ?? db.aiRuns.get(key),   // a recorded answer matches only a file with a sample's exact text
+    set: async (key, kind, answer) => {
+      if (!persist) { uploaded.set(key, answer); return; }
+      // A saved answer is a convenience. If it cannot be stored, the reading itself is still good.
+      await db.aiRuns.set(key, kind, answer).catch((error) =>
+        console.error("An AI answer could not be saved:", error.code ?? error.name));
+    },
+  });
 
   async function readPolicyFile({ file, patient, useAi }) {
+    const cache = cacheFor(Boolean(file.label));   // only the sample policies have a label
     let pages;
     try {
-      pages = await engine.extractPdf(file.buffer);
+      pages = await engine.extractPdf(file.buffer, { maxPages: MAX_POLICY_PAGES });
     } catch (error) {
       throw unreadable(error, "We could not read this policy PDF.");
     }
@@ -92,7 +103,8 @@ export function createClaims({ db, engine, chat }) {
   })));
 
   /** The AI reading for one claim. The same file is read once, even when two scenarios contain it. */
-  function documentReader({ names, useAi }) {
+  function documentReader({ names, useAi, persist }) {
+    const cache = cacheFor(persist);
     const seen = new Map();
     return (items) => Promise.all(items.map(({ key, parsed }) => {
       if (!seen.has(key)) {
@@ -113,7 +125,7 @@ export function createClaims({ db, engine, chat }) {
     // Open every file before asking the model anything, so a broken file does not cost a request.
     const parsed = await parseAll(files ?? (await sampleDocuments(scenario)));
     const { policy, clauses } = await readPolicy({ file: policyFile, patient, useAi });
-    const read = documentReader({ names: [patient, ...policy.facts.insured_persons], useAi });
+    const read = documentReader({ names: [patient, ...policy.facts.insured_persons], useAi, persist: !files });
 
     const documents = await read(parsed);
     const { findings, score, checklist } = check(documents, policy.facts, patient);
@@ -124,6 +136,8 @@ export function createClaims({ db, engine, chat }) {
       compare = { score: before.score, ...before.checklist };
     }
 
+    const draft = { policy, documents, findings };
+    const exposure = buildExposure(draft, clauses);
     return db.claims.create({
       patient,
       scenario,
@@ -138,6 +152,9 @@ export function createClaims({ db, engine, chat }) {
         .reduce((sum, finding) => sum + (finding.amount ?? 0), 0),
       unread_documents: useAi ? documents.filter((d) => d.readable && !d.evidence.length).map((d) => d.name) : [],
       compare,
+      network: verifyNetwork(documents, policy.policy_name, await registry()),
+      stakes: { ...stakesOf(documents, findings), expected_deduction: exposure.total_low, deduction_max: exposure.total_high },
+      exposure,
     }, clauses);
   }
 
@@ -165,8 +182,22 @@ export function createClaims({ db, engine, chat }) {
     return result;
   }
 
+  /** The room simulator for a claim. Returns null when the claim does not exist (any more). */
+  async function simulate(claimId, { rate, days } = {}) {
+    const claim = await db.claims.find(claimId);
+    const stored = claim && (await db.claims.findPolicy(claimId));
+    if (!claim || !stored) return null;
+    const setup = roomSetup(claim, stored.clauses);
+    if (!setup.available) return { setup };
+    const useRate = rate ?? setup.bill?.rate ?? setup.limit;
+    const useDays = days ?? setup.bill?.days ?? 3;
+    const result = simulateRoom(setup, { rate: useRate, days: useDays });
+    return { setup, result, curve: roomCurve(setup, result.days) };
+  }
+
   async function removeClaim(id) {
     answers.delete(id);
+    uploaded.clear();   // nothing about anyone's uploads should outlive a deletion
     return db.claims.remove(id);
   }
 
@@ -174,5 +205,5 @@ export function createClaims({ db, engine, chat }) {
     patient: claim.patient, facts: claim.policy.facts, docs: claim.documents, findings: claim.findings, score: claim.score,
   });
 
-  return { readPolicy, createClaim, ask, removeClaim, buildPacket };
+  return { readPolicy, createClaim, ask, simulate, removeClaim, buildPacket };
 }
