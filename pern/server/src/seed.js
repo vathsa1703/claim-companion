@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import { POLICIES, sampleDocuments, samplePolicy, SCENARIOS } from "./samples.js";
 
 const RUNS = new URL("../../fixtures/ai_runs.json", import.meta.url);
+const KEYED_RUNS = ["letter_runs", "request_runs"].map((name) => new URL(`../../fixtures/${name}.json`, import.meta.url));
 
 /**
  * Store the recorded (masked) AI answers for the sample files, so the demo works without a model.
@@ -39,6 +40,12 @@ export async function seed({ db, engine }) {
       await save(`${id}/${name}`, "document", async () =>
         engine.documentCacheKey((await engine.parseDocument(name, buffer)).text));
     }
+  }
+  // Answers recorded for the sample insurer letter and the claim request letters carry their own key (it depends on the prompt, so a changed prompt just asks again).
+  for (const run of (await Promise.all(KEYED_RUNS.map(async (file) => JSON.parse(await readFile(file, "utf8")).map((r) => r))) ).flat()) {
+    if (done.has(run.key)) continue;
+    done.add(run.key);
+    if (await db.aiRuns.restore(run.key, run.kind, run.answer)) added++;
   }
   return { added, skipped };
 }

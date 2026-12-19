@@ -2,7 +2,10 @@ import { createHash } from "node:crypto";
 import { UserError } from "./errors.js";
 import { limiter } from "./limit.js";
 import { Memo } from "./memo.js";
-import { sampleDocuments, networkRegistry } from "./samples.js";
+import { sampleDocuments, sampleLetter, networkRegistry } from "./samples.js";
+import { decodeLetter } from "./letters.js";
+import { draftRequest, filingChecklist, labelOf, orderOf } from "./claimRequest.js";
+import { buildBundle } from "./bundle.js";
 import { verifyNetwork, stakesOf } from "./network.js";
 import { buildExposure, roomSetup, simulateRoom, roomCurve } from "./exposure.js";
 
@@ -10,6 +13,9 @@ const POLICY_TOKENS = 1500;
 const DOCUMENT_TOKENS = 1800;
 const MINUTE = 60_000;
 const MAX_POLICY_PAGES = 200;
+const LETTER_TOKENS = 1800;
+const MAX_LETTER_PAGES = 6;
+const REQUEST_TOKENS = 700;
 
 /** The engine's own errors carry a status and a sentence for the user (password, damaged file, no OCR installed). */
 const unreadable = (error, sentence) => (error.status
@@ -195,6 +201,60 @@ export function createClaims({ db, engine, chat, registry = networkRegistry }) {
     return { setup, result, curve: roomCurve(setup, result.days) };
   }
 
+  /**
+   * Decode an insurer's letter against a claim's policy. `file` is an upload, or left out for the sample letter.
+   * `emit` hears about each stage as it happens. Returns null when the claim does not exist (any more).
+   */
+  async function decode({ claimId, file = null, language = "English", useAi, emit }) {
+    const claim = await db.claims.find(claimId);
+    const stored = claim && (await db.claims.findPolicy(claimId));
+    if (!claim || !stored) return null;
+    const letter = file ?? (await sampleLetter());
+    let pages;
+    try {
+      pages = await engine.extractPdf(letter.buffer, { maxPages: MAX_LETTER_PAGES });
+    } catch (error) {
+      throw unreadable(error, "We could not read this letter PDF.");
+    }
+    const text = pages.join("\n");
+    if (!text.trim()) throw new UserError(400, "This letter has no readable text. Please upload the original PDF, not a scan.");
+    const setup = roomSetup(claim, stored.clauses);
+    return slot(() => decodeLetter({
+      text, claim, clauses: stored.clauses, index: new engine.PolicyIndex(stored.clauses), setup,
+      chat: prompt(LETTER_TOKENS), cache: useAi ? cacheFor(!file) : null, useAi,
+      language, names: [claim.patient, ...(claim.policy.facts.insured_persons ?? [])], emit,
+    }));
+  }
+
+  /** The filing checklist and the drafted request letter for a claim. Null when the claim does not exist (any more). */
+  async function claimRequest(claimId, { useAi }) {
+    const claim = await db.claims.find(claimId);
+    if (!claim) return null;
+    const draft = await slot(() => draftRequest({
+      claim, chat: prompt(REQUEST_TOKENS), cache: useAi ? cacheFor(Boolean(claim.scenario)) : null, useAi,
+    }));
+    return { ...draft, checklist: filingChecklist(claim) };
+  }
+
+  /**
+   * The claim-ready PDF. `files` are the documents again (they are never stored here); a sample claim needs none.
+   * Returns null when the claim does not exist (any more).
+   */
+  async function bundle(claimId, { files, subject, body }) {
+    const claim = await db.claims.find(claimId);
+    if (!claim) return null;
+    const source = files ?? (claim.scenario ? await sampleDocuments(claim.scenario) : null);
+    if (!source?.length) throw new UserError(400, "Please add your documents again. They are not kept on the server.");
+    const typeOf = new Map(claim.documents.map((d) => [d.name, d.doc_type]));
+    const enclosures = source
+      .map(({ name, buffer }) => ({ name, buffer, type: typeOf.get(name) ?? null }))
+      .sort((a, b) => orderOf(a.type) - orderOf(b.type) || a.name.localeCompare(b.name))
+      .map((e) => ({ ...e, label: labelOf(e.type) }));
+    const text = (value, fallback) => (typeof value === "string" && value.trim() ? value.trim() : fallback);
+    const draft = await draftRequest({ claim, useAi: false });
+    return buildBundle({ subject: text(subject, draft.subject), body: text(body, draft.body), enclosures });
+  }
+
   async function removeClaim(id) {
     answers.delete(id);
     uploaded.clear();   // nothing about anyone's uploads should outlive a deletion
@@ -205,5 +265,5 @@ export function createClaims({ db, engine, chat, registry = networkRegistry }) {
     patient: claim.patient, facts: claim.policy.facts, docs: claim.documents, findings: claim.findings, score: claim.score,
   });
 
-  return { readPolicy, createClaim, ask, simulate, removeClaim, buildPacket };
+  return { readPolicy, createClaim, ask, simulate, decode, claimRequest, bundle, removeClaim, buildPacket };
 }

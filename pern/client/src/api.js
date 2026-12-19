@@ -56,3 +56,50 @@ export async function deleteClaim(claimId) {
 export const simulateRoom = (claimId, body = {}) => json(`/claims/${claimId}/room`, {
   method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
 });
+
+/**
+ * Decode the insurer's letter for a claim. The server answers one JSON object per line: a `step` for each stage as it
+ * happens, then the `result`. `onStep` hears each stage. Leave `file` out for the sample letter.
+ */
+export async function decodeLetter(claimId, { file, language, useAi, onStep, signal }) {
+  const data = new FormData();
+  data.append('language', language);
+  data.append('use_ai', useAi);
+  if (file) data.append('letter', file);
+  const response = await request(`/claims/${claimId}/letter`, { method: 'POST', body: data, signal });
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let pending = '', result = null;
+  const take = (line) => {
+    if (!line.trim()) return;
+    const part = JSON.parse(line);
+    if (part.step) onStep?.(part.step);
+    else if (part.error) throw new Error(part.error);
+    else if (part.result) result = part.result;
+  };
+  for (;;) {
+    const { done, value } = await reader.read();
+    pending += decoder.decode(value, { stream: !done });
+    const lines = pending.split('\n');
+    pending = lines.pop();
+    lines.forEach(take);
+    if (done) break;
+  }
+  take(pending);
+  if (!result) throw new Error(UNKNOWN);
+  return result;
+}
+
+/** The filing checklist and the drafted request letter for a claim. */
+export const requestDraft = (claimId, useAi) => json(`/claims/${claimId}/request`, {
+  method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ use_ai: useAi }),
+});
+
+/** The claim-ready PDF. The documents are sent again because the server keeps none; a sample claim needs none. */
+export async function getBundle(claimId, { subject, body, files = [] }) {
+  const data = new FormData();
+  data.append('subject', subject);
+  data.append('body', body);
+  for (const file of files) data.append('documents', file);
+  return (await request(`/claims/${claimId}/bundle`, { method: 'POST', body: data })).blob();
+}

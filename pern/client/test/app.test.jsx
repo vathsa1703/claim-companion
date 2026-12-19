@@ -87,7 +87,7 @@ describe('the main flow', () => {
     expect(page()).toContain('Solved:Discharge date mismatch');
 
     await press('Get my claim packet');
-    await press('Download claim packet (PDF)');
+    await press('Download review packet (PDF)');
     await waitFor(() => expect(calls.some((c) => c.url.endsWith('/packet.pdf'))).toBe(true));
 
     await user.click(screen.getByRole('radio', { name: /Hindi/ }));
@@ -207,7 +207,7 @@ describe('when something goes wrong', () => {
     render(<App />);
     await toChecklist();
     await press('Go to the claim packet');
-    await press('Download claim packet (PDF)');
+    await press('Download review packet (PDF)');
     await press('Check the documents again');
     await screen.findByText('What is inside');
     expect(claimsIn(calls)).toHaveLength(2);

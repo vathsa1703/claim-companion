@@ -305,3 +305,38 @@ code { background: var(--page); padding: 1px 5px; border-radius: 4px; font-size:
 @media (min-width: 1000px) and (min-height: 600px) {
   body { background: #dfe8f3; }
 }
+
+/* The insurer's letter, decoded */
+.row-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 8px; }
+.row-buttons button { flex: 1 1 220px; }
+.letter-entry button { margin-top: 8px; }
+.trail ol { margin: 0; padding: 0; }
+.trail li { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; }
+.trail li > span:last-child { display: flex; flex-direction: column; }
+.trail li.done { color: var(--muted); }
+.trail li.now .strong { color: var(--ink); }
+.stamp { display: inline-block; padding: 1px 7px; margin-right: 4px; border-radius: 6px; font-size: .72rem; font-weight: 800; letter-spacing: .03em; vertical-align: 1px; }
+.stamp.ai { background: var(--navy); color: #fff; }
+.stamp.code { background: var(--cyan); color: #00263f; }
+.summary-letter .figures { display: flex; gap: 28px; flex-wrap: wrap; margin-bottom: 8px; }
+.summary-letter .figures div { display: flex; flex-direction: column; }
+.summary-letter .figures b { font-size: 1.7rem; color: var(--navy); }
+.section-title { margin: 18px 4px 8px; }
+.stack { display: flex; flex-direction: column; gap: var(--gap); margin: 0; padding: 0; }
+.deduction .top { display: flex; gap: 10px; align-items: baseline; }
+.deduction .amount { font-size: 1.2rem; color: var(--navy); }
+.deduction p { margin: 6px 0; }
+.quote { font-style: italic; }
+.rejected-claim { display: flex; flex-direction: column; padding: 8px 0; border-top: 1px solid var(--line); }
+.honest { margin: 10px 4px 0; }
+textarea#reply { width: 100%; font: inherit; padding: 10px; border: 1px solid var(--line); border-radius: 12px; margin: 6px 0 10px; resize: vertical; }
+.step-line { display: flex; flex-direction: column; padding: 6px 0; border-top: 1px solid var(--line); }
+
+/* Send your claim */
+.file-claim h3 { margin: 16px 0 6px; font-size: 1rem; }
+.file-claim input[type=text], .file-claim textarea { width: 100%; font: inherit; padding: 10px; border: 1px solid var(--line); border-radius: 12px; margin: 4px 0 10px; }
+.file-claim textarea { resize: vertical; }
+.file-claim .primary { margin-top: 4px; }
+.stack.tight { gap: 8px; }
+.check-row { display: flex; gap: 10px; align-items: flex-start; flex-wrap: wrap; }
+.check-row .chip { flex: none; }

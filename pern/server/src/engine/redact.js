@@ -172,6 +172,16 @@ export class Redactor {
     return text;
   }
 
+  /** Mask the strings inside a parsed JSON value (not its text: an escaped "\\n" would hide the start of a name). */
+  redactObj(value) {
+    if (typeof value === "string") return this.redact(value);
+    if (Array.isArray(value)) return value.map((x) => this.redactObj(x));
+    if (value && typeof value === "object") {
+      return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, this.redactObj(v)]));
+    }
+    return value;
+  }
+
   /** Restore placeholders inside a parsed JSON value (strings, arrays, objects). */
   restoreObj(value) {
     if (typeof value === "string") return this.restore(value);

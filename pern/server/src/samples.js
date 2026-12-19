@@ -30,6 +30,9 @@ export async function sampleDocuments(scenario) {
   return Promise.all(names.map((name) => load(scenario, name)));
 }
 
+/** The fictional settlement letter used by the demo. */
+export const sampleLetter = () => load("letters", "settlement_letter.pdf");
+
 let registry;
 /** The network list (a fictional demo file), read once. */
 export async function networkRegistry() {

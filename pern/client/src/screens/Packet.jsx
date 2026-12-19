@@ -5,10 +5,11 @@ import ClaimLoading from '../components/ClaimLoading.jsx';
 import { ErrorNotice } from '../components/Notice.jsx';
 import AskPolicy from '../components/AskPolicy.jsx';
 import DeleteData from '../components/DeleteData.jsx';
+import FileClaim from '../components/FileClaim.jsx';
 import { getPacket } from '../api.js';
 import { count } from '../format.js';
 
-export default function Packet({ moveFocus, claim, useAi, onDelete, onRestart }) {
+export default function Packet({ moveFocus, claim, choices, useAi, onDelete, onRestart, onLetter }) {
   const { data } = claim;
   const [error, setError] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -35,7 +36,7 @@ export default function Packet({ moveFocus, claim, useAi, onDelete, onRestart })
     <Screen title="Your claim packet" moveFocus={moveFocus} busy={claim.loading}
       dock={data && (
         <button className="primary" onClick={download} aria-disabled={busy}>
-          <Icon name="download" />{busy ? 'Preparing the PDF' : 'Download claim packet (PDF)'}
+          <Icon name="download" />{busy ? 'Preparing the PDF' : 'Download review packet (PDF)'}
         </button>
       )}>
       {claim.error && <ErrorNotice error={claim.error} onRetry={claim.retry} />}
@@ -44,6 +45,13 @@ export default function Packet({ moveFocus, claim, useAi, onDelete, onRestart })
       {data && (
         <>
           <Contents claim={data} />
+          <FileClaim key={data.id} claimId={data.id} useAi={useAi} onExpired={checkAgain}
+            files={choices.docs === 'upload' ? choices.files : []} />
+          <section className="card letter-entry">
+            <h2>Got a reply from your insurer?</h2>
+            <p className="small">The AI reads the settlement letter, explains each deduction against your policy, and drafts your reply. Code checks every quote.</p>
+            <button className="secondary" onClick={onLetter}><Icon name="file" />Decode the insurer's letter</button>
+          </section>
           <AskPolicy key={data.id} claimId={data.id} useAi={useAi} onExpired={checkAgain} />
           <section className="card">
             <h2>Your data</h2>

@@ -12,9 +12,10 @@ import Documents from './screens/Documents.jsx';
 import Reading from './screens/Reading.jsx';
 import Checklist from './screens/Checklist.jsx';
 import Packet from './screens/Packet.jsx';
+import Letter from './screens/Letter.jsx';
 
 // Seven screens, five steps: choosing a policy and reading it are one step, and so are the documents.
-const STEP = { payment: 1, policy: 2, terms: 2, documents: 3, reading: 3, checklist: 4, packet: 5 };
+const STEP = { payment: 1, policy: 2, terms: 2, documents: 3, reading: 3, checklist: 4, packet: 5, letter: 5 };
 
 /** Everything the user picks. All results are worked out from this. */
 const FIRST_CHOICES = {
@@ -52,7 +53,7 @@ export default function App() {
   const payments = useResult('payments ' + optIn, () => api.getPayments(optIn));
   payments.previous = payments.peek('payments ' + !optIn);
   const policy = useResult(policyKey(choices), () => api.readPolicy(choices), screen === 'terms');
-  const claim = useResult(claimKey(choices), createClaim, ['reading', 'checklist', 'packet'].includes(screen));
+  const claim = useResult(claimKey(choices), createClaim, ['reading', 'checklist', 'packet', 'letter'].includes(screen));
 
   // Every claim the server stored for this visitor, so that "Delete my data" removes all of them.
   // The ids are also in the browser's storage, for claims made before a page reload.
@@ -116,7 +117,8 @@ export default function App() {
         onFixed={() => show('checklist', 'fixed')} onFirst={() => show('checklist', 'with_issues')}
         onDocuments={() => go('documents')} onNext={() => show('packet')} />
     ),
-    packet: () => <Packet {...common} onDelete={deleteEverything} onRestart={startAgain} />,
+    packet: () => <Packet {...common} onDelete={deleteEverything} onRestart={startAgain} onLetter={() => go('letter')} />,
+    letter: () => <Letter {...common} onExpired={() => go('documents')} />,
   };
 
   return (

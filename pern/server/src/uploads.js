@@ -8,19 +8,23 @@ const PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 const JPG = Buffer.from([0xff, 0xd8, 0xff]);
 
 // Uploads stay in memory. They are never written to disk.
-const upload = multer({
+const uploader = (fieldSize) => multer({
   storage: multer.memoryStorage(),
   defParamCharset: "utf8", // so Hindi and Kannada file names arrive intact
-  limits: { fileSize: MAX_MB * 1024 * 1024, files: MAX_DOCUMENTS + 1, fields: 10, fieldSize: 1000, parts: 30 },
+  limits: { fileSize: MAX_MB * 1024 * 1024, files: MAX_DOCUMENTS + 1, fields: 10, fieldSize, parts: 30 },
 });
+const upload = uploader(1000);
 
 /** Express middleware that turns multer's errors into plain sentences. */
-function receive(fields) {
-  const parse = upload.fields(fields);
+function receive(fields, from = upload) {
+  const parse = from.fields(fields);
   return (req, res, next) => parse(req, res, (error) => next(error && plainError(error)));
 }
 
 export const policyUpload = receive([{ name: "policy", maxCount: 1 }]);
+export const letterUpload = receive([{ name: "letter", maxCount: 1 }]);
+// The edited letter travels with the documents when the claim PDF is built.
+export const bundleUpload = receive([{ name: "documents", maxCount: MAX_DOCUMENTS }], uploader(8000));
 export const claimUpload = receive([{ name: "policy", maxCount: 1 }, { name: "documents", maxCount: MAX_DOCUMENTS }]);
 
 function plainError(error) {
@@ -60,6 +64,7 @@ function cleanName(original, extension) {
 }
 
 export const policyFile = (file) => checkedFile(file, ["pdf"], "PDF");
+export const letterFile = (file) => checkedFile(file, ["pdf"], "PDF");
 
 /** Two files with the same name get "(2)" so the findings can tell them apart. */
 export function documentFiles(files) {

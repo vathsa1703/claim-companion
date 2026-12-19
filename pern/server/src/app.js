@@ -6,7 +6,7 @@ import { createClaims } from "./claims.js";
 import { UserError } from "./errors.js";
 import { PATIENTS, POLICIES, samplePolicy, SCENARIOS } from "./samples.js";
 import { security } from "./security.js";
-import { claimUpload, documentFiles, policyFile, policyUpload } from "./uploads.js";
+import { bundleUpload, claimUpload, documentFiles, letterFile, letterUpload, policyFile, policyUpload } from "./uploads.js";
 
 const CLIENT = fileURLToPath(new URL("../../client/dist", import.meta.url));
 const LANGUAGES = ["English", "Hindi", "Kannada"];
@@ -91,6 +91,53 @@ export function createApp({ db, engine, chat = null, clientDir = CLIENT }) {
     const out = UUID.test(req.params.id) ? await claims.simulate(req.params.id, { rate: pick(body.rate), days: pick(body.days) }) : null;
     if (!out) throw new UserError(404, CLAIM_NOT_FOUND);
     res.json(out);
+  });
+
+  api.post("/claims/:id/request", async (req, res) => {
+    const useAi = readUseAi(req.body);
+    const out = UUID.test(req.params.id) ? await claims.claimRequest(req.params.id, { useAi }) : null;
+    if (!out) throw new UserError(404, CLAIM_NOT_FOUND);
+    res.json(out);
+  });
+
+  // The claim-ready PDF. The documents come with the request (they are never kept), and so does the letter as edited.
+  api.post("/claims/:id/bundle", bundleUpload, async (req, res) => {
+    const uploads = req.files?.documents;
+    const text = (value, max) => (typeof value === "string" ? value.slice(0, max) : undefined);
+    const pdf = UUID.test(req.params.id) ? await claims.bundle(req.params.id, {
+      files: uploads && documentFiles(uploads), subject: text(req.body?.subject, 200), body: text(req.body?.body, 4000),
+    }) : null;
+    if (!pdf) throw new UserError(404, CLAIM_NOT_FOUND);
+    res.type("application/pdf").attachment("claim_ready.pdf").send(pdf);
+  });
+
+  // The letter is decoded in stages, and each stage is sent as it happens (one JSON object per line), so the screen shows real progress.
+  api.post("/claims/:id/letter", letterUpload, async (req, res) => {
+    const body = req.body ?? {};
+    const language = oneOf(LANGUAGES, body.language ?? "English", "Please choose English, Hindi or Kannada.");
+    const useAi = readUseAi(body);
+    const upload = req.files?.letter?.[0];
+    const file = upload ? letterFile(upload) : null;
+    if (!UUID.test(req.params.id)) throw new UserError(404, CLAIM_NOT_FOUND);
+    let started = false;
+    const send = (object) => { started = true; res.write(JSON.stringify(object) + "\n"); };
+    try {
+      const result = await claims.decode({
+        claimId: req.params.id, file, language, useAi,
+        emit: (step) => {
+          if (!started) res.status(200).type("application/x-ndjson").set("X-Accel-Buffering", "no").flushHeaders();
+          send({ step });
+        },
+      });
+      if (!result) throw new UserError(404, CLAIM_NOT_FOUND);
+      if (!started) res.status(200).type("application/x-ndjson");
+      send({ result });
+      res.end();
+    } catch (error) {
+      if (!started) throw error;   // nothing sent yet: the normal error answer
+      send({ error: error instanceof UserError ? error.message : "Something went wrong on our side. Please try again." });
+      res.end();
+    }
   });
 
   api.post("/ask", async (req, res) => {

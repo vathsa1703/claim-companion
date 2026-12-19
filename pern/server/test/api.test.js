@@ -339,6 +339,108 @@ describe.skipIf(!db)("API with the real engine and the saved AI runs (needs Post
     expect(body.compare).toEqual(scenario === "fixed" ? before : null);
   }, 30_000);
 
+  describe("the insurer's letter", () => {
+    const sentence = (res, status, pattern) => {
+      expect(res.status).toBe(status);
+      expect(res.body.error).toMatch(pattern);
+    };
+    const lines = (res) => res.body.trim().split("\n").map((l) => JSON.parse(l));
+    const asText = (req) => req.buffer(true).parse((res, done) => { let d = ""; res.on("data", (c) => { d += c; }); res.on("end", () => done(null, d)); });
+    const claimOf = async () => (await post(app, "/api/claims",
+      { patient: "Ramesh Kumar", policy_id: "secure_care_plus", scenario: "with_issues", use_ai: "true" })).body;
+
+    it("decodes the sample letter against the claim, one stage at a time, with no model", async () => {
+      const claim = await claimOf();
+      const res = await asText(post(app, `/api/claims/${claim.id}/letter`, { use_ai: "false" }));
+      expect(res.status).toBe(200);
+      expect(res.headers["content-type"]).toMatch(/ndjson/);
+      const parts = lines(res);
+      expect(parts.slice(0, -1).every((p) => p.step)).toBe(true);
+      const { result } = parts.at(-1);
+      expect(result.mode).toBe("rules");
+      expect(result.items.filter((i) => i.kind === "deduction").map((i) => i.amount)).toEqual([12450, 3200, 2800, 2140]);
+      expect(result.payable.value).toBe(38800);
+      expect(result.checks[1]).toMatchObject({ status: "agrees", text: expect.stringContaining("Rs 12,450") });
+      expect(result.reply).toContain("Ramesh Kumar");
+    });
+    it("uses the recorded AI answers for the sample letter, in English and Hindi, with no model", async () => {
+      const claim = await claimOf();
+      for (const language of ["English", "Hindi"]) {
+        const res = await asText(post(app, `/api/claims/${claim.id}/letter`, { use_ai: "true", language }));
+        const { result } = lines(res).at(-1);
+        expect(result).toMatchObject({ mode: "ai-cached", explanation_from_ai: true, reply_from_ai: true, guards: [], rejected: [] });
+        expect(result.analysis.map((a) => a.verdict)).toEqual(["valid", "valid", "questionable", "valid"]);
+        expect(result.analysis.every((a) => a.verdict === "questionable" || a.clause?.quote)).toBe(true);
+        expect(result.reply).toContain("Ramesh Kumar");
+        expect(result.reply).not.toMatch(/\[[A-Z_ 0-9]+\]/);
+      }
+    });
+    it("asks for a claim that exists", async () => {
+      const res = await post(app, "/api/claims/00000000-0000-4000-8000-000000000000/letter", {});
+      sentence(res, 404, /could not find this claim/);
+      sentence(await post(app, "/api/claims/not-an-id/letter", {}), 404, /could not find this claim/);
+    });
+    it("refuses a letter that is not a PDF", async () => {
+      const claim = await claimOf();
+      sentence(await post(app, `/api/claims/${claim.id}/letter`, {}, [["letter", Buffer.from("hello"), "letter.pdf"]]), 400, /not a PDF/);
+    });
+    it("checks the language", async () => {
+      const claim = await claimOf();
+      sentence(await post(app, `/api/claims/${claim.id}/letter`, { language: "Klingon" }), 400, /English, Hindi or Kannada/);
+    });
+  });
+
+  describe("filing the claim", () => {
+    const sentence = (res, status, pattern) => { expect(res.status).toBe(status); expect(res.body.error).toMatch(pattern); };
+    const asBytes = (req) => req.buffer(true).parse((res, done) => { const c = []; res.on("data", (x) => c.push(x)); res.on("end", () => done(null, Buffer.concat(c))); });
+    const sampleClaim = async (scenario = "fixed") => (await post(app, "/api/claims",
+      { patient: "Ramesh Kumar", policy_id: "secure_care_plus", scenario, use_ai: "true" })).body;
+
+    it("gives the checklist and a code-written letter when AI is off", async () => {
+      const claim = await sampleClaim();
+      const { status, body } = await request(app).post(`/api/claims/${claim.id}/request`).send({ use_ai: false });
+      expect(status).toBe(200);
+      expect(body).toMatchObject({ from_ai: false, checklist: { claimed: { total: 59390 }, deadline: { iso: "2027-01-26" }, blockers: [] } });
+      expect(body.body).toContain("Rs 59,390");
+      expect(body.checklist.documents.find((d) => d.name === "claim form").status).toBe("you_add");
+    });
+    it("uses the recorded AI draft of the request letter, with no model, for both sample policies", async () => {
+      for (const policy_id of ["health_shield", "secure_care_plus"]) {
+        const claim = (await post(app, "/api/claims", { patient: "Ramesh Kumar", policy_id, scenario: "fixed", use_ai: "true" })).body;
+        const { body } = await request(app).post(`/api/claims/${claim.id}/request`).send({ use_ai: true });
+        expect(body).toMatchObject({ from_ai: true, mode: "ai-cached", guard: null });
+        expect(body.body).toContain("Ramesh Kumar");
+        expect(body.body).toContain(claim.policy.facts.policy_number);
+        expect(body.body).toContain("Rs 59,390");
+      }
+    });
+    it("builds one claim-ready PDF from a sample claim: the letter, then every document", async () => {
+      const claim = await sampleClaim();
+      const res = await asBytes(post(app, `/api/claims/${claim.id}/bundle`, { subject: "Claim", body: "Dear Sir or Madam,\n\nPlease find the documents.\n\nRegards,\nRamesh Kumar" }));
+      expect(res.status).toBe(200);
+      expect(res.headers["content-type"]).toMatch(/pdf/);
+      const { PDFDocument } = await import("pdf-lib");
+      const pages = (await PDFDocument.load(res.body)).getPageCount();
+      expect(pages).toBeGreaterThanOrEqual(1 + 6 * 2 - 1);   // the letter, and a divider before each PDF
+    });
+    it("needs the documents again for uploaded claims, because it keeps none", async () => {
+      const policy = await samplePolicy("secure_care_plus");
+      const docs = await sampleDocuments("fixed");
+      const claim = (await post(app, "/api/claims", { patient: "Ramesh Kumar", use_ai: "true" },
+        [["policy", policy.buffer, policy.name], ...docs.map((d) => ["documents", d.buffer, d.name])])).body;
+      sentence(await post(app, `/api/claims/${claim.id}/bundle`, {}), 400, /add your documents again/);
+      const res = await asBytes(post(app, `/api/claims/${claim.id}/bundle`, {}, docs.map((d) => ["documents", d.buffer, d.name])));
+      expect(res.status).toBe(200);
+      expect(res.body.subarray(0, 5).toString()).toBe("%PDF-");
+    });
+    it("refuses a document that is not a PDF or photo, and an unknown claim", async () => {
+      const claim = await sampleClaim();
+      sentence(await post(app, `/api/claims/${claim.id}/bundle`, {}, [["documents", Buffer.from("hi"), "a.pdf"]]), 400, /not a PDF, PNG or JPG/);
+      sentence(await post(app, "/api/claims/00000000-0000-4000-8000-000000000000/bundle", {}), 404, /could not find this claim/);
+      sentence(await post(app, "/api/claims/not-an-id/request", {}), 404, /could not find this claim/);
+    });
+  });
+
   it("reads uploaded copies of the samples the same way", async () => {
     const policy = await samplePolicy("secure_care_plus");
     const { body } = await post(app, "/api/claims", { patient: "Ramesh Kumar", use_ai: "true" }, [

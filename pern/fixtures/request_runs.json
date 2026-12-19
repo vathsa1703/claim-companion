@@ -1,0 +1,20 @@
+[
+  {
+    "kind": "document",
+    "sample": "claim request",
+    "key": "request_6be26a9b3b2dddd0",
+    "answer": {
+      "body": "Dear Sir or Madam,\n\nI am writing to request reimbursement of my recent hospitalisation under policy number [POLICY_NO]. The patient, [NAME_1], was admitted on 08 Dec 2026 and discharged on 11 Dec 2026. The total amount claimed is Rs 59,390, comprising a hospital bill of Rs 57,250 and a pharmacy bill of Rs 2,140. The relevant documents are enclosed.\n\nThank you for your assistance.\n\nRegards,\n[NAME_1]",
+      "subject": "Reimbursement Request – Hospital Claim"
+    }
+  },
+  {
+    "kind": "document",
+    "sample": "claim request",
+    "key": "request_b600fa3830171a16",
+    "answer": {
+      "body": "Dear Sir or Madam,\n\nI am writing to request reimbursement of my hospital expenses incurred during my admission from 08 Dec 2026 to 12 Dec 2026. The total amount claimed is Rs 59,390, comprising a hospital bill of Rs 57,250 and a pharmacy bill of Rs 2,140. My policy number is [POLICY_NO] and the patient is [NAME_1]. The relevant documents are enclosed.\n\nRegards,\n[NAME_1]",
+      "subject": "Reimbursement Request – Claim for Hospitalisation"
+    }
+  }
+]

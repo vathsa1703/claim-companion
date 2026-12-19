@@ -1,0 +1,145 @@
+[
+  {
+    "kind": "document",
+    "sample": "letters/settlement_letter.pdf",
+    "key": "letter_analyse_19a1bc10bc6bb31e",
+    "answer": {
+      "items": [
+        {
+          "id": 1,
+          "ask": "Please explain how the proportionate reduction of Rs 12,450 was calculated.",
+          "why": "The clause caps room rent and requires proportional reduction when a higher‑priced room is selected.",
+          "clause": "2.1",
+          "verdict": "valid",
+          "clause_quote": "Accommodation charges, covering room, boarding and nursing, are admissible up to a ceiling of 1.5% of the Basic Cover for every day of stay. Where a costlier room is chosen, other charges are reduced in the same ratio."
+        },
+        {
+          "id": 2,
+          "ask": "Kindly confirm that the items amounting to Rs 3,200 are covered under the non‑admissible schedule.",
+          "why": "These consumables are listed in the Schedule of Non‑Admissible Items, so they are not payable.",
+          "clause": "Annex I",
+          "verdict": "valid",
+          "clause_quote": "Gloves, face masks, syringes, cotton, bandages, admission kit, attendant charges, toiletries, nebuliser kit."
+        },
+        {
+          "id": 3,
+          "ask": "Please provide the basis and criteria used to deem the Rs 2,800 laboratory tests non‑payable.",
+          "why": "The policy does not explicitly exclude laboratory tests that are unrelated to the treated condition.",
+          "clause": null,
+          "verdict": "questionable",
+          "clause_quote": null
+        },
+        {
+          "id": 4,
+          "ask": "Could you share the prescription that was missing for the pharmacy bill of Rs 2,140?",
+          "why": "The clause requires a doctor's prescription for medicines; its absence justifies the deduction.",
+          "clause": "4.1",
+          "verdict": "valid",
+          "clause_quote": "To claim reimbursement, lodge these documents: duly signed claim form; original itemised hospital bill; proof of payment; discharge summary; doctor's prescriptions for medicines bought; diagnostic reports."
+        }
+      ],
+      "reply": "Subject: Request for Clarification on Claim Deductions\n\nDear Sir/Madam,\n\nI hope you are well. I am writing regarding the recent settlement letter and would like clarification on the deduction of Rs 2,800 for laboratory tests, as the policy does not explicitly exclude such tests. Could you please provide the basis and criteria used for this deduction?\n\nAdditionally, please let me know if any further documents, such as the missing prescription for the pharmacy bill, are required from my side.\n\nThank you for your assistance.\n\nRegards, [NAME]",
+      "explanation": "आपके बीमा कंपनी ने चार खर्चों में कटौती की है। कमरे के किराए की कटौती नीति के अनुसार अधिक महंगे कमरे के लिए अनुपातिक कमी लागू करती है, इसलिए यह वैध है। दस्तावेज़ में सूचीबद्ध ग्लव्स, मास्क आदि गैर‑भुगतान योग्य वस्तुओं में आते हैं, इसलिए उनका कटौती भी सही है। प्रयोगशाला परीक्षणों के संबंध में नीति में स्पष्ट प्रावधान नहीं है, इसलिए इस कटौती को आप सवाल कर सकते हैं। दवाओं की रसीद नहीं मिलने पर दवा बिल की कटौती नीति के अनुसार वैध है।"
+    }
+  },
+  {
+    "kind": "document",
+    "sample": "letters/settlement_letter.pdf",
+    "key": "letter_analyse_5d59c2cea00b0dae",
+    "answer": {
+      "items": [
+        {
+          "id": 1,
+          "ask": "Please explain how the proportionate reduction of Rs 12,450 was calculated.",
+          "why": "The policy explicitly limits room rent and requires proportional reduction when a higher‑priced room is selected.",
+          "clause": "2.1",
+          "verdict": "valid",
+          "clause_quote": "Accommodation charges, covering room, boarding and nursing, are admissible up to a ceiling of 1.5% of the Basic Cover for every day of stay. Where a costlier room is chosen, other charges are reduced in the same ratio."
+        },
+        {
+          "id": 2,
+          "ask": "Kindly provide the full Schedule of Non‑Admissible Items referenced in the deduction.",
+          "why": "These items are listed in the Schedule of Non‑Admissible Items, which the policy states are not payable.",
+          "clause": "Annex I",
+          "verdict": "valid",
+          "clause_quote": "Gloves, face masks, syringes, cotton, bandages, admission kit, attendant charges, toiletries, nebuliser kit."
+        },
+        {
+          "id": 3,
+          "ask": "Please clarify the basis for denying Rs 2,800 of laboratory tests and confirm whether such tests are covered under the policy.",
+          "why": "The policy does not contain a specific clause that excludes laboratory tests unrelated to the treated condition.",
+          "clause": null,
+          "verdict": "questionable",
+          "clause_quote": null
+        },
+        {
+          "id": 4,
+          "ask": "Could you confirm the specific prescription that is missing for the Rs 2,140 pharmacy charge?",
+          "why": "The insurer requires a doctor's prescription for medicines, which was not provided for the pharmacy bill.",
+          "clause": "4.1",
+          "verdict": "valid",
+          "clause_quote": "To claim reimbursement, lodge these documents: duly signed claim form; original itemised hospital bill; proof of payment; discharge summary; doctor's prescriptions for medicines bought; diagnostic reports."
+        }
+      ],
+      "reply": "Subject: Request for Clarification on Claim Deductions\n\nDear Sir/Madam,\n\nI hope you are well. I have reviewed the settlement letter and would appreciate clarification on the following points:\n\n1. The basis for denying Rs 2,800 of laboratory tests, as the policy does not appear to exclude such tests.\n2. The detailed calculation used for the proportionate reduction of Rs 12,450 on room rent.\n3. A copy of the full Schedule of Non‑Admissible Items that includes the consumables listed.\n4. The specific doctor's prescription that is missing for the pharmacy charge of Rs 2,140.\n\nKindly provide the requested information at your earliest convenience.\n\nRegards, [NAME]",
+      "explanation": "The insurer has applied policy limits to your room rent, excluded consumables that are listed as non‑admissible, and rejected a pharmacy bill because the required prescription was not submitted. The deduction for laboratory tests is not clearly supported by any policy clause, so it may be worth asking for clarification. Overall, the letter shows that most deductions follow the policy wording, but one item needs further explanation."
+    }
+  },
+  {
+    "kind": "document",
+    "sample": "letters/settlement_letter.pdf",
+    "key": "letter_read_952647891b50b7f5",
+    "answer": {
+      "items": [
+        {
+          "kind": "deduction",
+          "quote": "1. Room rent above eligible limit, proportionate reduction Rs 12,450",
+          "amount": 12450,
+          "reason": "Room rent exceeded eligible limit",
+          "description": "Room rent above eligible limit, proportionate reduction",
+          "reason_quote": "Reason: Room rent charged was Rs 6,000 per day against the eligible Rs 4,500 per day; other charges have been reduced in the same ratio."
+        },
+        {
+          "kind": "deduction",
+          "quote": "2. Consumables (gloves, syringes, masks) Rs 3,200",
+          "amount": 3200,
+          "reason": "Items listed as non‑admissible",
+          "description": "Consumables (gloves, syringes, masks)",
+          "reason_quote": "Reason: These items are listed as non-admissible items."
+        },
+        {
+          "kind": "deduction",
+          "quote": "3. Laboratory tests Rs 2,800",
+          "amount": 2800,
+          "reason": "Tests not related to condition treated",
+          "description": "Laboratory tests",
+          "reason_quote": "Reason: The tests are not related to the condition treated."
+        },
+        {
+          "kind": "deduction",
+          "quote": "4. Pharmacy bill dated 18/12/2026 Rs 2,140",
+          "amount": 2140,
+          "reason": "Prescription not received",
+          "description": "Pharmacy bill dated 18/12/2026",
+          "reason_quote": "Reason: The doctor's prescription for these medicines was not received."
+        },
+        {
+          "kind": "document_request",
+          "quote": "Please send the original prescription for the pharmacy bill dated 18/12/2026 within 15 days of this letter.",
+          "amount": null,
+          "reason": null,
+          "description": "Original prescription for the pharmacy bill dated 18/12/2026",
+          "reason_quote": null
+        }
+      ],
+      "payable": {
+        "quote": "Amount approved: Rs 38,800",
+        "value": 38800
+      },
+      "total_deducted": {
+        "quote": "Total deducted: Rs 20,590",
+        "value": 20590
+      }
+    }
+  }
+]
