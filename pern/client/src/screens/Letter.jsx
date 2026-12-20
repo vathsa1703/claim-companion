@@ -209,7 +209,7 @@ function Deduction({ item, analysis, check }) {
   const [tone, icon, label] = VERDICT[analysis?.verdict ?? 'unclear'];
   const [checkTone, checkIcon, checkLabel] = CHECK[check?.status ?? 'none'];
   return (
-    <li className="card deduction">
+    <li className="card letter-item">
       <div className="top">
         <span className="strong grow">{item.description}</span>
         <b className="amount">{rupees(item.amount)}</b>

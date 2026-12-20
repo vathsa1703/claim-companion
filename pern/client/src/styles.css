@@ -199,6 +199,8 @@ blockquote { background: var(--page); border-radius: 8px; padding: 8px 12px; fon
 .improved { background: rgb(255 255 255 / .12); border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; }
 .improved .strong { color: #8df0b1; }
 .improved ul { padding-left: 18px; }
+.improved .tally dd { color: #fff; }               /* the tally sits on the navy result card */
+.improved .small { color: #c9d9ef; }
 .before-now { display: flex; gap: 10px; margin: 8px 0 10px; }
 .before-now div { flex: 1; }
 .before-now dt { font-size: .88rem; color: #c9d9ef; }
@@ -323,10 +325,11 @@ code { background: var(--page); padding: 1px 5px; border-radius: 4px; font-size:
 .summary-letter .figures b { font-size: 1.7rem; color: var(--navy); }
 .section-title { margin: 18px 4px 8px; }
 .stack { display: flex; flex-direction: column; gap: var(--gap); margin: 0; padding: 0; }
-.deduction .top { display: flex; gap: 10px; align-items: baseline; }
-.deduction .amount { font-size: 1.2rem; color: var(--navy); }
-.deduction p { margin: 6px 0; }
+.letter-item .top { display: flex; gap: 10px; align-items: baseline; }
+.letter-item .amount { font-size: 1.2rem; color: var(--navy); }
+.letter-item p { margin: 6px 0; }
 .quote { font-style: italic; }
+.letter-item .quote { color: var(--muted); }
 .rejected-claim { display: flex; flex-direction: column; padding: 8px 0; border-top: 1px solid var(--line); }
 .honest { margin: 10px 4px 0; }
 textarea#reply { width: 100%; font: inherit; padding: 10px; border: 1px solid var(--line); border-radius: 12px; margin: 6px 0 10px; resize: vertical; }

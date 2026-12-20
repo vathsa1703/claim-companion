@@ -2,14 +2,14 @@ import { createHash } from "node:crypto";
 import { UserError } from "./errors.js";
 import { limiter } from "./limit.js";
 import { Memo } from "./memo.js";
-import { sampleDocuments, sampleLetter, networkRegistry } from "./samples.js";
+import { POLICIES, sampleDocuments, sampleLetter, networkRegistry } from "./samples.js";
 import { decodeLetter } from "./letters.js";
 import { draftRequest, filingChecklist, labelOf, orderOf } from "./claimRequest.js";
 import { buildBundle } from "./bundle.js";
 import { verifyNetwork, stakesOf } from "./network.js";
 import { buildExposure, roomSetup, simulateRoom, roomCurve } from "./exposure.js";
 
-const POLICY_TOKENS = 1500;
+const POLICY_TOKENS = 3000;   // the model thinks before it answers; at 1,500 some answers were cut off mid-JSON
 const DOCUMENT_TOKENS = 1800;
 const MINUTE = 60_000;
 const MAX_POLICY_PAGES = 200;
@@ -41,6 +41,9 @@ export function createClaims({ db, engine, chat, registry = networkRegistry }) {
   // minutes (so going back costs no second request) and are never written to the database: a name the masking missed
   // would otherwise outlive "Delete my data".
   const uploaded = new Memo({ max: 200, ttlMs: 15 * MINUTE });
+  // An answer may be kept only when nothing in the claim came from a person: sample documents AND a sample policy.
+  // (An upload's name always ends in .pdf, so it can never equal a sample's label.)
+  const allSamples = (claim) => Boolean(claim.scenario) && POLICIES.some((p) => p.label === claim.policy.policy_name);
   const cacheFor = (persist) => ({
     get: async (key) => uploaded.get(key) ?? db.aiRuns.get(key),   // a recorded answer matches only a file with a sample's exact text
     set: async (key, kind, answer) => {
@@ -221,7 +224,7 @@ export function createClaims({ db, engine, chat, registry = networkRegistry }) {
     const setup = roomSetup(claim, stored.clauses);
     return slot(() => decodeLetter({
       text, claim, clauses: stored.clauses, index: new engine.PolicyIndex(stored.clauses), setup,
-      chat: prompt(LETTER_TOKENS), cache: useAi ? cacheFor(!file) : null, useAi,
+      chat: prompt(LETTER_TOKENS), cache: useAi ? cacheFor(!file && allSamples(claim)) : null, useAi,
       language, names: [claim.patient, ...(claim.policy.facts.insured_persons ?? [])], emit,
     }));
   }
@@ -231,7 +234,7 @@ export function createClaims({ db, engine, chat, registry = networkRegistry }) {
     const claim = await db.claims.find(claimId);
     if (!claim) return null;
     const draft = await slot(() => draftRequest({
-      claim, chat: prompt(REQUEST_TOKENS), cache: useAi ? cacheFor(Boolean(claim.scenario)) : null, useAi,
+      claim, chat: prompt(REQUEST_TOKENS), cache: useAi ? cacheFor(allSamples(claim)) : null, useAi,
     }));
     return { ...draft, checklist: filingChecklist(claim) };
   }

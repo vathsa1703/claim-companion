@@ -1,0 +1,1789 @@
+{
+ "c457afa52a10e0f9": {
+  "policy_number": {
+   "value": "[POLICY_NO]",
+   "quote": "Policy No.: [POLICY_NO]"
+  },
+  "insured_persons": {
+   "value": [
+    "Kavya Iyer",
+    "Nandini Iyer"
+   ],
+   "quote": "Persons Insured under this policy: Kavya Iyer, Nandini Iyer"
+  },
+  "sum_insured": {
+   "value": 500000,
+   "quote": "Cover Amount: INR 5,00,000 (annual)"
+  },
+  "room_rent_pct": null,
+  "pre_days": {
+   "value": 90,
+   "quote": "Medical expenses incurred up to 90 days before the date of admission are covered, provided they relate to the same condition."
+  },
+  "post_days": {
+   "value": 180,
+   "quote": "Medical expenses incurred up to 180 days after the date of discharge are covered, provided they relate to the same condition."
+  },
+  "submit_within_days": {
+   "value": 90,
+   "quote": "All claim papers should reach us no later than 90 days after the insured person is discharged."
+  },
+  "kyc_above": {
+   "value": 100000,
+   "quote": "KYC documents of the proposer are required for claims above Rs 1,00,000."
+  },
+  "required_docs": {
+   "value": [
+    "claim form",
+    "final hospital bill",
+    "payment receipt",
+    "discharge summary",
+    "prescriptions",
+    "investigation reports"
+   ],
+   "quote": "Your claim file must contain the claim form, the final hospital bill, the payment receipt, the discharge summary, all prescriptions and the investigation reports."
+  },
+  "non_payable": {
+   "value": [
+    "gloves",
+    "face masks",
+    "syringes",
+    "cotton",
+    "bandages",
+    "admission kit",
+    "attendant charges",
+    "toiletries",
+    "nebuliser kit"
+   ],
+   "quote": "Gloves, face masks, syringes, cotton, bandages, admission kit, attendant charges, toiletries, nebuliser kit."
+  }
+ },
+ "749c5c9c0c5116a6": {
+  "policy_number": {
+   "value": "[POLICY_NO]",
+   "quote": "Policy Number: [POLICY_NO]"
+  },
+  "insured_persons": {
+   "value": [
+    "Anita Sharma",
+    "Nandini Sharma"
+   ],
+   "quote": "Members Covered: Anita Sharma, Nandini Sharma"
+  },
+  "sum_insured": {
+   "value": 750000,
+   "quote": "Sum Insured: Rs 7,50,000 per policy year"
+  },
+  "room_rent_pct": {
+   "value": 1,
+   "quote": "Accommodation charges, covering room, boarding and nursing, are admissible up to a ceiling of 1% of the Basic Cover for every day of stay."
+  },
+  "pre_days": {
+   "value": 30,
+   "quote": "Pre-admission medical costs are covered for a period of 30 days before the insured person is hospitalised."
+  },
+  "post_days": {
+   "value": 120,
+   "quote": "Expenses for medicines and follow-up consultations are reimbursed for 120 days following discharge, when advised by the treating doctor."
+  },
+  "submit_within_days": {
+   "value": 30,
+   "quote": "All claim papers should reach us no later than 30 days after the insured person is discharged."
+  },
+  "kyc_above": null,
+  "required_docs": {
+   "value": [
+    "claim form",
+    "final hospital bill",
+    "payment receipt",
+    "discharge summary",
+    "prescriptions",
+    "investigation reports"
+   ],
+   "quote": "Your claim file must contain the claim form, the final hospital bill, the payment receipt, the discharge summary, all prescriptions and the investigation reports."
+  },
+  "non_payable": {
+   "value": [
+    "disposable gloves",
+    "syringes",
+    "masks",
+    "diapers",
+    "admission kit",
+    "service charges",
+    "toiletries",
+    "telephone charges"
+   ],
+   "quote": "Disposable gloves, syringes, masks, diapers, admission kit, service charges, toiletries, telephone charges."
+  }
+ },
+ "f817e5103807ef6a": {
+  "policy_number": {
+   "value": "[POLICY_NO]",
+   "quote": "Policy No.: [POLICY_NO]"
+  },
+  "insured_persons": {
+   "value": [
+    "Meera Sharma",
+    "Anita Sharma"
+   ],
+   "quote": "Members Covered: Meera Sharma, Anita Sharma"
+  },
+  "sum_insured": {
+   "value": 200000,
+   "quote": "Sum Insured: Rs 2,00,000 per policy year"
+  },
+  "room_rent_pct": {
+   "value": 1.25,
+   "quote": "Daily room charges are capped at 1.25% of the cover amount."
+  },
+  "pre_days": {
+   "value": 45,
+   "quote": "Expenses for consultations and tests in the 45 days immediately prior to the date of admission are admissible."
+  },
+  "post_days": {
+   "value": 90,
+   "quote": "Expenses for medicines and follow-up consultations are reimbursed for 90 days following discharge, when advised by the treating doctor."
+  },
+  "submit_within_days": {
+   "value": 90,
+   "quote": "The claim must be lodged within 90 days from the date of discharge."
+  },
+  "kyc_above": {
+   "value": 200000,
+   "quote": "Identity and address proof of the policyholder must accompany any claim exceeding Rs 2,00,000."
+  },
+  "required_docs": {
+   "value": [
+    "claim form",
+    "original hospital bill with itemised breakdown",
+    "payment receipt",
+    "discharge summary",
+    "prescriptions for medicines purchased",
+    "investigation reports"
+   ],
+   "quote": "For reimbursement claims, submit the following documents: claim form; original hospital bill with itemised breakdown; payment receipt; discharge summary; prescriptions for medicines purchased; investigation reports."
+  },
+  "non_payable": {
+   "value": [
+    "gloves",
+    "face masks",
+    "syringes",
+    "cotton",
+    "bandages",
+    "admission kit",
+    "attendant charges",
+    "toiletries",
+    "nebuliser kit"
+   ],
+   "quote": "Gloves, face masks, syringes, cotton, bandages, admission kit, attendant charges, toiletries, nebuliser kit."
+  }
+ },
+ "f863b8b1b3584d31": {
+  "policy_number": {
+   "value": "[ID_1]",
+   "quote": "Certificate Number: [ID_1]"
+  },
+  "insured_persons": {
+   "value": [
+    "Suresh Rao",
+    "Kavya Rao"
+   ],
+   "quote": "Persons Insured under this policy: Suresh Rao, Kavya Rao"
+  },
+  "sum_insured": {
+   "value": 750000,
+   "quote": "Basic Cover: Rs 7,50,000 for each policy year"
+  },
+  "room_rent_pct": null,
+  "pre_days": {
+   "value": 60,
+   "quote": "We also reimburse expenses incurred during the 60 days preceding admission, when they relate to the same illness."
+  },
+  "post_days": {
+   "value": 60,
+   "quote": "Expenses for medicines and follow-up consultations are reimbursed for 60 days following discharge, when advised by the treating doctor."
+  },
+  "submit_within_days": {
+   "value": 45,
+   "quote": "Reimbursement claims must be submitted within 45 days of the date of discharge."
+  },
+  "kyc_above": null,
+  "required_docs": {
+   "value": [
+    "claim form",
+    "hospital bill",
+    "proof of payment",
+    "discharge summary",
+    "prescriptions",
+    "diagnostic reports"
+   ],
+   "quote": "To claim reimbursement, lodge these documents: duly signed claim form; original itemised hospital bill; proof of payment; discharge summary; doctor's prescriptions for medicines bought; diagnostic reports."
+  },
+  "non_payable": {
+   "value": [
+    "disposable gloves",
+    "syringes",
+    "masks",
+    "diapers",
+    "admission kit",
+    "service charges",
+    "toiletries",
+    "telephone charges"
+   ],
+   "quote": "Disposable gloves, syringes, masks, diapers, admission kit, service charges, toiletries, telephone charges."
+  }
+ },
+ "c71a5b3ddbeb529a": {
+  "policy_number": {
+   "value": "[ID_1]",
+   "quote": "Policy Ref: [ID_1]"
+  },
+  "insured_persons": {
+   "value": [
+    "Deepa Shetty",
+    "Prakash Shetty"
+   ],
+   "quote": "Persons Insured under this policy: Deepa Shetty, Prakash Shetty"
+  },
+  "sum_insured": {
+   "value": 300000,
+   "quote": "Total Sum Assured under this policy: Rs. 3,00,000"
+  },
+  "room_rent_pct": {
+   "value": 1.5,
+   "quote": "Room, boarding and nursing expenses shall not exceed 1.5 percent of the Sum Insured for each day of hospitalisation."
+  },
+  "pre_days": {
+   "value": 45,
+   "quote": "Pre-hospitalisation: Medical expenses incurred up to 45 days before the date of admission are covered, provided they relate to the same condition."
+  },
+  "post_days": {
+   "value": 180,
+   "quote": "Post-discharge expenses are admissible up to 180 days from the date of discharge."
+  },
+  "submit_within_days": {
+   "value": 15,
+   "quote": "Please file your reimbursement claim within 15 days of leaving the hospital."
+  },
+  "kyc_above": {
+   "value": 200000,
+   "quote": "Identity and address proof of the policyholder must accompany any claim exceeding Rs 2,00,000."
+  },
+  "required_docs": {
+   "value": [
+    "claim form",
+    "final hospital bill",
+    "payment receipt",
+    "discharge summary",
+    "prescriptions",
+    "investigation reports"
+   ],
+   "quote": "Your claim file must contain the claim form, the final hospital bill, the payment receipt, the discharge summary, all prescriptions and the investigation reports."
+  },
+  "non_payable": {
+   "value": [
+    "gloves",
+    "syringes",
+    "masks",
+    "cotton",
+    "crepe bandage",
+    "admission kit",
+    "attendant charges",
+    "toiletries"
+   ],
+   "quote": "Gloves, syringes, masks, cotton, crepe bandage, admission kit, attendant charges, toiletries."
+  }
+ },
+ "e0c3e80b8ba21892": {
+  "policy_number": {
+   "value": "[POLICY_NO]",
+   "quote": "Policy No.: [POLICY_NO]"
+  },
+  "insured_persons": {
+   "value": [
+    "Prakash Menon",
+    "Kavya Menon"
+   ],
+   "quote": "Persons Insured under this policy: Prakash Menon, Kavya Menon"
+  },
+  "sum_insured": {
+   "value": 300000,
+   "quote": "Limit of Indemnity (Sum Insured) for the policy period is Rs 3,00,000"
+  },
+  "room_rent_pct": {
+   "value": 2,
+   "quote": "Room, boarding and nursing expenses shall not exceed 2 percent of the Sum Insured for each day of hospitalisation."
+  },
+  "pre_days": {
+   "value": 45,
+   "quote": "Pre-hospitalisation: Medical expenses incurred up to 45 days before the date of admission are covered, provided they relate to the same condition."
+  },
+  "post_days": {
+   "value": 180,
+   "quote": "Post-hospitalisation: Medical expenses incurred up to 180 days after the date of discharge are covered, provided they relate to the same condition."
+  },
+  "submit_within_days": {
+   "value": 60,
+   "quote": "Please file your reimbursement claim within 60 days of leaving the hospital."
+  },
+  "kyc_above": {
+   "value": 500000,
+   "quote": "Where the claim amount is more than Rs 5,00,000, a copy of the claimant's photo identity and address proof (KYC) is mandatory."
+  },
+  "required_docs": {
+   "value": [
+    "claim form",
+    "hospital bill",
+    "proof of payment",
+    "discharge summary",
+    "doctor's prescriptions",
+    "diagnostic reports"
+   ],
+   "quote": "To claim reimbursement, lodge these documents: duly signed claim form; original itemised hospital bill; proof of payment; discharge summary; doctor's prescriptions for medicines bought; diagnostic reports."
+  },
+  "non_payable": {
+   "value": [
+    "gloves",
+    "syringes",
+    "masks",
+    "cotton",
+    "crepe bandage",
+    "admission kit",
+    "attendant charges",
+    "toiletries"
+   ],
+   "quote": "Gloves, syringes, masks, cotton, crepe bandage, admission kit, attendant charges, toiletries."
+  }
+ },
+ "d45806d36efc15cf": {
+  "policy_number": {
+   "value": "[ID_1]",
+   "quote": "Certificate Number: [ID_1]"
+  },
+  "insured_persons": {
+   "value": [
+    "[NAME_1]",
+    "[NAME_2]"
+   ],
+   "quote": "Insured Persons: [NAME_1], [NAME_2]"
+  },
+  "sum_insured": {
+   "value": 1500000,
+   "quote": "Cover Amount: INR 15,00,000 (annual)"
+  },
+  "room_rent_pct": null,
+  "pre_days": {
+   "value": 90,
+   "quote": "Pre-admission medical costs are covered for a period of 90 days before the insured person is hospitalised."
+  },
+  "post_days": {
+   "value": 120,
+   "quote": "Follow-up treatment costs are payable for 120 days after the insured person leaves the hospital."
+  },
+  "submit_within_days": {
+   "value": 45,
+   "quote": "The claim must be lodged within 45 days from the date of discharge."
+  },
+  "kyc_above": {
+   "value": 500000,
+   "quote": "Where the claim amount is more than Rs 5,00,000, a copy of the claimant's photo identity and address proof (KYC) is mandatory."
+  },
+  "required_docs": {
+   "value": [
+    "claim form",
+    "final hospital bill",
+    "payment receipt",
+    "discharge summary",
+    "prescriptions",
+    "investigation reports"
+   ],
+   "quote": "Your claim file must contain the claim form, the final hospital bill, the payment receipt, the discharge summary, all prescriptions and the investigation reports."
+  },
+  "non_payable": {
+   "value": [
+    "gloves",
+    "syringes",
+    "masks",
+    "cotton",
+    "crepe bandage",
+    "admission kit",
+    "attendant charges",
+    "toiletries"
+   ],
+   "quote": "Gloves, syringes, masks, cotton, crepe bandage, admission kit, attendant charges, toiletries."
+  }
+ },
+ "04c28a9040cb1ffd": {
+  "policy_number": {
+   "value": "[ID_1]",
+   "quote": "Certificate Number: [ID_1]"
+  },
+  "insured_persons": {
+   "value": [
+    "[NAME_2]",
+    "[NAME_1]"
+   ],
+   "quote": "Insured Persons: [NAME_2], [NAME_1]"
+  },
+  "sum_insured": {
+   "value": 200000,
+   "quote": "Total Sum Assured under this policy: Rs. 2,00,000"
+  },
+  "room_rent_pct": null,
+  "pre_days": {
+   "value": 30,
+   "quote": "Pre-hospitalisation: Medical expenses incurred up to 30 days before the date of admission are covered, provided they relate to the same condition."
+  },
+  "post_days": {
+   "value": 180,
+   "quote": "Post-hospitalisation: Medical expenses incurred up to 180 days after the date of discharge are covered, provided they relate to the same condition."
+  },
+  "submit_within_days": {
+   "value": 15,
+   "quote": "Please file your reimbursement claim within 15 days of leaving the hospital."
+  },
+  "kyc_above": {
+   "value": 500000,
+   "quote": "KYC documents of the proposer are required for claims above Rs 5,00,000."
+  },
+  "required_docs": {
+   "value": [
+    "claim form",
+    "final hospital bill",
+    "payment receipt",
+    "discharge summary",
+    "prescriptions",
+    "investigation reports"
+   ],
+   "quote": "Your claim file must contain the claim form, the final hospital bill, the payment receipt, the discharge summary, all prescriptions and the investigation reports."
+  },
+  "non_payable": {
+   "value": [
+    "gloves",
+    "face masks",
+    "syringes",
+    "cotton",
+    "bandages",
+    "admission kit",
+    "attendant charges",
+    "toiletries",
+    "nebuliser kit"
+   ],
+   "quote": "Non-medical items and consumables listed in the annexure are not payable."
+  }
+ },
+ "bf2daf565ab71cc3": {
+  "policy_number": {
+   "value": "[ID_1]",
+   "quote": "Certificate Number: [ID_1]"
+  },
+  "insured_persons": {
+   "value": [
+    "Arjun Gupta",
+    "Suresh Gupta"
+   ],
+   "quote": "Members Covered: Arjun Gupta, Suresh Gupta"
+  },
+  "sum_insured": {
+   "value": 200000,
+   "quote": "Cover Amount: INR 2,00,000 (annual)"
+  },
+  "room_rent_pct": null,
+  "pre_days": {
+   "value": 30,
+   "quote": "Pre-admission medical costs are covered for a period of 30 days before the insured person is hospitalised."
+  },
+  "post_days": {
+   "value": 120,
+   "quote": "Expenses for medicines and follow-up consultations are reimbursed for 120 days following discharge, when advised by the treating doctor."
+  },
+  "submit_within_days": {
+   "value": 30,
+   "quote": "All claim papers should reach us no later than 30 days after the insured person is discharged."
+  },
+  "kyc_above": null,
+  "required_docs": {
+   "value": [
+    "claim form",
+    "original hospital bill with itemised breakdown",
+    "payment receipt",
+    "discharge summary",
+    "prescriptions for medicines purchased",
+    "investigation reports"
+   ],
+   "quote": "For reimbursement claims, submit the following documents: claim form; original hospital bill with itemised breakdown; payment receipt; discharge summary; prescriptions for medicines purchased; investigation reports."
+  },
+  "non_payable": {
+   "value": [
+    "gloves",
+    "syringes",
+    "masks",
+    "cotton",
+    "crepe bandage",
+    "admission kit",
+    "attendant charges",
+    "toiletries"
+   ],
+   "quote": "Gloves, syringes, masks, cotton, crepe bandage, admission kit, attendant charges, toiletries."
+  }
+ },
+ "260f014697168cfa": {
+  "policy_number": {
+   "value": "[POLICY_NO]",
+   "quote": "Policy No.: [POLICY_NO]"
+  },
+  "insured_persons": {
+   "value": [
+    "[NAME_1]",
+    "[NAME_2]"
+   ],
+   "quote": "Insured Persons: [NAME_1], [NAME_2]"
+  },
+  "sum_insured": {
+   "value": 750000,
+   "quote": "Sum Insured: Rs 7,50,000 per policy year"
+  },
+  "room_rent_pct": null,
+  "pre_days": {
+   "value": 90,
+   "quote": "We also reimburse expenses incurred during the 90 days preceding admission, when they relate to the same illness."
+  },
+  "post_days": {
+   "value": 120,
+   "quote": "Medical expenses incurred up to 120 days after the date of discharge are covered, provided they relate to the same condition."
+  },
+  "submit_within_days": {
+   "value": 60,
+   "quote": "Reimbursement claims must be submitted within 60 days of the date of discharge."
+  },
+  "kyc_above": {
+   "value": 500000,
+   "quote": "KYC documents of the proposer are required for claims above Rs 5,00,000."
+  },
+  "required_docs": {
+   "value": [
+    "claim form",
+    "hospital bill",
+    "proof of payment",
+    "discharge summary",
+    "doctor's prescriptions",
+    "diagnostic reports"
+   ],
+   "quote": "To claim reimbursement, lodge these documents: duly signed claim form; original itemised hospital bill; proof of payment; discharge summary; doctor's prescriptions for medicines bought; diagnostic reports."
+  },
+  "non_payable": {
+   "value": [
+    "gloves",
+    "face masks",
+    "syringes",
+    "cotton",
+    "bandages",
+    "admission kit",
+    "attendant charges",
+    "toiletries",
+    "nebuliser kit"
+   ],
+   "quote": "Gloves, face masks, syringes, cotton, bandages, admission kit, attendant charges, toiletries, nebuliser kit."
+  }
+ },
+ "c6ef23e9f12fd57f": {
+  "policy_number": {
+   "value": "[ID_1]",
+   "quote": "Policy Ref: [ID_1]"
+  },
+  "insured_persons": {
+   "value": [
+    "Vikram Sharma",
+    "Deepa Sharma"
+   ],
+   "quote": "Members Covered: Vikram Sharma, Deepa Sharma"
+  },
+  "sum_insured": {
+   "value": 300000,
+   "quote": "Sum Insured: Rs 3,00,000 per policy year"
+  },
+  "room_rent_pct": {
+   "value": 0.5,
+   "quote": "Daily room charges are capped at 0.5% of the cover amount."
+  },
+  "pre_days": {
+   "value": 60,
+   "quote": "Pre-admission medical costs are covered for a period of 60 days before the insured person is hospitalised."
+  },
+  "post_days": {
+   "value": 90,
+   "quote": "Expenses for medicines and follow-up consultations are reimbursed for 90 days following discharge, when advised by the treating doctor."
+  },
+  "submit_within_days": {
+   "value": 15,
+   "quote": "All claim papers should reach us no later than 15 days after the insured person is discharged."
+  },
+  "kyc_above": null,
+  "required_docs": {
+   "value": [
+    "claim form",
+    "final hospital bill",
+    "payment receipt",
+    "discharge summary",
+    "prescriptions",
+    "investigation reports"
+   ],
+   "quote": "Your claim file must contain the claim form, the final hospital bill, the payment receipt, the discharge summary, all prescriptions and the investigation reports."
+  },
+  "non_payable": {
+   "value": [
+    "gloves",
+    "face masks",
+    "syringes",
+    "cotton",
+    "bandages",
+    "admission kit",
+    "attendant charges",
+    "toiletries",
+    "nebuliser kit"
+   ],
+   "quote": "Gloves, face masks, syringes, cotton, bandages, admission kit, attendant charges, toiletries, nebuliser kit."
+  }
+ },
+ "e9a32420b6a1bc0f": {
+  "policy_number": {
+   "value": "[POLICY_NO]",
+   "quote": "Policy Number: [POLICY_NO]"
+  },
+  "insured_persons": {
+   "value": [
+    "[NAME_1]",
+    "[NAME_2]"
+   ],
+   "quote": "Insured Persons: [NAME_1], [NAME_2]"
+  },
+  "sum_insured": {
+   "value": 200000,
+   "quote": "Total Sum Assured under this policy: Rs. 2,00,000"
+  },
+  "room_rent_pct": {
+   "value": 0.5,
+   "quote": "Room rent is payable up to 0.5% of the sum insured per day."
+  },
+  "pre_days": {
+   "value": 30,
+   "quote": "Pre-admission medical costs are covered for a period of 30 days before the insured person is hospitalised."
+  },
+  "post_days": {
+   "value": 90,
+   "quote": "Post-discharge expenses are admissible up to 90 days from the date of discharge."
+  },
+  "submit_within_days": {
+   "value": 45,
+   "quote": "Please file your reimbursement claim within 45 days of leaving the hospital."
+  },
+  "kyc_above": {
+   "value": 50000,
+   "quote": "KYC documents of the proposer are required for claims above Rs 50,000."
+  },
+  "required_docs": {
+   "value": [
+    "claim form",
+    "hospital bill",
+    "proof of payment",
+    "discharge summary",
+    "doctor's prescriptions",
+    "diagnostic reports"
+   ],
+   "quote": "To claim reimbursement, lodge these documents: duly signed claim form; original itemised hospital bill; proof of payment; discharge summary; doctor's prescriptions for medicines bought; diagnostic reports."
+  },
+  "non_payable": {
+   "value": [
+    "gloves",
+    "syringes",
+    "masks",
+    "cotton",
+    "crepe bandage",
+    "admission kit",
+    "attendant charges",
+    "toiletries"
+   ],
+   "quote": "Gloves, syringes, masks, cotton, crepe bandage, admission kit, attendant charges, toiletries."
+  }
+ },
+ "e14346a27cd667a8": {
+  "policy_number": {
+   "value": "[ID_1]",
+   "quote": "Policy Ref: [ID_1]"
+  },
+  "insured_persons": {
+   "value": [
+    "Vikram Rao",
+    "Deepa Rao"
+   ],
+   "quote": "Persons Insured under this policy: Vikram Rao, Deepa Rao"
+  },
+  "sum_insured": {
+   "value": 1000000,
+   "quote": "Cover Amount: INR 10,00,000 (annual)"
+  },
+  "room_rent_pct": {
+   "value": null,
+   "quote": null
+  },
+  "pre_days": {
+   "value": 45,
+   "quote": "Pre-hospitalisation: Medical expenses incurred up to 45 days before the date of admission are covered, provided they relate to the same condition."
+  },
+  "post_days": {
+   "value": 90,
+   "quote": "Follow-up treatment costs are payable for 90 days after the insured person leaves the hospital."
+  },
+  "submit_within_days": {
+   "value": 21,
+   "quote": "Please file your reimbursement claim within 21 days of leaving the hospital."
+  },
+  "kyc_above": {
+   "value": 500000,
+   "quote": "Where the claim amount is more than Rs 5,00,000, a copy of the claimant's photo identity and address proof (KYC) is mandatory."
+  },
+  "required_docs": {
+   "value": [
+    "claim form",
+    "final hospital bill",
+    "payment receipt",
+    "discharge summary",
+    "prescriptions",
+    "investigation reports"
+   ],
+   "quote": "Your claim file must contain the claim form, the final hospital bill, the payment receipt, the discharge summary, all prescriptions and the investigation reports."
+  },
+  "non_payable": {
+   "value": [
+    "disposable gloves",
+    "syringes",
+    "masks",
+    "diapers",
+    "admission kit",
+    "service charges",
+    "toiletries",
+    "telephone charges"
+   ],
+   "quote": "Disposable gloves, syringes, masks, diapers, admission kit, service charges, toiletries, telephone charges."
+  }
+ },
+ "1a95858bfb777943": {
+  "policy_number": {
+   "value": "[POLICY_NO]",
+   "quote": "Policy Number: [POLICY_NO]"
+  },
+  "insured_persons": {
+   "value": [
+    "Nandini Menon",
+    "Prakash Menon"
+   ],
+   "quote": "Persons Insured under this policy: Nandini Menon, Prakash Menon"
+  },
+  "sum_insured": {
+   "value": 200000,
+   "quote": "Sum Insured: Rs 2,00,000 per policy year"
+  },
+  "room_rent_pct": {
+   "value": 0.5,
+   "quote": "Room, boarding and nursing expenses shall not exceed 0.5 percent of the Sum Insured for each day of hospitalisation."
+  },
+  "pre_days": {
+   "value": 30,
+   "quote": "Pre-admission medical costs are covered for a period of 30 days before the insured person is hospitalised."
+  },
+  "post_days": {
+   "value": 60,
+   "quote": "Expenses for medicines and follow-up consultations are reimbursed for 60 days following discharge, when advised by the treating doctor."
+  },
+  "submit_within_days": {
+   "value": 21,
+   "quote": "Reimbursement claims must be submitted within 21 days of the date of discharge."
+  },
+  "kyc_above": {
+   "value": 50000,
+   "quote": "KYC documents of the proposer are required for claims above Rs 50,000."
+  },
+  "required_docs": {
+   "value": [
+    "claim form",
+    "final hospital bill",
+    "payment receipt",
+    "discharge summary",
+    "prescriptions",
+    "investigation reports"
+   ],
+   "quote": "Your claim file must contain the claim form, the final hospital bill, the payment receipt, the discharge summary, all prescriptions and the investigation reports."
+  },
+  "non_payable": {
+   "value": [
+    "gloves",
+    "face masks",
+    "syringes",
+    "cotton",
+    "bandages",
+    "admission kit",
+    "attendant charges",
+    "toiletries",
+    "nebuliser kit"
+   ],
+   "quote": "Gloves, face masks, syringes, cotton, bandages, admission kit, attendant charges, toiletries, nebuliser kit."
+  }
+ },
+ "4cff69f5b698d32f": {
+  "policy_number": {
+   "value": "[POLICY_NO]",
+   "quote": "Policy Number: [POLICY_NO]"
+  },
+  "insured_persons": {
+   "value": [
+    "Nandini Menon",
+    "Arjun Menon"
+   ],
+   "quote": "Members Covered: Nandini Menon, Arjun Menon"
+  },
+  "sum_insured": {
+   "value": 200000,
+   "quote": "Total Sum Assured under this policy: Rs. 2,00,000"
+  },
+  "room_rent_pct": {
+   "value": 1.25,
+   "quote": "Room rent is payable up to 1.25% of the sum insured per day."
+  },
+  "pre_days": {
+   "value": 60,
+   "quote": "Medical expenses incurred up to 60 days before the date of admission are covered, provided they relate to the same condition."
+  },
+  "post_days": {
+   "value": 60,
+   "quote": "Expenses for medicines and follow-up consultations are reimbursed for 60 days following discharge, when advised by the treating doctor."
+  },
+  "submit_within_days": {
+   "value": 30,
+   "quote": "Please file your reimbursement claim within 30 days of leaving the hospital."
+  },
+  "kyc_above": {
+   "value": 200000,
+   "quote": "KYC documents of the proposer are required for claims above Rs 2,00,000."
+  },
+  "required_docs": {
+   "value": [
+    "claim form",
+    "final hospital bill",
+    "payment receipt",
+    "discharge summary",
+    "prescriptions",
+    "investigation reports"
+   ],
+   "quote": "Your claim file must contain the claim form, the final hospital bill, the payment receipt, the discharge summary, all prescriptions and the investigation reports."
+  },
+  "non_payable": {
+   "value": [
+    "gloves",
+    "syringes",
+    "masks",
+    "cotton",
+    "crepe bandage",
+    "admission kit",
+    "attendant charges",
+    "toiletries"
+   ],
+   "quote": "Gloves, syringes, masks, cotton, crepe bandage, admission kit, attendant charges, toiletries."
+  }
+ },
+ "dd156edac775c74b": {
+  "policy_number": {
+   "value": "[POLICY_NO]",
+   "quote": "Policy No.: [POLICY_NO]"
+  },
+  "insured_persons": {
+   "value": [
+    "[NAME_2]",
+    "[NAME_1]"
+   ],
+   "quote": "Insured Persons: [NAME_2], [NAME_1]"
+  },
+  "sum_insured": {
+   "value": 1500000,
+   "quote": "Sum Insured: Rs 15,00,000 per policy year"
+  },
+  "room_rent_pct": null,
+  "pre_days": {
+   "value": 60,
+   "quote": "Pre-admission medical costs are covered for a period of 60 days before the insured person is hospitalised."
+  },
+  "post_days": {
+   "value": 120,
+   "quote": "Post-hospitalisation: Medical expenses incurred up to 120 days after the date of discharge are covered, provided they relate to the same condition."
+  },
+  "submit_within_days": {
+   "value": 30,
+   "quote": "Reimbursement claims must be submitted within 30 days of the date of discharge."
+  },
+  "kyc_above": {
+   "value": 50000,
+   "quote": "KYC documents of the proposer are required for claims above Rs 50,000."
+  },
+  "required_docs": {
+   "value": [
+    "claim form",
+    "hospital bill",
+    "proof of payment",
+    "discharge summary",
+    "doctor's prescriptions",
+    "diagnostic reports"
+   ],
+   "quote": "To claim reimbursement, lodge these documents: duly signed claim form; original itemised hospital bill; proof of payment; discharge summary; doctor's prescriptions for medicines bought; diagnostic reports."
+  },
+  "non_payable": {
+   "value": [
+    "gloves",
+    "syringes",
+    "masks",
+    "cotton",
+    "crepe bandage",
+    "admission kit",
+    "attendant charges",
+    "toiletries"
+   ],
+   "quote": "Gloves, syringes, masks, cotton, crepe bandage, admission kit, attendant charges, toiletries."
+  }
+ },
+ "0d1176ed3cd8a8db": {
+  "policy_number": {
+   "value": "[ID_1]",
+   "quote": "Policy Ref: [ID_1]"
+  },
+  "insured_persons": {
+   "value": [
+    "Vikram Iyer",
+    "Rahul Iyer"
+   ],
+   "quote": "Members Covered: Vikram Iyer, Rahul Iyer"
+  },
+  "sum_insured": {
+   "value": 500000,
+   "quote": "Total Sum Assured under this policy: Rs. 5,00,000"
+  },
+  "room_rent_pct": {
+   "value": 0.5,
+   "quote": "Daily room charges are capped at 0.5% of the cover amount."
+  },
+  "pre_days": {
+   "value": 45,
+   "quote": "We also reimburse expenses incurred during the 45 days preceding admission, when they relate to the same illness."
+  },
+  "post_days": {
+   "value": 60,
+   "quote": "Medical expenses incurred up to 60 days after the date of discharge are covered, provided they relate to the same condition."
+  },
+  "submit_within_days": {
+   "value": 60,
+   "quote": "The claim must be lodged within 60 days from the date of discharge."
+  },
+  "kyc_above": {
+   "value": 500000,
+   "quote": "Identity and address proof of the policyholder must accompany any claim exceeding Rs 5,00,000."
+  },
+  "required_docs": {
+   "value": [
+    "claim form",
+    "final hospital bill",
+    "payment receipt",
+    "discharge summary",
+    "prescriptions",
+    "investigation reports"
+   ],
+   "quote": "Your claim file must contain the claim form, the final hospital bill, the payment receipt, the discharge summary, all prescriptions and the investigation reports."
+  },
+  "non_payable": {
+   "value": [
+    "gloves",
+    "syringes",
+    "masks",
+    "cotton",
+    "crepe bandage",
+    "admission kit",
+    "attendant charges",
+    "toiletries"
+   ],
+   "quote": "Gloves, syringes, masks, cotton, crepe bandage, admission kit, attendant charges, toiletries."
+  }
+ },
+ "9c4c3c3874436d0d": {
+  "policy_number": {
+   "value": "[POLICY_NO]",
+   "quote": "Policy Number: [POLICY_NO]"
+  },
+  "insured_persons": {
+   "value": [
+    "Prakash Shetty",
+    "Vikram Shetty"
+   ],
+   "quote": "Persons Insured under this policy: Prakash Shetty, Vikram Shetty"
+  },
+  "sum_insured": {
+   "value": 1500000,
+   "quote": "Total Sum Assured under this policy: Rs. 15,00,000"
+  },
+  "room_rent_pct": {
+   "value": 1.5,
+   "quote": "Accommodation charges, covering room, boarding and nursing, are admissible up to a ceiling of 1.5% of the Basic Cover for every day of stay."
+  },
+  "pre_days": {
+   "value": 90,
+   "quote": "We also reimburse expenses incurred during the 90 days preceding admission, when they relate to the same illness."
+  },
+  "post_days": {
+   "value": 180,
+   "quote": "Follow-up treatment costs are payable for 180 days after the insured person leaves the hospital."
+  },
+  "submit_within_days": {
+   "value": 15,
+   "quote": "The claim must be lodged within 15 days from the date of discharge."
+  },
+  "kyc_above": null,
+  "required_docs": {
+   "value": [
+    "claim form",
+    "final hospital bill",
+    "payment receipt",
+    "discharge summary",
+    "prescriptions",
+    "investigation reports"
+   ],
+   "quote": "Your claim file must contain the claim form, the final hospital bill, the payment receipt, the discharge summary, all prescriptions and the investigation reports."
+  },
+  "non_payable": {
+   "value": [
+    "gloves",
+    "face masks",
+    "syringes",
+    "cotton",
+    "bandages",
+    "admission kit",
+    "attendant charges",
+    "toiletries",
+    "nebuliser kit"
+   ],
+   "quote": "Gloves, face masks, syringes, cotton, bandages, admission kit, attendant charges, toiletries, nebuliser kit."
+  }
+ },
+ "6a5acd7812f06058": {
+  "policy_number": {
+   "value": "[POLICY_NO]",
+   "quote": "Policy Number: [POLICY_NO]"
+  },
+  "insured_persons": {
+   "value": [
+    "[NAME_1]",
+    "[NAME_2]"
+   ],
+   "quote": "Insured Persons: [NAME_1], [NAME_2]"
+  },
+  "sum_insured": {
+   "value": 200000,
+   "quote": "Cover Amount: INR 2,00,000 (annual)"
+  },
+  "room_rent_pct": {
+   "value": 1,
+   "quote": "Room, boarding and nursing expenses shall not exceed 1 percent of the Sum Insured for each day of hospitalisation."
+  },
+  "pre_days": {
+   "value": 60,
+   "quote": "We also reimburse expenses incurred during the 60 days preceding admission, when they relate to the same illness."
+  },
+  "post_days": {
+   "value": 60,
+   "quote": "Expenses for medicines and follow-up consultations are reimbursed for 60 days following discharge, when advised by the treating doctor."
+  },
+  "submit_within_days": {
+   "value": 60,
+   "quote": "Please file your reimbursement claim within 60 days of leaving the hospital."
+  },
+  "kyc_above": {
+   "value": 100000,
+   "quote": "Identity and address proof of the policyholder must accompany any claim exceeding Rs 1,00,000."
+  },
+  "required_docs": {
+   "value": [
+    "claim form",
+    "original hospital bill with itemised breakdown",
+    "payment receipt",
+    "discharge summary",
+    "prescriptions for medicines purchased",
+    "investigation reports"
+   ],
+   "quote": "For reimbursement claims, submit the following documents: claim form; original hospital bill with itemised breakdown; payment receipt; discharge summary; prescriptions for medicines purchased; investigation reports."
+  },
+  "non_payable": {
+   "value": [
+    "gloves",
+    "syringes",
+    "masks",
+    "cotton",
+    "crepe bandage",
+    "admission kit",
+    "attendant charges",
+    "toiletries"
+   ],
+   "quote": "Gloves, syringes, masks, cotton, crepe bandage, admission kit, attendant charges, toiletries."
+  }
+ },
+ "ce10d008680eeb89": {
+  "policy_number": {
+   "value": "[ID_1]",
+   "quote": "Certificate Number: [ID_1]"
+  },
+  "insured_persons": {
+   "value": [
+    "Meera Rao"
+   ],
+   "quote": "Persons Insured under this policy: Meera Rao"
+  },
+  "sum_insured": {
+   "value": 750000,
+   "quote": "Basic Cover: Rs 7,50,000 for each policy year"
+  },
+  "room_rent_pct": null,
+  "pre_days": {
+   "value": 90,
+   "quote": "Pre-admission medical costs are covered for a period of 90 days before the insured person is hospitalised."
+  },
+  "post_days": {
+   "value": 120,
+   "quote": "Expenses for medicines and follow-up consultations are reimbursed for 120 days following discharge, when advised by the treating doctor."
+  },
+  "submit_within_days": {
+   "value": 30,
+   "quote": "Please file your reimbursement claim within 30 days of leaving the hospital."
+  },
+  "kyc_above": {
+   "value": 50000,
+   "quote": "Identity and address proof of the policyholder must accompany any claim exceeding Rs 50,000."
+  },
+  "required_docs": {
+   "value": [
+    "claim form",
+    "final hospital bill",
+    "payment receipt",
+    "discharge summary",
+    "prescriptions",
+    "investigation reports",
+    "identity proof",
+    "address proof"
+   ],
+   "quote": "Your claim file must contain the claim form, the final hospital bill, the payment receipt, the discharge summary, all prescriptions and the investigation reports."
+  },
+  "non_payable": {
+   "value": [
+    "disposable gloves",
+    "syringes",
+    "masks",
+    "diapers",
+    "admission kit",
+    "service charges",
+    "toiletries",
+    "telephone charges"
+   ],
+   "quote": "Disposable gloves, syringes, masks, diapers, admission kit, service charges, toiletries, telephone charges."
+  }
+ },
+ "db0ebd36d038b7eb": {
+  "policy_number": {
+   "value": "[ID_1]",
+   "quote": "Policy Ref: [ID_1]"
+  },
+  "insured_persons": {
+   "value": [
+    "Rahul Iyer",
+    "Anita Iyer"
+   ],
+   "quote": "Persons Insured under this policy: Rahul Iyer, Anita Iyer"
+  },
+  "sum_insured": {
+   "value": 1500000,
+   "quote": "Limit of Indemnity (Sum Insured) for the policy period is Rs 15,00,000"
+  },
+  "room_rent_pct": {
+   "value": 0.27,
+   "quote": "Room rent is limited to Rs 4,000 per day for a single private room."
+  },
+  "pre_days": {
+   "value": 60,
+   "quote": "Pre-hospitalisation: Medical expenses incurred up to 60 days before the date of admission are covered, provided they relate to the same condition."
+  },
+  "post_days": {
+   "value": 120,
+   "quote": "Follow-up treatment costs are payable for 120 days after the insured person leaves the hospital."
+  },
+  "submit_within_days": {
+   "value": 15,
+   "quote": "All claim papers should reach us no later than 15 days after the insured person is discharged."
+  },
+  "kyc_above": {
+   "value": 500000,
+   "quote": "Identity and address proof of the policyholder must accompany any claim exceeding Rs 5,00,000."
+  },
+  "required_docs": {
+   "value": [
+    "claim form",
+    "original hospital bill",
+    "payment receipt",
+    "discharge summary",
+    "prescriptions",
+    "investigation reports"
+   ],
+   "quote": "For reimbursement claims, submit the following documents: claim form; original hospital bill with itemised breakdown; payment receipt; discharge summary; prescriptions for medicines purchased; investigation reports."
+  },
+  "non_payable": {
+   "value": [
+    "disposable gloves",
+    "syringes",
+    "masks",
+    "diapers",
+    "admission kit",
+    "service charges",
+    "toiletries",
+    "telephone charges"
+   ],
+   "quote": "Disposable gloves, syringes, masks, diapers, admission kit, service charges, toiletries, telephone charges."
+  }
+ },
+ "9aa53f5d318aaa68": {
+  "policy_number": {
+   "value": "[ID_1]",
+   "quote": "Policy Ref: [ID_1]"
+  },
+  "insured_persons": {
+   "value": [
+    "[NAME_1]",
+    "[NAME_2]"
+   ],
+   "quote": "Insured Persons: [NAME_1], [NAME_2]"
+  },
+  "sum_insured": {
+   "value": 300000,
+   "quote": "Sum Insured: Rs 3,00,000 per policy year"
+  },
+  "room_rent_pct": null,
+  "pre_days": {
+   "value": 60,
+   "quote": "Pre-hospitalisation: Medical expenses incurred up to 60 days before the date of admission are covered, provided they relate to the same condition."
+  },
+  "post_days": {
+   "value": 120,
+   "quote": "Follow-up treatment costs are payable for 120 days after the insured person leaves the hospital."
+  },
+  "submit_within_days": {
+   "value": 60,
+   "quote": "Reimbursement claims must be submitted within 60 days of the date of discharge."
+  },
+  "kyc_above": {
+   "value": 100000,
+   "quote": "Identity and address proof of the policyholder must accompany any claim exceeding Rs 1,00,000."
+  },
+  "required_docs": {
+   "value": [
+    "claim form",
+    "original hospital bill with itemised breakdown",
+    "payment receipt",
+    "discharge summary",
+    "prescriptions for medicines purchased",
+    "investigation reports"
+   ],
+   "quote": "For reimbursement claims, submit the following documents: claim form; original hospital bill with itemised breakdown; payment receipt; discharge summary; prescriptions for medicines purchased; investigation reports."
+  },
+  "non_payable": {
+   "value": [
+    "gloves",
+    "syringes",
+    "masks",
+    "cotton",
+    "crepe bandage",
+    "admission kit",
+    "attendant charges",
+    "toiletries"
+   ],
+   "quote": "Gloves, syringes, masks, cotton, crepe bandage, admission kit, attendant charges, toiletries."
+  }
+ },
+ "b702e95f74eccf21": {
+  "policy_number": {
+   "value": "[POLICY_NO]",
+   "quote": "Policy Number: [POLICY_NO]"
+  },
+  "insured_persons": {
+   "value": [
+    "Anita Shetty",
+    "Suresh Shetty"
+   ],
+   "quote": "Persons Insured under this policy: Anita Shetty, Suresh Shetty"
+  },
+  "sum_insured": {
+   "value": 300000,
+   "quote": "Total Sum Assured under this policy: Rs. 3,00,000"
+  },
+  "room_rent_pct": {
+   "value": 1.25,
+   "quote": "Accommodation charges, covering room, boarding and nursing, are admissible up to a ceiling of 1.25% of the Basic Cover for every day of stay."
+  },
+  "pre_days": {
+   "value": 30,
+   "quote": "Expenses for consultations and tests in the 30 days immediately prior to the date of admission are admissible."
+  },
+  "post_days": {
+   "value": 60,
+   "quote": "Post-discharge expenses are admissible up to 60 days from the date of discharge."
+  },
+  "submit_within_days": {
+   "value": 45,
+   "quote": "Please file your reimbursement claim within 45 days of leaving the hospital."
+  },
+  "kyc_above": {
+   "value": 50000,
+   "quote": "KYC documents of the proposer are required for claims above Rs 50,000."
+  },
+  "required_docs": {
+   "value": [
+    "claim form",
+    "original hospital bill with itemised breakdown",
+    "payment receipt",
+    "discharge summary",
+    "prescriptions for medicines purchased",
+    "investigation reports"
+   ],
+   "quote": "For reimbursement claims, submit the following documents: claim form; original hospital bill with itemised breakdown; payment receipt; discharge summary; prescriptions for medicines purchased; investigation reports."
+  },
+  "non_payable": {
+   "value": [
+    "gloves",
+    "syringes",
+    "masks",
+    "cotton",
+    "crepe bandage",
+    "admission kit",
+    "attendant charges",
+    "toiletries"
+   ],
+   "quote": "Gloves, syringes, masks, cotton, crepe bandage, admission kit, attendant charges, toiletries."
+  }
+ },
+ "53ce90ad7affd93d": {
+  "policy_number": {
+   "value": "[ID_1]",
+   "quote": "Policy Ref: [ID_1]"
+  },
+  "insured_persons": {
+   "value": [
+    "[NAME_1]",
+    "[NAME_2]"
+   ],
+   "quote": "Insured Persons: [NAME_1], [NAME_2]"
+  },
+  "sum_insured": {
+   "value": 2500000,
+   "quote": "Cover Amount: INR 25,00,000 (annual)"
+  },
+  "room_rent_pct": null,
+  "pre_days": {
+   "value": 30,
+   "quote": "(b) We also reimburse expenses incurred during the 30 days preceding admission, when they relate to the same illness."
+  },
+  "post_days": {
+   "value": 60,
+   "quote": "(b) Follow-up treatment costs are payable for 60 days after the insured person leaves the hospital."
+  },
+  "submit_within_days": {
+   "value": 90,
+   "quote": "(b) The claim must be lodged within 90 days from the date of discharge."
+  },
+  "kyc_above": null,
+  "required_docs": {
+   "value": [
+    "claim form",
+    "final hospital bill",
+    "payment receipt",
+    "discharge summary",
+    "prescriptions",
+    "investigation reports"
+   ],
+   "quote": "(a) Your claim file must contain the claim form, the final hospital bill, the payment receipt, the discharge summary, all prescriptions and the investigation reports."
+  },
+  "non_payable": {
+   "value": [
+    "disposable gloves",
+    "syringes",
+    "masks",
+    "diapers",
+    "admission kit",
+    "service charges",
+    "toiletries",
+    "telephone charges"
+   ],
+   "quote": "Disposable gloves, syringes, masks, diapers, admission kit, service charges, toiletries, telephone charges."
+  }
+ },
+ "ca2f20ff9cdc44ee": {
+  "policy_number": {
+   "value": "[POLICY_NO]",
+   "quote": "Policy No.: [POLICY_NO]"
+  },
+  "insured_persons": {
+   "value": [
+    "[NAME_2]",
+    "[NAME_1]"
+   ],
+   "quote": "Insured Persons: [NAME_2], [NAME_1]"
+  },
+  "sum_insured": {
+   "value": 200000,
+   "quote": "Basic Cover: Rs 2,00,000 for each policy year"
+  },
+  "room_rent_pct": {
+   "value": 0.5,
+   "quote": "Daily room charges are capped at 0.5% of the cover amount."
+  },
+  "pre_days": {
+   "value": 45,
+   "quote": "Pre-hospitalisation: Medical expenses incurred up to 45 days before the date of admission are covered, provided they relate to the same condition."
+  },
+  "post_days": {
+   "value": 60,
+   "quote": "Expenses for medicines and follow-up consultations are reimbursed for 60 days following discharge, when advised by the treating doctor."
+  },
+  "submit_within_days": {
+   "value": 60,
+   "quote": "Please file your reimbursement claim within 60 days of leaving the hospital."
+  },
+  "kyc_above": {
+   "value": 100000,
+   "quote": "Identity and address proof of the policyholder must accompany any claim exceeding Rs 1,00,000."
+  },
+  "required_docs": {
+   "value": [
+    "claim form",
+    "original hospital bill with itemised breakdown",
+    "payment receipt",
+    "discharge summary",
+    "prescriptions for medicines purchased",
+    "investigation reports"
+   ],
+   "quote": "For reimbursement claims, submit the following documents: claim form; original hospital bill with itemised breakdown; payment receipt; discharge summary; prescriptions for medicines purchased; investigation reports."
+  },
+  "non_payable": {
+   "value": [
+    "disposable gloves",
+    "syringes",
+    "masks",
+    "diapers",
+    "admission kit",
+    "service charges",
+    "toiletries",
+    "telephone charges"
+   ],
+   "quote": "ANNEXURE A - ITEMS WE DO NOT PAY FOR\nDisposable gloves, syringes, masks, diapers, admission kit, service charges, toiletries, telephone charges."
+  }
+ },
+ "5191188d8446987d": {
+  "policy_number": {
+   "value": "[POLICY_NO]",
+   "quote": "Policy No.: [POLICY_NO]"
+  },
+  "insured_persons": {
+   "value": [
+    "[NAME_1]",
+    "[NAME_2]"
+   ],
+   "quote": "Insured Persons: [NAME_1], [NAME_2]"
+  },
+  "sum_insured": {
+   "value": 500000,
+   "quote": "Cover Amount: INR 5,00,000 (annual)"
+  },
+  "room_rent_pct": {
+   "value": null,
+   "quote": null
+  },
+  "pre_days": {
+   "value": 30,
+   "quote": "Pre-admission medical costs are covered for a period of 30 days before the insured person is hospitalised."
+  },
+  "post_days": {
+   "value": 90,
+   "quote": "Post-hospitalisation: Medical expenses incurred up to 90 days after the date of discharge are covered, provided they relate to the same condition."
+  },
+  "submit_within_days": {
+   "value": 21,
+   "quote": "The claim must be lodged within 21 days from the date of discharge."
+  },
+  "kyc_above": {
+   "value": 50000,
+   "quote": "KYC documents of the proposer are required for claims above Rs 50,000."
+  },
+  "required_docs": {
+   "value": [
+    "claim form",
+    "hospital bill",
+    "proof of payment",
+    "discharge summary",
+    "prescriptions",
+    "diagnostic reports"
+   ],
+   "quote": "To claim reimbursement, lodge these documents: duly signed claim form; original itemised hospital bill; proof of payment; discharge summary; doctor's prescriptions for medicines bought; diagnostic reports."
+  },
+  "non_payable": {
+   "value": [
+    "gloves",
+    "syringes",
+    "masks",
+    "cotton",
+    "crepe bandage",
+    "admission kit",
+    "attendant charges",
+    "toiletries"
+   ],
+   "quote": "Gloves, syringes, masks, cotton, crepe bandage, admission kit, attendant charges, toiletries."
+  }
+ },
+ "4f4787ee815ba9f1": {
+  "policy_number": {
+   "value": "[ID_1]",
+   "quote": "Certificate Number: [ID_1]"
+  },
+  "insured_persons": {
+   "value": [
+    "[NAME_1]",
+    "[NAME_2]"
+   ],
+   "quote": "Insured Persons: [NAME_1], [NAME_2]"
+  },
+  "sum_insured": {
+   "value": 750000,
+   "quote": "Cover Amount: INR 7,50,000 (annual)"
+  },
+  "room_rent_pct": {
+   "value": 1.25,
+   "quote": "Daily room charges are capped at 1.25% of the cover amount."
+  },
+  "pre_days": {
+   "value": 30,
+   "quote": "Pre-hospitalisation: Medical expenses incurred up to 30 days before the date of admission are covered, provided they relate to the same condition."
+  },
+  "post_days": {
+   "value": 180,
+   "quote": "Expenses for medicines and follow-up consultations are reimbursed for 180 days following discharge, when advised by the treating doctor."
+  },
+  "submit_within_days": {
+   "value": 90,
+   "quote": "Please file your reimbursement claim within 90 days of leaving the hospital."
+  },
+  "kyc_above": {
+   "value": 100000,
+   "quote": "KYC documents of the proposer are required for claims above Rs 1,00,000."
+  },
+  "required_docs": {
+   "value": [
+    "claim form",
+    "hospital bill",
+    "proof of payment",
+    "discharge summary",
+    "prescriptions",
+    "diagnostic reports"
+   ],
+   "quote": "To claim reimbursement, lodge these documents: duly signed claim form; original itemised hospital bill; proof of payment; discharge summary; doctor's prescriptions for medicines bought; diagnostic reports."
+  },
+  "non_payable": {
+   "value": [
+    "disposable gloves",
+    "syringes",
+    "masks",
+    "diapers",
+    "admission kit",
+    "service charges",
+    "toiletries",
+    "telephone charges"
+   ],
+   "quote": "Disposable gloves, syringes, masks, diapers, admission kit, service charges, toiletries, telephone charges."
+  }
+ },
+ "7644822d0d2c4ee2": {
+  "policy_number": {
+   "value": "[POLICY_NO]",
+   "quote": "Policy No.: [POLICY_NO]"
+  },
+  "insured_persons": {
+   "value": [
+    "[NAME_1]",
+    "[NAME_2]"
+   ],
+   "quote": "Insured Persons: [NAME_1], [NAME_2]"
+  },
+  "sum_insured": {
+   "value": 750000,
+   "quote": "Total Sum Assured under this policy: Rs. 7,50,000"
+  },
+  "room_rent_pct": {
+   "value": null,
+   "quote": null
+  },
+  "pre_days": {
+   "value": 90,
+   "quote": "Pre-hospitalisation: Medical expenses incurred up to 90 days before the date of admission are covered, provided they relate to the same condition."
+  },
+  "post_days": {
+   "value": 120,
+   "quote": "Post-hospitalisation: Medical expenses incurred up to 120 days after the date of discharge are covered, provided they relate to the same condition."
+  },
+  "submit_within_days": {
+   "value": 15,
+   "quote": "The claim must be lodged within 15 days from the date of discharge."
+  },
+  "kyc_above": {
+   "value": 500000,
+   "quote": "Identity and address proof of the policyholder must accompany any claim exceeding Rs 5,00,000."
+  },
+  "required_docs": {
+   "value": [
+    "claim form",
+    "hospital bill",
+    "proof of payment",
+    "discharge summary",
+    "doctor's prescriptions",
+    "diagnostic reports"
+   ],
+   "quote": "To claim reimbursement, lodge these documents: duly signed claim form; original itemised hospital bill; proof of payment; discharge summary; doctor's prescriptions for medicines bought; diagnostic reports."
+  },
+  "non_payable": {
+   "value": [
+    "disposable gloves",
+    "syringes",
+    "masks",
+    "diapers",
+    "admission kit",
+    "service charges",
+    "toiletries",
+    "telephone charges"
+   ],
+   "quote": "Disposable gloves, syringes, masks, diapers, admission kit, service charges, toiletries, telephone charges."
+  }
+ },
+ "1c20a4eace59419b": {
+  "policy_number": {
+   "value": "[POLICY_NO]",
+   "quote": "Policy Number: [POLICY_NO]"
+  },
+  "insured_persons": {
+   "value": [
+    "Prakash Menon",
+    "Deepa Menon"
+   ],
+   "quote": "Persons Insured under this policy: Prakash Menon, Deepa Menon"
+  },
+  "sum_insured": {
+   "value": 750000,
+   "quote": "Total Sum Assured under this policy: Rs. 7,50,000"
+  },
+  "room_rent_pct": {
+   "value": 0.5,
+   "quote": "Daily room charges are capped at 0.5% of the cover amount."
+  },
+  "pre_days": {
+   "value": 30,
+   "quote": "Expenses for consultations and tests in the 30 days immediately prior to the date of admission are admissible."
+  },
+  "post_days": {
+   "value": 180,
+   "quote": "Expenses for medicines and follow-up consultations are reimbursed for 180 days following discharge, when advised by the treating doctor."
+  },
+  "submit_within_days": {
+   "value": 45,
+   "quote": "Please file your reimbursement claim within 45 days of leaving the hospital."
+  },
+  "kyc_above": {
+   "value": 500000,
+   "quote": "KYC documents of the proposer are required for claims above Rs 5,00,000."
+  },
+  "required_docs": {
+   "value": [
+    "claim form",
+    "final hospital bill",
+    "payment receipt",
+    "discharge summary",
+    "prescriptions",
+    "investigation reports"
+   ],
+   "quote": "Your claim file must contain the claim form, the final hospital bill, the payment receipt, the discharge summary, all prescriptions and the investigation reports."
+  },
+  "non_payable": {
+   "value": [
+    "gloves",
+    "syringes",
+    "masks",
+    "cotton",
+    "crepe bandage",
+    "admission kit",
+    "attendant charges",
+    "toiletries"
+   ],
+   "quote": "Gloves, syringes, masks, cotton, crepe bandage, admission kit, attendant charges, toiletries."
+  }
+ },
+ "1b647a9d516f7456": {
+  "policy_number": {
+   "value": "[ID_1]",
+   "quote": "Certificate Number: [ID_1]"
+  },
+  "insured_persons": {
+   "value": [
+    "Arjun Sharma",
+    "Nandini Sharma"
+   ],
+   "quote": "Persons Insured under this policy: Arjun Sharma, Nandini Sharma"
+  },
+  "sum_insured": {
+   "value": 750000,
+   "quote": "Cover Amount: INR 7,50,000 (annual)"
+  },
+  "room_rent_pct": null,
+  "pre_days": {
+   "value": 60,
+   "quote": "Pre-hospitalisation: Medical expenses incurred up to 60 days before the date of admission are covered, provided they relate to the same condition."
+  },
+  "post_days": {
+   "value": 90,
+   "quote": "Expenses for medicines and follow-up consultations are reimbursed for 90 days following discharge, when advised by the treating doctor."
+  },
+  "submit_within_days": {
+   "value": 45,
+   "quote": "Please file your reimbursement claim within 45 days of leaving the hospital."
+  },
+  "kyc_above": {
+   "value": 50000,
+   "quote": "KYC documents of the proposer are required for claims above Rs 50,000."
+  },
+  "required_docs": {
+   "value": [
+    "claim form",
+    "final hospital bill",
+    "payment receipt",
+    "discharge summary",
+    "prescriptions",
+    "investigation reports"
+   ],
+   "quote": "Your claim file must contain the claim form, the final hospital bill, the payment receipt, the discharge summary, all prescriptions and the investigation reports."
+  },
+  "non_payable": {
+   "value": [
+    "gloves",
+    "syringes",
+    "masks",
+    "cotton",
+    "crepe bandage",
+    "admission kit",
+    "attendant charges",
+    "toiletries"
+   ],
+   "quote": "Gloves, syringes, masks, cotton, crepe bandage, admission kit, attendant charges, toiletries."
+  }
+ }
+}

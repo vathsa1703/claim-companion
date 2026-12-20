@@ -205,7 +205,7 @@ describe.skipIf(!db)("API with a fake engine (needs PostgreSQL)", () => {
       app = createApp({ db, engine, chat });
       expect((await post(app, "/api/policies/read", POLICY_FORM)).body.mode).toBe("ai");
       expect((await post(app, "/api/claims", CLAIM_FORM)).body.policy.mode).toBe("ai");
-      expect(chat.mock.calls).toEqual([[[{ role: "user", content: "policy prompt" }], 1500]]);
+      expect(chat.mock.calls).toEqual([[[{ role: "user", content: "policy prompt" }], 3000]]);
       await post(app, "/api/policies/read", { ...POLICY_FORM, patient: "Lakshmi Kumar" });
       expect(chat).toHaveBeenCalledTimes(2);
     });

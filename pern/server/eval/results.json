@@ -1,0 +1,152 @@
+{
+ "policies": 60,
+ "terms_per_policy": 8,
+ "scores": {
+  "rules": {
+   "policy_number": {
+    "correct": 18,
+    "missed": 42,
+    "wrong": 0
+   },
+   "insured_persons": {
+    "correct": 23,
+    "missed": 37,
+    "wrong": 0
+   },
+   "sum_insured": {
+    "correct": 16,
+    "missed": 44,
+    "wrong": 0
+   },
+   "room_rent_pct": {
+    "correct": 29,
+    "missed": 26,
+    "wrong": 5
+   },
+   "pre_days": {
+    "correct": 11,
+    "missed": 49,
+    "wrong": 0
+   },
+   "post_days": {
+    "correct": 5,
+    "missed": 55,
+    "wrong": 0
+   },
+   "submit_within_days": {
+    "correct": 4,
+    "missed": 56,
+    "wrong": 0
+   },
+   "kyc_above": {
+    "correct": 28,
+    "missed": 32,
+    "wrong": 0
+   }
+  },
+  "ai_raw": {
+   "policy_number": {
+    "correct": 30,
+    "missed": 0,
+    "wrong": 0
+   },
+   "insured_persons": {
+    "correct": 30,
+    "missed": 0,
+    "wrong": 0
+   },
+   "sum_insured": {
+    "correct": 30,
+    "missed": 0,
+    "wrong": 0
+   },
+   "room_rent_pct": {
+    "correct": 29,
+    "missed": 0,
+    "wrong": 1
+   },
+   "pre_days": {
+    "correct": 30,
+    "missed": 0,
+    "wrong": 0
+   },
+   "post_days": {
+    "correct": 30,
+    "missed": 0,
+    "wrong": 0
+   },
+   "submit_within_days": {
+    "correct": 30,
+    "missed": 0,
+    "wrong": 0
+   },
+   "kyc_above": {
+    "correct": 30,
+    "missed": 0,
+    "wrong": 0
+   }
+  },
+  "ai_verified": {
+   "policy_number": {
+    "correct": 30,
+    "missed": 0,
+    "wrong": 0
+   },
+   "insured_persons": {
+    "correct": 30,
+    "missed": 0,
+    "wrong": 0
+   },
+   "sum_insured": {
+    "correct": 30,
+    "missed": 0,
+    "wrong": 0
+   },
+   "room_rent_pct": {
+    "correct": 27,
+    "missed": 3,
+    "wrong": 0
+   },
+   "pre_days": {
+    "correct": 30,
+    "missed": 0,
+    "wrong": 0
+   },
+   "post_days": {
+    "correct": 29,
+    "missed": 1,
+    "wrong": 0
+   },
+   "submit_within_days": {
+    "correct": 30,
+    "missed": 0,
+    "wrong": 0
+   },
+   "kyc_above": {
+    "correct": 30,
+    "missed": 0,
+    "wrong": 0
+   }
+  },
+  "with_ai": 30,
+  "held": 1,
+  "statuses": {
+   "verified": 215,
+   "not_found": 20,
+   "needs_review": 3,
+   "rejected": 2
+  },
+  "wrong": []
+ },
+ "stress": {
+  "cases": 966,
+  "leaked": [],
+  "by_kind": {
+   "invented": 0,
+   "misread": 0,
+   "swapped": 0
+  },
+  "correct_kept": 313,
+  "correct_total": 322
+ }
+}
