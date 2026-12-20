@@ -27,7 +27,7 @@ npm start         # http://127.0.0.1:4000
 ## Where things are
 | Folder | What is in it |
 |---|---|
-| `client/src/screens/` | One file per screen: Payment, Policy, Terms, Documents, Reading, Checklist, Packet |
+| `client/src/screens/` | One file per screen: Payment, Policy, Terms, Documents, Reading, Checklist, Packet, Letter |
 | `client/src/App.jsx` | The user's choices and the flow between screens |
 | `client/src/api.js` | Every call to the server |
 | `server/src/app.js` | The HTTP endpoints |
@@ -45,9 +45,9 @@ npm start         # http://127.0.0.1:4000
 ## What is stored
 - **Never:** uploaded files and their text. A photo is written to a temporary file for Tesseract and deleted at once.
 - **For 24 hours:** the claim result, including the patient's name and short quotes, so the packet and questions work. "Delete my data" removes it sooner.
-- **Kept:** the AI's answers with personal details masked, so the same document is not sent twice. They can include medical details.
+- **Kept:** the AI's answers for the sample files only, with personal details masked. Answers about a file a person uploaded stay in memory for a few minutes and are never written to the database.
 
-There is no login, and the server only accepts connections from the same computer. It is a prototype: do not put it on the internet or use real patient data as it is.
+There is no login. Run locally, the server only accepts connections from the same computer. It is a prototype: do not use real patient data with it. The deployed demo below adds limits and uses fictional data only.
 
 ## Deploying to Render
 

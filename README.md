@@ -6,6 +6,40 @@ Prototype for the Paytm Build for India AI Hackathon (Theme 4: Insurance). Team 
 
 > All sample data is fictional: the insurers, policies, hospitals, pharmacies and patients are invented. No real patient data is used.
 
+## Start here
+The app that is demoed is the **PERN app in [`pern/`](pern/)**: PostgreSQL, Express, React and Node.
+
+- **Live demo:** https://claim-companion.onrender.com (free hosting: the first load can take about a minute)
+- **Run it locally:** `cd pern && npm run setup && npm start`, then open http://127.0.0.1:4000. Details in [pern/README.md](pern/README.md).
+- **How it is built:** [pern/ARCHITECTURE.md](pern/ARCHITECTURE.md)
+- **Measured accuracy:** [pern/EVAL.md](pern/EVAL.md)
+
+### What the app does
+1. **Starts at the payment.** A hospital or pharmacy payment invites the user to check their cover. Payments are simulated.
+2. **AI reads the policy and the bills**, in any wording or layout, including photographed bills. Code checks every value against the original text before it is used.
+3. **Claim checklist.** Shows which checks pass, what the insurer may query, and the money that could be deducted, with the policy clause for each.
+4. **Send your claim.** A filing checklist, an AI-drafted request letter built from verified facts, and one claim-ready PDF with every document attached.
+5. **Insurer's letter, decoded.** Reads a settlement letter, matches each deduction to a policy clause, explains it in English, Hindi or Kannada, and drafts a reply.
+
+### Rules alone are not enough
+On 60 generated test policies with different wording and layouts (8 terms each):
+
+| Reader | Policies | Terms read correctly | Wrong values used |
+|---|---|---|---|
+| Rules only | 60 | 27.9% | 5 |
+| AI alone, unchecked | 30 | 99.6% | 1 |
+| AI + code verifier (the product) | 30 | 98.3% | 0 |
+
+The verifier was also given 966 planted wrong answers and let none through. These are fictional, template-written policies, not real insurer documents; the AI ran on 30 of the 60 because of the free model plan's daily limit. Rebuild the report with `npm run eval` in `pern/server`.
+
+### Stack
+React 19 and Vite, Node and Express 5, PostgreSQL, the Groq API (`openai/gpt-oss-120b`), pdf.js and Tesseract OCR for reading, PDFKit and pdf-lib for the claim PDF, Docker on Render. 532 server tests and 36 client tests, none of which call the model.
+
+---
+
+# The Python reference engine
+The rest of this page describes the first version, a Python and Streamlit app in this folder. The PERN app was ported from it and tested against its answers. The letter decoder, the claim-ready PDF and the money-at-risk features exist only in the PERN app.
+
 ## What works today
 1. **Payment trigger** (`trigger.py`): an opted-in healthcare payment (merchant category codes for doctors, hospitals, labs and pharmacies) creates an invitation. The payments are simulated. Nothing is opened until the user picks the patient.
 2. **AI policy reading, checked by code** (`ai_policy.py`): the model reads policies in different wordings and proposes each term the checks need: sum insured, room-rent cap, pre/post-hospitalisation days, claim deadline, KYC limit, required documents, non-payable items.
@@ -85,4 +119,4 @@ The sample documents are included. `python scripts/make_sample_data.py` regenera
 - "After fixing": corrected discharge summary and the prescription added. 10 of 12 checks passed (score 92/100). The pharmacy bill (₹2,140) is flagged as potentially claimable under clause 3.4.
 
 ## Not built yet
-Real Paytm or insurer integrations, family accounts, voice, and the rejection-letter decoder.
+Real Paytm or insurer integrations, family accounts and voice. The model does not learn from use yet; that is on the roadmap.
