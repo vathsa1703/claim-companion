@@ -198,8 +198,8 @@ def pharmacy_png(path):
         ("Total                        Rs 2,140", f),
     ]
     y = 60
-    for text, font in lines:
-        d.text((60, y), text, fill=(25, 25, 25), font=font)
+    for text, line_font in lines:
+        d.text((60, y), text, fill=(25, 25, 25), font=line_font)
         y += 95
     img = img.rotate(1.2, expand=False, fillcolor=(248, 246, 238)).filter(ImageFilter.GaussianBlur(0.6))
     path.parent.mkdir(parents=True, exist_ok=True)
