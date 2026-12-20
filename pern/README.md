@@ -54,8 +54,8 @@ There is no login, and the server only accepts connections from the same compute
 `render.yaml` (repository root) describes a web service built from `pern/Dockerfile` plus a free Postgres database.
 
 1. On render.com: **New > Blueprint**, choose this repository and the `pern-main` branch.
-2. Render asks for two secrets: `ACCESS_CODE` (what visitors type to get in) and `GROQ_API_KEY` (use a separate key with a small allowance).
-3. Open the service URL, enter the access code. The first start runs the migrations and stores the recorded AI answers.
+2. Render asks for `GROQ_API_KEY` (use a separate key with a small allowance). To require an access code, add an `ACCESS_CODE` variable in the dashboard; without it the page is open.
+3. Open the service URL. The first start runs the migrations and stores the recorded AI answers.
 
 What a deployment adds over a local run (all off unless its setting is given): an access code, a limit of requests per visitor,
 a daily cap on live AI calls (`AI_DAILY_CAP`; after that the saved answers are used), a banner saying the data is fictional, and
