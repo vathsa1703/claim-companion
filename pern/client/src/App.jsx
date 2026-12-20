@@ -123,6 +123,7 @@ export default function App() {
 
   return (
     <div className="app">
+      {options.data?.public && <p className="demo-banner">Fictional demo data only. Please do not upload real documents.</p>}
       <Header step={step} onBack={step > 1 ? back : null} onSettings={() => setSettingsOpen(true)} />
       {screens[screen]()}
       {settingsOpen && (

@@ -1,0 +1,11 @@
+.git
+.env
+**/node_modules
+**/dist
+pern/.pgdata
+ai_cache
+__pycache__
+.pytest_cache
+tests
+claim_companion
+app.py

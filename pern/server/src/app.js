@@ -5,7 +5,8 @@ import express from "express";
 import { createClaims } from "./claims.js";
 import { UserError } from "./errors.js";
 import { PATIENTS, POLICIES, samplePolicy, SCENARIOS } from "./samples.js";
-import { security } from "./security.js";
+import { accessGate, rateLimit } from "./deploy.js";
+import { createSecurity } from "./security.js";
 import { bundleUpload, claimUpload, documentFiles, letterFile, letterUpload, policyFile, policyUpload } from "./uploads.js";
 
 const CLIENT = fileURLToPath(new URL("../../client/dist", import.meta.url));
@@ -19,17 +20,32 @@ const CLAIM_NOT_FOUND = "We could not find this claim. Claims are deleted after 
  * @param options.db      see db/index.js
  * @param options.engine  see realEngine.js
  * @param options.chat    async (messages, maxTokens) => string, or null when there is no model
+ * @param options.deploy  settings for a public deployment (see deploy.js); leave out for a local run
  */
-export function createApp({ db, engine, chat = null, clientDir = CLIENT }) {
+export function createApp({ db, engine, chat = null, clientDir = CLIENT, deploy = {} }) {
+  const { allowedHosts = [], accessCode = null, trustProxy = false, requestsPerHour = 300 } = deploy;
   const claims = createClaims({ db, engine, chat });
   const aiLive = Boolean(chat);
   const app = express();
   app.disable("x-powered-by");
-  app.use(security);
+  if (trustProxy) app.set("trust proxy", trustProxy);
+  app.use(createSecurity({ allowedHosts }));
 
   const api = express.Router();
   api.use((_req, res, next) => { res.set("Cache-Control", "no-store"); next(); });
   api.use(express.json({ limit: "20kb" }));
+
+  // On a public deployment: an access code first, and a limit on the requests that cost something (not the room simulator's sliders).
+  if (accessCode) {
+    const access = accessGate(accessCode);
+    api.get("/access", access.status);
+    api.post("/access", ...access.enter);
+    api.use(access.gate);
+  }
+  if (allowedHosts.length) {
+    const limit = rateLimit({ max: requestsPerHour });
+    api.use((req, res, next) => (req.method === "POST" && !req.path.endsWith("/room") ? limit(req, res, next) : next()));
+  }
 
   api.get("/health", async (_req, res) => {
     const up = await db.ping().then(() => true, () => false);
@@ -38,7 +54,7 @@ export function createApp({ db, engine, chat = null, clientDir = CLIENT }) {
 
   api.get("/options", (_req, res) => {
     const choices = (list) => list.map(({ id, label }) => ({ id, label }));
-    res.json({ patients: PATIENTS, policies: choices(POLICIES), scenarios: choices(SCENARIOS), ai_live: aiLive });
+    res.json({ patients: PATIENTS, policies: choices(POLICIES), scenarios: choices(SCENARIOS), ai_live: aiLive, public: allowedHosts.length > 0 });
   });
 
   api.get("/payments", (req, res) => {

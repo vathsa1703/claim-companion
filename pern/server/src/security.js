@@ -19,20 +19,28 @@ const HEADERS = {
 const hostName = (host = "") => host.replace(/:\d+$/, "").toLowerCase();
 
 /**
- * There is no login, so any website open in the same browser could try to call this server.
- * - Host must be this computer: stops a website that points its own domain at 127.0.0.1 (DNS rebinding).
+ * Without an access code there is no login, so any website open in the same browser could try to call this server.
+ * - Host must be this computer (or a host named in `allowedHosts`, when the app is deployed): stops DNS rebinding.
  * - Requests that change something must come from our own page. Tools such as curl send no Origin and are fine.
+ * The health check is open to any host, because a hosting platform calls it by an internal address.
  */
-export function security(req, res, next) {
-  res.set(HEADERS);
-  if (!LOCAL_HOSTS.has(hostName(req.headers.host))) throw new UserError(403, "This server only answers on this computer.");
-  if (!["GET", "HEAD", "OPTIONS"].includes(req.method)) {
-    const { origin } = req.headers;
-    const site = req.headers["sec-fetch-site"];
-    const ours = origin
-      ? origin === `http://${req.headers.host}` || DEV_CLIENT.has(origin)
-      : !site || site === "same-origin" || site === "none";
-    if (!ours) throw new UserError(403, "This request came from another website, so it was not accepted.");
-  }
-  next();
+export function createSecurity({ allowedHosts = [] } = {}) {
+  const hosts = new Set([...LOCAL_HOSTS, ...allowedHosts.map((h) => h.toLowerCase())]);
+  const deployed = allowedHosts.length > 0;
+  return function security(req, res, next) {
+    res.set(HEADERS);
+    if (req.method === "GET" && req.path === "/api/health") return next();
+    if (!hosts.has(hostName(req.headers.host))) throw new UserError(403, "This server only answers on this computer.");
+    if (!["GET", "HEAD", "OPTIONS"].includes(req.method)) {
+      const { origin } = req.headers;
+      const site = req.headers["sec-fetch-site"];
+      const ours = origin
+        ? origin === `http://${req.headers.host}` || (deployed && origin === `https://${req.headers.host}`) || DEV_CLIENT.has(origin)
+        : !site || site === "same-origin" || site === "none";
+      if (!ours) throw new UserError(403, "This request came from another website, so it was not accepted.");
+    }
+    next();
+  };
 }
+
+export const security = createSecurity();

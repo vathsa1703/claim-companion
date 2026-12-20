@@ -1,10 +1,12 @@
 import { createApp } from "./app.js";
+import { capCalls, deployConfig } from "./deploy.js";
 import { createDb } from "./db/index.js";
 import * as engine from "./realEngine.js";
 import { seed } from "./seed.js";
 
-const HOST = "127.0.0.1"; // this computer only: there is no login
-const PORT = Number(process.env.PORT) || 4000;
+// Local runs answer on this computer only (there is no login). A deployment sets HOST, ALLOWED_HOSTS and ACCESS_CODE: see deploy.js.
+const config = deployConfig();
+const { host: HOST, port: PORT } = config;
 const HOUR = 60 * 60 * 1000;
 
 const db = createDb();
@@ -31,8 +33,8 @@ function listen(app) {
 
 try {
   await prepareDatabase();
-  const chat = engine.available() ? engine.groqChat : null;
-  const server = await listen(createApp({ db, engine, chat }));
+  const chat = capCalls(engine.available() ? engine.groqChat : null, config.aiDailyCap);
+  const server = await listen(createApp({ db, engine, chat, deploy: config }));
   console.log(`Claim Companion: http://${HOST}:${PORT} (AI reading: ${chat ? "live" : "saved runs only"})`);
 
   const purge = setInterval(() => {

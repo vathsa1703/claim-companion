@@ -48,3 +48,16 @@ npm start         # http://127.0.0.1:4000
 - **Kept:** the AI's answers with personal details masked, so the same document is not sent twice. They can include medical details.
 
 There is no login, and the server only accepts connections from the same computer. It is a prototype: do not put it on the internet or use real patient data as it is.
+
+## Deploying to Render
+
+`render.yaml` (repository root) describes a web service built from `pern/Dockerfile` plus a free Postgres database.
+
+1. On render.com: **New > Blueprint**, choose this repository and the `pern-main` branch.
+2. Render asks for two secrets: `ACCESS_CODE` (what visitors type to get in) and `GROQ_API_KEY` (use a separate key with a small allowance).
+3. Open the service URL, enter the access code. The first start runs the migrations and stores the recorded AI answers.
+
+What a deployment adds over a local run (all off unless its setting is given): an access code, a limit of requests per visitor,
+a daily cap on live AI calls (`AI_DAILY_CAP`; after that the saved answers are used), a banner saying the data is fictional, and
+`HOST`/`ALLOWED_HOSTS`/`TRUST_PROXY` so the server answers on its public address. Files are never stored.
+The free plan sleeps after a quiet period, so the first request can take about a minute; open the page before presenting.
